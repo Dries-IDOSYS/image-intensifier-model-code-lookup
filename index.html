@@ -76,6 +76,14 @@
       <p class="visually-hidden" aria-live="polite" data-role="live-message"></p>
 
       <div data-role="result" hidden>
+        <p class="result-status" data-role="result-status"></p>
+
+        <!-- Filled from data/tubes.csv. Hidden when the tube has no values for it. -->
+        <section aria-labelledby="code-explanation-title" data-role="code-explanation" hidden>
+          <h2 id="code-explanation-title">Code explanation</h2>
+          <div data-role="code-explanation-table"></div>
+        </section>
+
         <!-- One "Sheeted specification" section for each manufacturer with this code. -->
         <div data-role="sheeted-specifications"></div>
 
@@ -142,7 +150,7 @@
 
       <p class="footer__meta">
         <span class="footer__copyright"
-          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.6.2</span
+          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.6.1</span
         >
         <span class="footer__separator" aria-hidden="true">·</span>
         Data by

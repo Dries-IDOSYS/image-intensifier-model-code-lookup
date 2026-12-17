@@ -9,12 +9,12 @@ It does not need a build step.
 
 ## Status
 
-Version 0.6.2 has the search, the result tables with metric units and the footer.
+Version 0.6.1 has the search, the result tables with metric units and the footer.
 The search finds exact model code matches.
 The search also finds categories: brand, family, colour, format and phosphor type.
 While you type, a list shows the known codes and categories that start with the typed characters.
 Each code and each category has its own page address.
-The page does not show the "Code explanation" table and the result status box in this version.
+The "Code explanation" table shows the family, colour, format, auto-gating and output window from the CSV.
 The decoder is not part of this version.
 
 ## Folders and files
@@ -36,6 +36,7 @@ The decoder is not part of this version.
 | `js/search-combobox.js`          | Search field with the suggestion list.                     |
 | `js/specification-rows.js`       | Prepares the specification rows and finds differences.     |
 | `js/specification-table.js`      | Writes the "Sheeted specification" tables.                 |
+| `js/code-explanation-table.js`   | Writes the "Code explanation" table.                       |
 | `js/table-overflow.js`           | Shows a fade when a table continues outside the screen.    |
 | `js/dom-helpers.js`              | Small helpers to make page elements.                       |
 | `js/tube-list.js`                | Writes the "All known tubes" list.                         |
@@ -131,10 +132,10 @@ The page does not show the date when the value is empty.
 
 ### Code explanation columns
 
-The columns `family`, `colour`, `format`, `autoGating` and `outputWindow` are for the "Code explanation" table.
-The page does not show this table in this version.
-The "Sheeted specification" table does not show these values.
-The "All known tubes" list shows the family, the colour and the format.
+The page shows `family`, `colour`, `format`, `autoGating` and `outputWindow` in the "Code explanation" table.
+The table shows only the rows with a value.
+The page hides the table when the tube has none of these values.
+The "All known tubes" list also shows the family, the colour and the format.
 
 Use `family` also when the manufacturer uses the word "series".
 Write `autoGating` as `Yes` or `No`, with a capital letter.
