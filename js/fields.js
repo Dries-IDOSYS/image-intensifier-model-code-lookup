@@ -12,7 +12,7 @@ export const IDENTITY_FIELDS = Object.freeze([
 ]);
 
 /**
- * Rows in the "Code explanation" table.
+ * Rows for the "Code explanation" table. The page does not show this table in this version.
  * Some values come from the CSV, see CODE_EXPLANATION_CSV_KEYS.
  * The decoder will supply the other values in a later version.
  * A value from the sheet always has priority over a value from the decoder.
@@ -83,14 +83,8 @@ export const SHEETED_SPECIFICATION_FIELDS = Object.freeze([
   { key: "source", label: "Source" },
 ]);
 
-/**
- * Rows in the "Sheeted specification" table: the brand first, then the sheet values.
- * The brand comes from the "manufacturer" column.
- */
-export const SPECIFICATION_TABLE_FIELDS = Object.freeze([
-  { key: "manufacturer", label: "Brand" },
-  ...SHEETED_SPECIFICATION_FIELDS,
-]);
+/** Rows in the "Sheeted specification" table: only the values from the test sheet. */
+export const SPECIFICATION_TABLE_FIELDS = SHEETED_SPECIFICATION_FIELDS;
 
 /**
  * Columns in the "All known tubes" list.
