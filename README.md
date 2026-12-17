@@ -9,7 +9,7 @@ It does not need a build step.
 
 ## Status
 
-Version 0.6.0 has the search, the result tables with metric units and the footer.
+Version 0.6.1 has the search, the result tables with metric units and the footer.
 The search finds exact model code matches.
 The search also finds categories: brand, family, colour, format and phosphor type.
 While you type, a list shows the known codes and categories that start with the typed characters.
@@ -177,6 +177,8 @@ In the suggestion list, a word inside a value also matches when it has 2 or more
 Thus `compact` suggests "16 mm compact", and `P43` also suggests "P22/P43".
 The tube list of a value uses only the start of the full value.
 Thus the list for `DEP` does not include the tubes of "Photonis-DEP".
+A slash in a value means that both values apply.
+Thus the lists for `P22` and for `P43` both include the "P22/P43" tubes.
 
 ### Page addresses
 

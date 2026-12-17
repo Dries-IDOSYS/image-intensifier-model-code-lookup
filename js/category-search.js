@@ -13,6 +13,7 @@
  * Thus "compact" suggests "16 mm compact", and "P43" also suggests "P22/P43".
  * The tube list for a value uses only the start of the full value. Thus "DEP" does not list
  * the tubes of "Photonis-DEP".
+ * A slash in a value means "both". Thus the tube lists for "P22" and "P43" both include "P22/P43".
  */
 
 import { SEARCHABLE_CATEGORY_FIELDS } from "./fields.js";
@@ -20,6 +21,8 @@ import { normalizeModelCode } from "./normalize-code.js";
 
 // Whitespace, dashes, dots, underscores and slashes.
 const IGNORED_CHARACTERS = /[\s\u002D\u2010-\u2015._/\\]/g;
+// The character between two values that both apply, for example "P22/P43".
+const VALUE_LIST_SEPARATOR = "/";
 // Characters between the words of a value.
 const WORD_SEPARATORS = /[\s\u002D\u2010-\u2015_/\\]+/;
 const COMBINING_MARKS = /[\u0300-\u036f]/g;
@@ -34,6 +37,7 @@ const DEFAULT_CATEGORY_SUGGESTION_LIMIT = 6;
  *   field: CategoryField,
  *   value: string,
  *   normalizedValue: string,
+ *   valueKeys: string[],
  *   searchKeys: string[],
  *   tubeRecords: Record<string, string>[],
  * }} CategoryEntry
@@ -76,6 +80,19 @@ export function createSearchKeys(value) {
   }
   searchKeys.delete("");
   return [...searchKeys];
+}
+
+/**
+ * Make the texts that a typed value can start with to list the tubes of this value:
+ * the full value, and each part of a value with a slash.
+ * @param {string} value
+ * @returns {string[]}
+ */
+export function createValueKeys(value) {
+  const parts = String(value).split(VALUE_LIST_SEPARATOR);
+  const valueKeys = new Set([value, ...parts].map(normalizeSearchText));
+  valueKeys.delete("");
+  return [...valueKeys];
 }
 
 /**
@@ -132,6 +149,7 @@ export function createCategoryIndex(tubeRecords, fields = SEARCHABLE_CATEGORY_FI
           field,
           value,
           normalizedValue,
+          valueKeys: createValueKeys(value),
           searchKeys: createSearchKeys(value),
           tubeRecords: [],
         });
@@ -158,7 +176,8 @@ export function findCategoryField(keyOrUrlParameter, fields = SEARCHABLE_CATEGOR
 
 /**
  * Find the tube records in one category that match a typed value.
- * A value must start with the typed value. Thus "DEP" does not find "Photonis-DEP".
+ * A value, or a part of a value with a slash, must start with the typed value.
+ * Thus "DEP" does not find "Photonis-DEP", but "P43" finds "P22/P43".
  * When no value starts with it, a word inside a value can match. Thus "compact" finds
  * "16 mm compact".
  * The order of the records is not defined. Sort them before you show them.
@@ -171,7 +190,7 @@ export function findCategoryMatches(categoryIndex, fieldKey, typedValue) {
   const typedForms = createTypedForms(typedValue);
   const fieldEntries = categoryIndex.filter((entry) => entry.field.key === fieldKey);
   const fullValueEntries = fieldEntries.filter((entry) =>
-    startsWithTypedText([entry.normalizedValue], typedForms),
+    startsWithTypedText(entry.valueKeys, typedForms),
   );
   const matchingEntries =
     fullValueEntries.length > 0
