@@ -1,0 +1,102 @@
+# CLAUDE.md
+
+Context for Claude sessions in this repository.
+Read this file before you start work.
+`README.md` describes the folders, the CSV columns and the value forms. Do not repeat it here.
+
+## Project
+
+A static web page to look up image intensifier tube model codes.
+The user types a model code. The page shows the specification values from the test sheet.
+The page supports more than one manufacturer, for example Photonis, L3 and Elbit.
+It runs on GitHub Pages from the `main` branch, root folder. There is no build step.
+
+This is a rewrite of the old site `Dries-IDOSYS/Photonis-Tube-Code-Database`.
+
+## Hard rules
+
+- **Do not use data or decode rules from the old site.** Its tube entries and rules are not verified.
+  Use the old site only as a design specification (layout, colours, behaviour). Do not copy its code.
+- **Do not search for tube specifications.** The owner supplies all tube data.
+- **Do not add, change or delete real tube data** in `data/tubes.csv` unless the owner asks.
+- All project output is in English: code, comments, identifiers, documentation, commit messages.
+- UI text, comments and documentation follow ASD-STE100 (Simplified Technical English):
+  max 20 words per sentence, one instruction per sentence, active voice, one word for one meaning.
+- Accessibility target is WCAG 2.2 level AA: 4.5:1 text contrast, 3:1 control borders,
+  full keyboard use, visible focus, visible labels, 44 px touch targets, `prefers-reduced-motion`.
+  Mention each accessibility trade-off to the owner.
+
+## Way of working
+
+- The owner chats in Dutch. Technical terms can stay in English.
+- Send a short plan (scope, approach, open questions) before work that has more than a few steps
+  or that makes files. Wait for approval.
+- Ask when a request is not clear. Do not fill gaps with assumptions.
+- Keep to the scope. Mention other issues in one line, and do not act on them.
+- Give at most 2–3 options with trade-offs and a recommendation.
+- Separate verified facts from expectations. Do not invent details.
+- Git: one branch and one pull request for each step. Merge a pull request only when the owner
+  approves that pull request.
+- Before a pull request: run `npm test`, `npm run lint` and `npm run format:check`.
+  For UI changes, also test in a browser at about 1000 px and 375 px wide.
+- Raise the version in `package.json`, the footer in `index.html` and the "Status" section of
+  `README.md` together.
+
+## Code conventions
+
+- Plain HTML, CSS and JavaScript (ES modules). Propose a framework or library before you add one.
+- Self-host fonts and libraries. No CDN.
+- Design values only as custom properties in `css/tokens.css`. Contrast values are in its header.
+- BEM class names (`block__element--modifier`). camelCase in JavaScript. No abbreviations.
+- `const` by default. Short functions with one task. Use `textContent` for data in the DOM.
+- Semantic HTML first. ARIA only when necessary. Buttons for actions, links for navigation.
+- Field keys, labels, units and conversions are defined in `js/fields.js` only.
+- Tests use `node --test` in `tests/`.
+
+## Decisions
+
+Data:
+
+- One CSV row is one tube specification. The delimiter can be `,` or `;` (auto-detected).
+  The owner edits the CSV in Apple Numbers and exports UTF-8.
+- `manufacturer` is shown as "Brand". There is no separate `brand` column.
+- `specificationVersion` is optional. Rows with the same code become columns in one table,
+  in CSV order. Rows with different values have the sign ≠.
+- Value columns contain bare numbers in 4 forms: `30`, `Over 72`, `Less than 0.20`,
+  `16000 to 22000`. The page adds the metric unit. A value in another form shows without changes,
+  and the console names the row and column.
+- No thousands separator. A comma before exactly 3 digits is rejected, because `16,000` is ambiguous.
+- Gain is in cd/m²/lx. The row "Gain (imperial)" shows gain × π in fL/fc, rounded to 3 significant
+  digits.
+- SNR and FOM have no unit. EGAC range is text with its unit in the value (V or Ω).
+- `data/test-tubes.csv` holds fictitious test tubes. The page loads it in place of
+  `data/tubes.csv` when the address has `?test`. Keep these test tubes.
+- `data/metadata.json` field `dataUpdated` (`YYYY-MM-DD`) sets the date in "About this data".
+
+Search and results:
+
+- Exact match on the normalized code (uppercase, no spaces or dashes).
+- Suggestion list (combobox) of up to 8 codes that start with the typed text.
+- Title and search field start in the vertical centre. They move up when the user types or opens
+  "All known tubes". They move back when both are empty or closed. No animation with reduced motion.
+- "Sheeted specification": Brand first, then the sheet values. Empty values for each tube go to the
+  closed disclosure "Values not on the sheet".
+- Wide tables show a fade at the edge that scrolls.
+
+Footer:
+
+- "About this data" panel, "All known tubes" panel (Brand, Model code, Family, Colour, Format),
+  Discord credit for `@drieb`, and the IDOSYS copyright with the version.
+
+## Open work
+
+- **Decoder** (next large step). A separate module next to `js/lookup.js`, with rules per
+  manufacturer that the owner designs. It fills:
+  - the "Code explanation" table (now `hidden` in `index.html`; fields in `js/fields.js`);
+  - Family, Colour and Format in "All known tubes" (now empty, shown as "–");
+  - a status mark for generated values: orange `#f0a070` and blue `#7cc0ff`,
+    always with a second sign, for example italics.
+    If the decoder fills a field, that field must not also show as empty in the disclosure.
+- Favicon.
+- Real data in `data/tubes.csv`. The example row "Example manufacturer" is still there.
+  The owner replaces it.
