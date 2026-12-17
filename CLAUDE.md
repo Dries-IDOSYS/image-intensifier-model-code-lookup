@@ -73,7 +73,7 @@ Data:
   `data/tubes.csv` when the address has `?test`. Keep these test tubes.
 - `data/metadata.json` field `dataUpdated` (`YYYY-MM-DD`) sets the date in "About this data".
 
-- `family`, `colour`, `format`, `autoGating` (`Yes`/`No`) and `inputWindow` are CSV columns.
+- `family`, `colour`, `format`, `autoGating` (`Yes`/`No`) and `inputWindow` (value in mm) are CSV columns.
   They show in "Code explanation" (only rows with a value), not in "Sheeted specification".
   Use `family` also for "series".
 - A sheet value always has priority. The decoder fills only empty values.
