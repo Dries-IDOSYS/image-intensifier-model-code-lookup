@@ -9,7 +9,8 @@ It does not need a build step.
 
 ## Status
 
-Version 0.1.0 contains the project structure and the data template.
+Version 0.2.0 contains the project structure, the data template and the footer.
+The footer shows the "About this data" panel and the "All known tubes" list.
 The search does not show results yet.
 
 ## Folders and files
@@ -26,8 +27,11 @@ The search does not show results yet.
 | `js/data-loader.js`              | Loads and checks `data/tubes.csv`.                         |
 | `js/normalize-code.js`           | Removes spaces and dashes from a model code.               |
 | `js/lookup.js`                   | Finds exact model code matches.                            |
+| `js/tube-list.js`                | Writes the "All known tubes" list.                         |
+| `js/footer-panels.js`            | Opens and closes the footer panels.                        |
 | `js/background-scintillation.js` | Decorative background effect.                              |
 | `data/tubes.csv`                 | Tube data.                                                 |
+| `data/metadata.json`             | Date of the last data update.                              |
 | `fonts/`                         | JetBrains Mono font and its licence (SIL OFL 1.1).         |
 | `tests/`                         | Automatic tests for the JavaScript modules.                |
 
@@ -66,6 +70,19 @@ Each row is one tube specification.
 
 The first data row is an example.
 Replace it with real data.
+
+### Data update date
+
+The "About this data" panel shows the date of the last data update.
+Set this date in `data/metadata.json`.
+Use the format `YYYY-MM-DD`, for example `"dataUpdated": "2026-12-17"`.
+The page does not show the date when the value is empty.
+
+### Family, colour and format
+
+The "All known tubes" list has the columns Family, Colour and Format.
+The decoder will supply these values in a later version.
+Until then, these columns are empty.
 
 ### Edit the data in Apple Numbers
 

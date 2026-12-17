@@ -93,8 +93,58 @@
     </main>
 
     <footer class="footer">
+      <div class="footer__panel" id="tube-list-panel" hidden>
+        <h2 id="tube-list-title">All known tubes</h2>
+        <!-- tabindex lets keyboard users scroll the table horizontally. -->
+        <div class="data-table" role="region" aria-labelledby="tube-list-title" tabindex="0">
+          <table class="data-table__table tube-list" aria-labelledby="tube-list-title">
+            <thead data-role="tube-list-head"></thead>
+            <tbody data-role="tube-list-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="footer__panel" id="about-panel" hidden>
+        <h2>About this data</h2>
+        <p>
+          The specifications come from manufacturer test sheets and specification documents. The
+          values are the minimum and maximum limits for the tube type. They are not the measured
+          values of one tube.
+        </p>
+        <p>
+          IDOSYS is not a part of a manufacturer on this page. The manufacturers did not examine
+          this data. Use the data only as a guide. Always examine the test sheet of your tube.
+        </p>
+        <p data-role="data-updated" hidden></p>
+      </div>
+
+      <div class="footer__toggles">
+        <button
+          class="footer__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="about-panel"
+        >
+          About this data
+        </button>
+        <button
+          class="footer__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="tube-list-panel"
+        >
+          All known tubes
+        </button>
+      </div>
+
       <p class="footer__meta">
-        © <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.1.0
+        <span class="footer__copyright"
+          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.2.0</span
+        >
+        <span class="footer__separator" aria-hidden="true">·</span>
+        Data by
+        <a href="https://discord.com/users/604977817834356736" rel="noopener">@drieb</a> on Discord.
+        Send a direct message for errors or new sheets.
       </p>
     </footer>
   </body>
