@@ -25,6 +25,44 @@ export function createTubeIndex(tubeRecords) {
   return tubeIndex;
 }
 
+const DEFAULT_SUGGESTION_LIMIT = 8;
+
+/**
+ * Find known codes that start with the typed code.
+ * Returns nothing when the only known code is the typed code itself.
+ * @param {Map<string, Record<string, string>[]>} tubeIndex
+ * @param {string} typedCode
+ * @param {number} [limit]
+ * @returns {{ normalizedCode: string, modelCode: string, manufacturers: string[] }[]}
+ */
+export function findSuggestions(tubeIndex, typedCode, limit = DEFAULT_SUGGESTION_LIMIT) {
+  const normalizedTypedCode = normalizeModelCode(typedCode);
+  if (normalizedTypedCode === "") {
+    return [];
+  }
+
+  const suggestions = [];
+  for (const [normalizedCode, tubeRecords] of tubeIndex) {
+    if (normalizedCode.startsWith(normalizedTypedCode)) {
+      suggestions.push({
+        normalizedCode,
+        modelCode: tubeRecords[0].modelCode,
+        manufacturers: [...new Set(tubeRecords.map((tubeRecord) => tubeRecord.manufacturer))],
+      });
+    }
+  }
+
+  if (suggestions.length === 1 && suggestions[0].normalizedCode === normalizedTypedCode) {
+    return [];
+  }
+
+  return suggestions
+    .sort((first, second) =>
+      first.normalizedCode.localeCompare(second.normalizedCode, "en", { numeric: true }),
+    )
+    .slice(0, limit);
+}
+
 /**
  * Find the tube records that match a typed model code exactly.
  * @param {Map<string, Record<string, string>[]>} tubeIndex

@@ -9,9 +9,10 @@ It does not need a build step.
 
 ## Status
 
-Version 0.2.0 contains the project structure, the data template and the footer.
-The footer shows the "About this data" panel and the "All known tubes" list.
-The search does not show results yet.
+Version 0.3.0 has the search, the result tables and the footer.
+The search finds exact model code matches.
+While you type, a list shows the known codes that start with the typed characters.
+The decoder and the "Code explanation" table are not part of this version.
 
 ## Folders and files
 
@@ -26,7 +27,12 @@ The search does not show results yet.
 | `js/csv-parser.js`               | Reads CSV text.                                            |
 | `js/data-loader.js`              | Loads and checks `data/tubes.csv`.                         |
 | `js/normalize-code.js`           | Removes spaces and dashes from a model code.               |
-| `js/lookup.js`                   | Finds exact model code matches.                            |
+| `js/lookup.js`                   | Finds exact model code matches and suggestions.            |
+| `js/search-combobox.js`          | Search field with the suggestion list.                     |
+| `js/specification-rows.js`       | Prepares the specification rows and finds differences.     |
+| `js/specification-table.js`      | Writes the "Sheeted specification" tables.                 |
+| `js/table-overflow.js`           | Shows a fade when a table continues outside the screen.    |
+| `js/dom-helpers.js`              | Small helpers to make page elements.                       |
 | `js/tube-list.js`                | Writes the "All known tubes" list.                         |
 | `js/footer-panels.js`            | Opens and closes the footer panels.                        |
 | `js/background-scintillation.js` | Decorative background effect.                              |
@@ -59,6 +65,14 @@ Each row is one tube specification.
 | `egacRange`                        | No       | Voltage or resistance for maximum gain and for minimum gain.       |
 | `introductionDate`                 | No       | Introduction date.                                                 |
 | `source`                           | No       | Name of the source document.                                       |
+
+### More than one specification version
+
+Some model codes have more than one test sheet.
+Give each sheet its own row with the same `modelCode`.
+Write a short name in `specificationVersion`, for example `Older specification`.
+The page shows the versions as columns in one table.
+The page marks rows with different values with the sign ≠.
 
 ### Rules for values
 

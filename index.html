@@ -23,7 +23,7 @@
   <body>
     <canvas class="background-scintillation" aria-hidden="true"></canvas>
 
-    <main class="page">
+    <main class="page page--idle">
       <h1>Image intensifier model code lookup</h1>
       <p>
         Type the model code from your tube or from its test sheet. Spaces and dashes are not
@@ -38,6 +38,10 @@
             id="model-code-input"
             name="modelCode"
             type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="model-code-suggestions"
             placeholder="Type the code"
             spellcheck="false"
             autocapitalize="characters"
@@ -54,6 +58,13 @@
             ×
           </button>
         </div>
+        <ul
+          class="suggestions"
+          id="model-code-suggestions"
+          role="listbox"
+          aria-label="Known codes"
+          hidden
+        ></ul>
       </form>
 
       <noscript><p>This page needs JavaScript.</p></noscript>
@@ -67,40 +78,33 @@
         <section aria-labelledby="code-explanation-title" data-role="code-explanation" hidden>
           <h2 id="code-explanation-title">Code explanation</h2>
           <div class="data-table">
-            <table class="data-table__table">
-              <tbody data-role="code-explanation-rows"></tbody>
-            </table>
+            <div
+              class="data-table__scroller"
+              role="region"
+              aria-labelledby="code-explanation-title"
+            >
+              <table class="data-table__table">
+                <tbody data-role="code-explanation-rows"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
-        <section aria-labelledby="sheeted-specification-title" data-role="sheeted-specification">
-          <h2 id="sheeted-specification-title">Sheeted specification</h2>
-          <div class="data-table">
-            <table class="data-table__table">
-              <tbody data-role="sheeted-specification-rows"></tbody>
-            </table>
-          </div>
-          <details class="disclosure" data-role="empty-values" hidden>
-            <summary class="disclosure__summary">Values not on the sheet</summary>
-            <div class="data-table">
-              <table class="data-table__table">
-                <tbody data-role="empty-values-rows"></tbody>
-              </table>
-            </div>
-          </details>
-        </section>
+        <!-- One "Sheeted specification" section for each manufacturer with this code. -->
+        <div data-role="sheeted-specifications"></div>
       </div>
     </main>
 
     <footer class="footer">
       <div class="footer__panel" id="tube-list-panel" hidden>
         <h2 id="tube-list-title">All known tubes</h2>
-        <!-- tabindex lets keyboard users scroll the table horizontally. -->
-        <div class="data-table" role="region" aria-labelledby="tube-list-title" tabindex="0">
-          <table class="data-table__table tube-list" aria-labelledby="tube-list-title">
-            <thead data-role="tube-list-head"></thead>
-            <tbody data-role="tube-list-rows"></tbody>
-          </table>
+        <div class="data-table">
+          <div class="data-table__scroller" role="region" aria-labelledby="tube-list-title">
+            <table class="data-table__table tube-list" aria-labelledby="tube-list-title">
+              <thead data-role="tube-list-head"></thead>
+              <tbody data-role="tube-list-rows"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -139,7 +143,7 @@
 
       <p class="footer__meta">
         <span class="footer__copyright"
-          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.2.0</span
+          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.3.0</span
         >
         <span class="footer__separator" aria-hidden="true">·</span>
         Data by
