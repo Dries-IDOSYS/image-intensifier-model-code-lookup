@@ -30,17 +30,31 @@ export const CODE_EXPLANATION_FIELDS = Object.freeze([
   { key: "interface", label: "Interface" },
 ]);
 
-/** Values from the manufacturer test sheet. These come from data/tubes.csv. */
+/**
+ * Values from the manufacturer test sheet. These come from data/tubes.csv.
+ *
+ * isNumeric: the CSV cell has a number value, see js/numeric-value.js.
+ * unit: the metric unit that the page shows after the value.
+ * conversion: an extra row with the value in a different unit.
+ */
 export const SHEETED_SPECIFICATION_FIELDS = Object.freeze([
   { key: "phosphorType", label: "Phosphor type" },
-  { key: "signalToNoiseRatio", label: "Signal-to-noise ratio" },
-  { key: "resolution", label: "Resolution" },
-  { key: "figureOfMerit", label: "FOM" },
-  { key: "gain", label: "Gain" },
-  { key: "equivalentBackgroundIllumination", label: "EBI" },
-  { key: "halo", label: "Halo" },
-  { key: "usefulCathodeDiameter", label: "Useful cathode diameter" },
+  { key: "signalToNoiseRatio", label: "Signal-to-noise ratio", isNumeric: true },
+  { key: "resolution", label: "Resolution", isNumeric: true, unit: "lp/mm" },
+  { key: "figureOfMerit", label: "FOM", isNumeric: true },
+  {
+    key: "gain",
+    label: "Gain",
+    isNumeric: true,
+    unit: "cd/m²/lx",
+    // 1 fL = 1/π cd/ft² and 1 fc = 1 lm/ft². Thus 1 cd/m²/lx = π fL/fc.
+    conversion: { label: "Gain (imperial)", unit: "fL/fc", factor: Math.PI },
+  },
+  { key: "equivalentBackgroundIllumination", label: "EBI", isNumeric: true, unit: "µlx" },
+  { key: "halo", label: "Halo", isNumeric: true, unit: "mm" },
+  { key: "usefulCathodeDiameter", label: "Useful cathode diameter", isNumeric: true, unit: "mm" },
   { key: "egacType", label: "EGAC type" },
+  // Text with its unit in the value: the unit can be V or Ω.
   { key: "egacRange", label: "EGAC range" },
   { key: "introductionDate", label: "Introduction date" },
   { key: "source", label: "Source" },

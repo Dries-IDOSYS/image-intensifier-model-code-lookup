@@ -4,6 +4,7 @@
  */
 
 import { SPECIFICATION_TABLE_FIELDS } from "./fields.js";
+import { formatConvertedValue, formatFieldValue } from "./numeric-value.js";
 
 /**
  * Put records into groups by manufacturer. The order of the first record of each group stays.
@@ -39,6 +40,8 @@ export function getVersionLabels(tubeRecords) {
  * Split the specification fields into filled rows and empty fields.
  * A field is empty when no record has a value for it.
  * A filled row is "different" when the records have different values.
+ * Values are page text: numeric values get their unit.
+ * A field with a conversion gets a second row with the converted values.
  * @param {Record<string, string>[]} tubeRecords Records of one manufacturer and one code.
  * @returns {{
  *   filledRows: { field: { key: string, label: string }, values: string[], isDifferent: boolean }[],
@@ -48,14 +51,27 @@ export function getVersionLabels(tubeRecords) {
 export function buildSpecificationRows(tubeRecords) {
   const filledRows = [];
   const emptyFields = [];
+  const isDifferentFrom = (values) => tubeRecords.length > 1 && new Set(values).size > 1;
 
   for (const field of SPECIFICATION_TABLE_FIELDS) {
-    const values = tubeRecords.map((tubeRecord) => (tubeRecord[field.key] ?? "").trim());
+    const values = tubeRecords.map((tubeRecord) => formatFieldValue(field, tubeRecord[field.key]));
     if (values.every((value) => value === "")) {
       emptyFields.push(field);
-    } else {
-      const isDifferent = tubeRecords.length > 1 && new Set(values).size > 1;
-      filledRows.push({ field, values, isDifferent });
+      continue;
+    }
+    filledRows.push({ field, values, isDifferent: isDifferentFrom(values) });
+
+    if (field.conversion) {
+      const convertedValues = tubeRecords.map((tubeRecord) =>
+        formatConvertedValue(field, tubeRecord[field.key]),
+      );
+      if (convertedValues.some((value) => value !== "")) {
+        filledRows.push({
+          field: { key: `${field.key}Converted`, label: field.conversion.label },
+          values: convertedValues,
+          isDifferent: isDifferentFrom(convertedValues),
+        });
+      }
     }
   }
 
