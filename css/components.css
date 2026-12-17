@@ -77,6 +77,52 @@
   color: var(--color-text);
 }
 
+/* ---------- Suggestions ---------- */
+
+.suggestions {
+  max-height: 18rem;
+  margin: var(--space-small) 0 0;
+  padding: 0.3rem;
+  overflow-y: auto;
+  border: var(--border-separator);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  list-style: none;
+}
+
+.suggestions__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-medium);
+  min-height: var(--touch-target);
+  padding: 0.55rem 0.8rem;
+  border-radius: calc(var(--radius-card) - 0.3rem);
+  cursor: pointer;
+}
+
+.suggestions__option:hover,
+.suggestions__option[aria-selected="true"] {
+  background: var(--color-highlight);
+}
+
+/* A second sign next to the background colour: a line at the left edge. */
+.suggestions__option[aria-selected="true"] {
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.suggestions__code {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.suggestions__manufacturer {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  text-align: right;
+}
+
 /* ---------- Result status ---------- */
 
 .result-status {
@@ -89,19 +135,54 @@
   font-weight: 600;
 }
 
+.result-status__detail {
+  display: block;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
 .result-status--not-found {
   border-style: dashed;
   border-color: var(--color-text-muted);
   color: var(--color-text);
 }
 
-/* ---------- Data table (code explanation, sheeted specification) ---------- */
+/* ---------- Data table (code explanation, sheeted specification, tube list) ---------- */
 
 .data-table {
-  overflow-x: auto;
+  position: relative;
+  overflow: hidden;
   border: var(--border-separator);
   border-radius: var(--radius-card);
   background: var(--color-card);
+}
+
+.data-table__scroller {
+  overflow-x: auto;
+}
+
+.data-table__scroller:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Fade at the right edge when the table continues outside the visible area. */
+.data-table::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2.5rem;
+  background: linear-gradient(to right, transparent, var(--color-card-solid));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-short);
+}
+
+.data-table--more-content::after {
+  opacity: 1;
 }
 
 .data-table__table {
@@ -110,16 +191,24 @@
 }
 
 .data-table__label,
-.data-table__value {
+.data-table__value,
+.data-table__column-header {
   padding: 0.6rem var(--space-medium);
   border-bottom: var(--border-separator);
   vertical-align: top;
 }
 
 .data-table__label {
+  width: 45%;
   color: var(--color-text-muted);
   font-weight: 400;
   text-align: left;
+}
+
+/* With version columns the table scrolls, so the labels stay on one line. */
+.data-table__table--versions .data-table__label {
+  width: auto;
+  white-space: nowrap;
 }
 
 .data-table__value {
@@ -129,8 +218,44 @@
   text-align: right;
 }
 
+.data-table__value--empty {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.data-table__column-header {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-tiny);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.data-table__table--versions .data-table__value {
+  white-space: nowrap;
+}
+
 .data-table__row:last-child > * {
   border-bottom: 0;
+}
+
+/* Rows where the specification versions have different values. */
+.data-table__row--different > * {
+  background: rgb(255 255 255 / 0.11);
+}
+
+.data-table__different-marker {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+}
+
+/* ---------- Sheeted specification ---------- */
+
+.specification__manufacturer {
+  text-transform: none;
 }
 
 /* ---------- Disclosure (empty values) ---------- */
@@ -248,8 +373,22 @@
   font-family: var(--font-mono);
 }
 
-.tube-list__cell--code {
+.tube-list__code-button {
+  min-height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
   font-weight: 600;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.tube-list__code-button:hover {
+  color: var(--color-accent);
 }
 
 .tube-list__cell--empty,

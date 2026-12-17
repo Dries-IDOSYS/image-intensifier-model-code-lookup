@@ -3,6 +3,7 @@
  * Sorted by manufacturer, then by model code.
  */
 
+import { createElement, createEmptyValue } from "./dom-helpers.js";
 import { TUBE_LIST_FIELDS } from "./fields.js";
 
 const NOT_KNOWN_TEXT = "Not known";
@@ -31,37 +32,31 @@ export function sortTubeRecords(tubeRecords) {
  * @returns {HTMLTableCellElement}
  */
 function createEmptyCell() {
-  const cell = document.createElement("td");
-  cell.className = "tube-list__cell tube-list__cell--empty";
-
-  const dash = document.createElement("span");
-  dash.setAttribute("aria-hidden", "true");
-  dash.textContent = "–";
-
-  const screenReaderText = document.createElement("span");
-  screenReaderText.className = "visually-hidden";
-  screenReaderText.textContent = NOT_KNOWN_TEXT;
-
-  cell.append(dash, screenReaderText);
+  const cell = createElement("td", "tube-list__cell tube-list__cell--empty");
+  cell.append(createEmptyValue(NOT_KNOWN_TEXT));
   return cell;
 }
 
 /**
- * Make the model code cell. The specification version follows the code, if the record has one.
+ * Make the model code cell with a button that selects the code.
+ * The specification version follows the code, if the record has one.
  * @param {Record<string, string>} tubeRecord
+ * @param {(modelCode: string) => void} onSelectCode
  * @returns {HTMLTableCellElement}
  */
-function createCodeCell(tubeRecord) {
-  const cell = document.createElement("th");
+function createCodeCell(tubeRecord, onSelectCode) {
+  const cell = createElement("th", "tube-list__cell");
   cell.scope = "row";
-  cell.className = "tube-list__cell tube-list__cell--code";
-  cell.textContent = tubeRecord.modelCode;
+
+  const button = createElement("button", "tube-list__code-button", tubeRecord.modelCode);
+  button.type = "button";
+  button.addEventListener("click", () => onSelectCode(tubeRecord.modelCode));
+  cell.append(button);
 
   if (tubeRecord.specificationVersion) {
-    const version = document.createElement("span");
-    version.className = "tube-list__version";
-    version.textContent = ` (${tubeRecord.specificationVersion})`;
-    cell.append(version);
+    cell.append(
+      createElement("span", "tube-list__version", ` (${tubeRecord.specificationVersion})`),
+    );
   }
   return cell;
 }
@@ -71,8 +66,9 @@ function createCodeCell(tubeRecord) {
  * @param {HTMLTableSectionElement} headElement
  * @param {HTMLTableSectionElement} rowsElement
  * @param {Record<string, string>[]} tubeRecords
+ * @param {(modelCode: string) => void} onSelectCode Called when the user selects a code.
  */
-export function renderTubeList(headElement, rowsElement, tubeRecords) {
+export function renderTubeList(headElement, rowsElement, tubeRecords, onSelectCode) {
   const headerRow = document.createElement("tr");
   for (const field of TUBE_LIST_FIELDS) {
     const header = document.createElement("th");
@@ -88,7 +84,7 @@ export function renderTubeList(headElement, rowsElement, tubeRecords) {
     for (const field of TUBE_LIST_FIELDS) {
       const value = tubeRecord[field.key] ?? "";
       if (field.key === "modelCode") {
-        row.append(createCodeCell(tubeRecord));
+        row.append(createCodeCell(tubeRecord, onSelectCode));
       } else if (value === "") {
         row.append(createEmptyCell());
       } else {
