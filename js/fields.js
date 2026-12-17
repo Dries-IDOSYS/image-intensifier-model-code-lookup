@@ -12,8 +12,10 @@ export const IDENTITY_FIELDS = Object.freeze([
 ]);
 
 /**
- * Values that the decoder gets from the model code.
- * The decoder is not part of this version. The table stays hidden.
+ * Rows in the "Code explanation" table.
+ * Some values come from the CSV, see CODE_EXPLANATION_CSV_KEYS.
+ * The decoder will supply the other values in a later version.
+ * A value from the sheet always has priority over a value from the decoder.
  */
 export const CODE_EXPLANATION_FIELDS = Object.freeze([
   { key: "brand", label: "Brand" },
@@ -29,6 +31,26 @@ export const CODE_EXPLANATION_FIELDS = Object.freeze([
   { key: "inputWindow", label: "Input window" },
   { key: "interface", label: "Interface" },
 ]);
+
+/**
+ * "Code explanation" values that the owner writes in data/tubes.csv, in CSV column order.
+ * autoGating must be "Yes" or "No". The other columns are text as the sheet shows it.
+ */
+export const CODE_EXPLANATION_CSV_KEYS = Object.freeze([
+  "family",
+  "colour",
+  "format",
+  "autoGating",
+  "inputWindow",
+]);
+
+/** Rows in the "Code explanation" table that come from data/tubes.csv. */
+export const CODE_EXPLANATION_CSV_FIELDS = Object.freeze(
+  CODE_EXPLANATION_FIELDS.filter((field) => CODE_EXPLANATION_CSV_KEYS.includes(field.key)),
+);
+
+/** Permitted values in the "autoGating" column. */
+export const AUTO_GATING_VALUES = Object.freeze(["Yes", "No"]);
 
 /**
  * Values from the manufacturer test sheet. These come from data/tubes.csv.
@@ -71,7 +93,7 @@ export const SPECIFICATION_TABLE_FIELDS = Object.freeze([
 
 /**
  * Columns in the "All known tubes" list.
- * Family, colour and format come from the decoder in a later version. Until then they are empty.
+ * Family, colour and format come from data/tubes.csv. The decoder will fill empty values later.
  */
 export const TUBE_LIST_FIELDS = Object.freeze([
   { key: "manufacturer", label: "Brand" },
@@ -82,9 +104,11 @@ export const TUBE_LIST_FIELDS = Object.freeze([
 ]);
 
 /** All columns in data/tubes.csv, in order. */
-export const CSV_COLUMNS = Object.freeze(
-  [...IDENTITY_FIELDS, ...SHEETED_SPECIFICATION_FIELDS].map((field) => field.key),
-);
+export const CSV_COLUMNS = Object.freeze([
+  ...IDENTITY_FIELDS.map((field) => field.key),
+  ...CODE_EXPLANATION_CSV_KEYS,
+  ...SHEETED_SPECIFICATION_FIELDS.map((field) => field.key),
+]);
 
 /** Columns that must have a value in each row. */
 export const REQUIRED_COLUMNS = Object.freeze(["manufacturer", "modelCode"]);

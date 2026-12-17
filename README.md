@@ -9,10 +9,11 @@ It does not need a build step.
 
 ## Status
 
-Version 0.4.0 has the search, the result tables with metric units and the footer.
+Version 0.5.0 has the search, the result tables with metric units and the footer.
 The search finds exact model code matches.
 While you type, a list shows the known codes that start with the typed characters.
-The decoder and the "Code explanation" table are not part of this version.
+The "Code explanation" table shows the family, colour, format, auto-gating and input window from the CSV.
+The decoder is not part of this version.
 
 ## Folders and files
 
@@ -31,6 +32,7 @@ The decoder and the "Code explanation" table are not part of this version.
 | `js/search-combobox.js`          | Search field with the suggestion list.                     |
 | `js/specification-rows.js`       | Prepares the specification rows and finds differences.     |
 | `js/specification-table.js`      | Writes the "Sheeted specification" tables.                 |
+| `js/code-explanation-table.js`   | Writes the "Code explanation" table.                       |
 | `js/table-overflow.js`           | Shows a fade when a table continues outside the screen.    |
 | `js/dom-helpers.js`              | Small helpers to make page elements.                       |
 | `js/tube-list.js`                | Writes the "All known tubes" list.                         |
@@ -49,23 +51,28 @@ Each row is one tube specification.
 
 ### Columns
 
-| Column                             | Required | Type  | Content                                                               |
-| ---------------------------------- | -------- | ----- | --------------------------------------------------------------------- |
-| `manufacturer`                     | Yes      | Text  | Manufacturer name, for example Photonis.                              |
-| `modelCode`                        | Yes      | Text  | Model code as printed on the tube or the sheet.                       |
-| `specificationVersion`             | No       | Text  | Use this only when one model code has more than one sheet.            |
-| `phosphorType`                     | No       | Text  | Phosphor type, for example P43.                                       |
-| `signalToNoiseRatio`               | No       | Value | Signal-to-noise ratio. No unit.                                       |
-| `resolution`                       | No       | Value | Resolution in lp/mm.                                                  |
-| `figureOfMerit`                    | No       | Value | Figure of merit (FOM). No unit.                                       |
-| `gain`                             | No       | Value | Gain in cd/m²/lx. The page also shows the gain in fL/fc.              |
-| `equivalentBackgroundIllumination` | No       | Value | Equivalent background illumination (EBI) in µlx.                      |
-| `halo`                             | No       | Value | Halo in mm.                                                           |
-| `usefulCathodeDiameter`            | No       | Value | Useful cathode diameter in mm.                                        |
-| `egacType`                         | No       | Text  | EGAC type, for example pigtail, 3-pad or 2-pad voltage controlled.    |
-| `egacRange`                        | No       | Text  | Voltage or resistance for maximum and minimum gain. Include the unit. |
-| `introductionDate`                 | No       | Text  | Introduction date.                                                    |
-| `source`                           | No       | Text  | Name of the source document.                                          |
+| Column                             | Required | Type   | Content                                                               |
+| ---------------------------------- | -------- | ------ | --------------------------------------------------------------------- |
+| `manufacturer`                     | Yes      | Text   | Manufacturer name, for example Photonis.                              |
+| `modelCode`                        | Yes      | Text   | Model code as printed on the tube or the sheet.                       |
+| `specificationVersion`             | No       | Text   | Use this only when one model code has more than one sheet.            |
+| `family`                           | No       | Text   | Family or series name, as the sheet shows it.                         |
+| `colour`                           | No       | Text   | Screen colour, for example green or white.                            |
+| `format`                           | No       | Text   | Tube format, for example MX10160 or 16 mm compact.                    |
+| `autoGating`                       | No       | Yes/No | Write `Yes` or `No`.                                                  |
+| `inputWindow`                      | No       | Text   | Input window type.                                                    |
+| `phosphorType`                     | No       | Text   | Phosphor type, for example P43.                                       |
+| `signalToNoiseRatio`               | No       | Value  | Signal-to-noise ratio. No unit.                                       |
+| `resolution`                       | No       | Value  | Resolution in lp/mm.                                                  |
+| `figureOfMerit`                    | No       | Value  | Figure of merit (FOM). No unit.                                       |
+| `gain`                             | No       | Value  | Gain in cd/m²/lx. The page also shows the gain in fL/fc.              |
+| `equivalentBackgroundIllumination` | No       | Value  | Equivalent background illumination (EBI) in µlx.                      |
+| `halo`                             | No       | Value  | Halo in mm.                                                           |
+| `usefulCathodeDiameter`            | No       | Value  | Useful cathode diameter in mm.                                        |
+| `egacType`                         | No       | Text   | EGAC type, for example pigtail, 3-pad or 2-pad voltage controlled.    |
+| `egacRange`                        | No       | Text   | Voltage or resistance for maximum and minimum gain. Include the unit. |
+| `introductionDate`                 | No       | Text   | Introduction date.                                                    |
+| `source`                           | No       | Text   | Name of the source document.                                          |
 
 ### More than one specification version
 
@@ -119,11 +126,19 @@ Set this date in `data/metadata.json`.
 Use the format `YYYY-MM-DD`, for example `"dataUpdated": "2026-12-17"`.
 The page does not show the date when the value is empty.
 
-### Family, colour and format
+### Code explanation columns
 
-The "All known tubes" list has the columns Family, Colour and Format.
-The decoder will supply these values in a later version.
-Until then, these columns are empty.
+The page shows `family`, `colour`, `format`, `autoGating` and `inputWindow` in the "Code explanation" table.
+The table shows only the rows with a value.
+The page hides the table when the tube has none of these values.
+The "All known tubes" list also shows the family, the colour and the format.
+
+Use `family` also when the manufacturer uses the word "series".
+Write `autoGating` as `Yes` or `No`, with a capital letter.
+For other values, the browser console names the row.
+
+A value from the sheet always has priority over a value from the decoder.
+The decoder will fill only the empty values in a later version.
 
 ### Edit the data in Apple Numbers
 

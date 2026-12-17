@@ -1,0 +1,82 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { validateTubeData } from "../js/data-loader.js";
+import { CODE_EXPLANATION_CSV_FIELDS, CSV_COLUMNS } from "../js/fields.js";
+import {
+  buildSpecificationRows,
+  getRecordLabels,
+  orderByManufacturer,
+} from "../js/specification-rows.js";
+
+test("puts the code explanation columns after the identity columns", () => {
+  assert.deepEqual(CSV_COLUMNS.slice(0, 8), [
+    "manufacturer",
+    "modelCode",
+    "specificationVersion",
+    "family",
+    "colour",
+    "format",
+    "autoGating",
+    "inputWindow",
+  ]);
+});
+
+test("accepts Yes, No and an empty value for auto-gating", () => {
+  const records = ["Yes", "No", ""].map((autoGating) => ({
+    manufacturer: "Test",
+    modelCode: "TST1",
+    autoGating,
+  }));
+  assert.deepEqual(validateTubeData([...CSV_COLUMNS], records), []);
+});
+
+test("reports an auto-gating value that is not Yes or No", () => {
+  const records = [{ manufacturer: "Test", modelCode: "TST1", autoGating: "yes" }];
+  assert.deepEqual(validateTubeData([...CSV_COLUMNS], records), [
+    'Row 2: "autoGating" value "yes" is not permitted. Use "Yes" or "No".',
+  ]);
+});
+
+test("shows only the code explanation fields with a value", () => {
+  const { filledRows } = buildSpecificationRows(
+    [{ family: "Test family", format: "Test format", gain: "Test 1" }],
+    CODE_EXPLANATION_CSV_FIELDS,
+  );
+  assert.deepEqual(
+    filledRows.map((row) => [row.field.label, row.values[0]]),
+    [
+      ["Family", "Test family"],
+      ["Format", "Test format"],
+    ],
+  );
+});
+
+test("names record columns with the version, or with the manufacturer when there are more", () => {
+  assert.deepEqual(
+    getRecordLabels([
+      { manufacturer: "Alpha", specificationVersion: "Older" },
+      { manufacturer: "Alpha" },
+    ]),
+    ["Older", "Version 2"],
+  );
+  assert.deepEqual(
+    getRecordLabels([
+      { manufacturer: "Alpha", specificationVersion: "Older" },
+      { manufacturer: "Beta" },
+      { manufacturer: "Alpha", specificationVersion: "Newer" },
+    ]),
+    ["Alpha · Older", "Alpha · Newer", "Beta"],
+  );
+});
+
+test("orders records by manufacturer in the same order as the labels", () => {
+  const ordered = orderByManufacturer([
+    { manufacturer: "Alpha", modelCode: "1" },
+    { manufacturer: "Beta", modelCode: "2" },
+    { manufacturer: "Alpha", modelCode: "3" },
+  ]);
+  assert.deepEqual(
+    ordered.map((record) => record.modelCode),
+    ["1", "3", "2"],
+  );
+});

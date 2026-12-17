@@ -3,7 +3,12 @@
  */
 
 import { parseCsv } from "./csv-parser.js";
-import { CSV_COLUMNS, REQUIRED_COLUMNS, SHEETED_SPECIFICATION_FIELDS } from "./fields.js";
+import {
+  AUTO_GATING_VALUES,
+  CSV_COLUMNS,
+  REQUIRED_COLUMNS,
+  SHEETED_SPECIFICATION_FIELDS,
+} from "./fields.js";
 import { parseNumericValue } from "./numeric-value.js";
 
 const NUMERIC_FIELDS = SHEETED_SPECIFICATION_FIELDS.filter((field) => field.isNumeric);
@@ -45,6 +50,13 @@ export function validateTubeData(columns, records) {
             `Use a number, "Over" number, "Less than" number or number "to" number.`,
         );
       }
+    }
+    const autoGating = record.autoGating ?? "";
+    if (autoGating !== "" && !AUTO_GATING_VALUES.includes(autoGating)) {
+      problems.push(
+        `Row ${rowNumber}: "autoGating" value "${autoGating}" is not permitted. ` +
+          `Use ${AUTO_GATING_VALUES.map((value) => `"${value}"`).join(" or ")}.`,
+      );
     }
   });
 
