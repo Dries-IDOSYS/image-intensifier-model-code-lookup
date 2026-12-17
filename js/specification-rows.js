@@ -3,7 +3,7 @@
  * This module has no DOM code, so the tests can use it directly.
  */
 
-import { SHEETED_SPECIFICATION_FIELDS } from "./fields.js";
+import { SPECIFICATION_TABLE_FIELDS } from "./fields.js";
 
 /**
  * Put records into groups by manufacturer. The order of the first record of each group stays.
@@ -49,7 +49,7 @@ export function buildSpecificationRows(tubeRecords) {
   const filledRows = [];
   const emptyFields = [];
 
-  for (const field of SHEETED_SPECIFICATION_FIELDS) {
+  for (const field of SPECIFICATION_TABLE_FIELDS) {
     const values = tubeRecords.map((tubeRecord) => (tubeRecord[field.key] ?? "").trim());
     if (values.every((value) => value === "")) {
       emptyFields.push(field);
