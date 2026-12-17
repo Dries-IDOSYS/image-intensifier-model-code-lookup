@@ -33,7 +33,7 @@ const DEFAULT_SUGGESTION_LIMIT = 8;
  * @param {Map<string, Record<string, string>[]>} tubeIndex
  * @param {string} typedCode
  * @param {number} [limit]
- * @returns {{ normalizedCode: string, modelCode: string, manufacturers: string[] }[]}
+ * @returns {{ kind: "code", normalizedCode: string, modelCode: string, manufacturers: string[] }[]}
  */
 export function findSuggestions(tubeIndex, typedCode, limit = DEFAULT_SUGGESTION_LIMIT) {
   const normalizedTypedCode = normalizeModelCode(typedCode);
@@ -45,6 +45,7 @@ export function findSuggestions(tubeIndex, typedCode, limit = DEFAULT_SUGGESTION
   for (const [normalizedCode, tubeRecords] of tubeIndex) {
     if (normalizedCode.startsWith(normalizedTypedCode)) {
       suggestions.push({
+        kind: "code",
         normalizedCode,
         modelCode: tubeRecords[0].modelCode,
         manufacturers: [...new Set(tubeRecords.map((tubeRecord) => tubeRecord.manufacturer))],

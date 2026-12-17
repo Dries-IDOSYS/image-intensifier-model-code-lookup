@@ -9,9 +9,11 @@ It does not need a build step.
 
 ## Status
 
-Version 0.5.2 has the search, the result tables with metric units and the footer.
+Version 0.6.0 has the search, the result tables with metric units and the footer.
 The search finds exact model code matches.
-While you type, a list shows the known codes that start with the typed characters.
+The search also finds categories: brand, family, colour, format and phosphor type.
+While you type, a list shows the known codes and categories that start with the typed characters.
+Each code and each category has its own page address.
 The "Code explanation" table shows the family, colour, format, auto-gating and output window from the CSV.
 The decoder is not part of this version.
 
@@ -29,6 +31,8 @@ The decoder is not part of this version.
 | `js/data-loader.js`              | Loads and checks `data/tubes.csv`.                         |
 | `js/normalize-code.js`           | Removes spaces and dashes from a model code.               |
 | `js/lookup.js`                   | Finds exact model code matches and suggestions.            |
+| `js/category-search.js`          | Finds categories, for example a family, in other forms.    |
+| `js/page-address.js`             | Reads and makes the page address for a code or a category. |
 | `js/search-combobox.js`          | Search field with the suggestion list.                     |
 | `js/specification-rows.js`       | Prepares the specification rows and finds differences.     |
 | `js/specification-table.js`      | Writes the "Sheeted specification" tables.                 |
@@ -149,6 +153,48 @@ The decoder will fill only the empty values in a later version.
 5. Save the file as `data/tubes.csv`. Replace the old file.
 
 The page accepts a comma or a semicolon as the delimiter.
+
+## Search
+
+Type a model code or a category value in the search field.
+The suggestion list shows codes and category values that start with the typed text.
+Select a category value to see the list of its tubes.
+
+### Category search
+
+The searchable categories are in `SEARCHABLE_CATEGORY_FIELDS` in `js/fields.js`.
+To make a new category searchable, add one line there.
+
+The search ignores letter case, accents, spaces, dashes, dots, underscores and slashes.
+The word "plus" is the same as "+".
+Thus `ECHO+`, `echo +` and `ECHO plus` find the same family.
+`MX-868` and `mx868` also find the same format.
+
+A typed text finds all values that start with it.
+Thus `ECHO` finds ECHO, ECHO+, ECHO14 and ECHO14+.
+`ECHO14+` finds only ECHO14+.
+In the suggestion list, a word inside a value also matches when it has 2 or more characters.
+Thus `compact` suggests "16 mm compact", and `P43` also suggests "P22/P43".
+The tube list of a value uses only the start of the full value.
+Thus the list for `DEP` does not include the tubes of "Photonis-DEP".
+
+### Page addresses
+
+Each result has its own page address. Copy the address to share the result.
+
+| Address           | Result                                        |
+| ----------------- | --------------------------------------------- |
+| `?code=RG1499B`   | The specification of one model code.          |
+| `?brand=Photonis` | The tubes of one brand.                       |
+| `?family=ECHO`    | The tubes of one family and its sub-families. |
+| `?colour=White`   | The tubes with one screen colour.             |
+| `?format=MX10160` | The tubes with one format.                    |
+| `?phosphor=P43`   | The tubes with one phosphor type.             |
+
+The category values in the address use the same search rules.
+Write `+` as `%2B` or as the word `plus` in an address, because `+` means a space there.
+The page keeps `?test` when it changes the address.
+The browser Back button returns to the last result.
 
 ## Test the page on your computer
 

@@ -4,11 +4,20 @@
  */
 
 import { startBackgroundScintillation } from "./background-scintillation.js";
+import {
+  countModelCodes,
+  createCategoryIndex,
+  findCategoryField,
+  findCategoryMatches,
+  findCategorySuggestions,
+  findDataValue,
+} from "./category-search.js";
 import { clearCodeExplanation, renderCodeExplanation } from "./code-explanation-table.js";
 import { formatDataUpdated, loadMetadata, loadTubeData } from "./data-loader.js";
 import { initializeFooterPanels } from "./footer-panels.js";
 import { createTubeIndex, findExactMatches, findSuggestions } from "./lookup.js";
 import { normalizeModelCode } from "./normalize-code.js";
+import { EMPTY_VIEW, createAddressSearch, readViewFromAddress } from "./page-address.js";
 import { initializeSearchCombobox } from "./search-combobox.js";
 import { renderSpecificationSections } from "./specification-table.js";
 import { watchTableOverflow } from "./table-overflow.js";
@@ -31,11 +40,13 @@ const codeExplanationTableElement = document.querySelector('[data-role="code-exp
 const specificationsElement = document.querySelector('[data-role="sheeted-specifications"]');
 const liveMessageElement = document.querySelector('[data-role="live-message"]');
 const searchInput = document.querySelector("#model-code-input");
+const categoryResultElement = document.querySelector('[data-role="category-result"]');
+const PAGE_TITLE = document.title;
 
 const TUBE_LIST_PANEL_ID = "tube-list-panel";
 
 let liveMessageTimer = 0;
-let hasTypedCode = false;
+let hasSearchText = false;
 let isTubeListOpen = false;
 
 /**
@@ -43,7 +54,7 @@ let isTubeListOpen = false;
  * Otherwise move it up, so the suggestions, the result or the list have more space.
  */
 function updatePageLayout() {
-  pageElement.classList.toggle("page--idle", !hasTypedCode && !isTubeListOpen);
+  pageElement.classList.toggle("page--idle", !hasSearchText && !isTubeListOpen);
 }
 
 /**
@@ -76,18 +87,56 @@ function showResultStatus(title, detail, isFound) {
 }
 
 /**
- * Show the result for the typed code.
+ * Change the page address and the page title to agree with the result.
+ * "push" makes a new browser history entry, so that the Back button returns to the last result.
+ * "replace" changes the current entry. This is for each typed character.
+ * "none" keeps the address. This is for the address that the user opened.
+ * @param {import("./page-address.js").PageView} view
+ * @param {"push" | "replace" | "none"} historyMode
+ */
+function updateAddress(view, historyMode) {
+  if (view.kind === "code") {
+    document.title = `${view.modelCode} · ${PAGE_TITLE}`;
+  } else if (view.kind === "category") {
+    document.title = `${view.value} · ${PAGE_TITLE}`;
+  } else {
+    document.title = PAGE_TITLE;
+  }
+
+  const newSearch = createAddressSearch(view, isTestMode);
+  if (historyMode === "none" || newSearch === window.location.search) {
+    return;
+  }
+  const newAddress = `${window.location.pathname}${newSearch}${window.location.hash}`;
+  if (historyMode === "push") {
+    history.pushState(null, "", newAddress);
+  } else {
+    history.replaceState(null, "", newAddress);
+  }
+}
+
+/** Remove the tables of the last result. */
+function clearResultTables() {
+  clearCodeExplanation(codeExplanationElement, codeExplanationTableElement);
+  specificationsElement.replaceChildren();
+  categoryResultElement.hidden = true;
+}
+
+/**
+ * Show the result for the text in the search field.
  * @param {Map<string, Record<string, string>[]>} tubeIndex
  * @param {string} typedCode
- * @param {{ modelCode: string }[]} suggestions
+ * @param {{ kind: string }[]} suggestions
+ * @param {"push" | "replace" | "none"} historyMode
  */
-function showSearchResult(tubeIndex, typedCode, suggestions) {
-  hasTypedCode = normalizeModelCode(typedCode) !== "";
+function showSearchResult(tubeIndex, typedCode, suggestions, historyMode) {
+  hasSearchText = normalizeModelCode(typedCode) !== "";
   updatePageLayout();
 
-  if (!hasTypedCode) {
+  if (!hasSearchText) {
     resultElement.hidden = true;
     announce("");
+    updateAddress(EMPTY_VIEW, historyMode);
     return;
   }
 
@@ -96,35 +145,75 @@ function showSearchResult(tubeIndex, typedCode, suggestions) {
   if (matchingRecords.length > 0) {
     const manufacturers = [...new Set(matchingRecords.map((record) => record.manufacturer))];
     showResultStatus(matchingRecords[0].modelCode, manufacturers.join(", "), true);
+    categoryResultElement.hidden = true;
     renderCodeExplanation(codeExplanationElement, codeExplanationTableElement, matchingRecords);
     renderSpecificationSections(specificationsElement, matchingRecords);
     watchTableOverflow(resultElement);
     resultElement.hidden = false;
     announce(`Code found: ${matchingRecords[0].modelCode}, ${manufacturers.join(", ")}.`);
+    updateAddress({ kind: "code", modelCode: matchingRecords[0].modelCode }, historyMode);
   } else if (suggestions.length > 0) {
     resultElement.hidden = true;
     const count = suggestions.length;
-    announce(`${count} ${count === 1 ? "code starts" : "codes start"} with these characters.`);
+    announce(`${count} ${count === 1 ? "suggestion" : "suggestions"} for these characters.`);
+    updateAddress(EMPTY_VIEW, historyMode);
   } else {
     showResultStatus(
-      "Code not found",
-      "This code is not in the list. Examine the code and type it again.",
+      "Not found",
+      "No code or category starts with this text. Examine the text and type it again.",
       false,
     );
-    clearCodeExplanation(codeExplanationElement, codeExplanationTableElement);
-    specificationsElement.replaceChildren();
+    clearResultTables();
     resultElement.hidden = false;
-    announce("Code not found.");
+    announce("Not found.");
+    updateAddress(EMPTY_VIEW, historyMode);
   }
 }
 
 /**
- * Put a code from the tube list in the search field and show its result.
- * @param {{ setCode: (modelCode: string) => void }} searchCombobox
- * @param {string} modelCode
+ * Show all tubes in one category, for example all tubes in the ECHO family.
+ * @param {import("./category-search.js").CategoryEntry[]} categoryIndex
+ * @param {(modelCode: string) => void} onSelectCode
+ * @param {string} fieldKey
+ * @param {string} typedValue
+ * @param {"push" | "replace" | "none"} historyMode
  */
-function selectCodeFromList(searchCombobox, modelCode) {
-  searchCombobox.setCode(modelCode);
+function showCategoryResult(categoryIndex, onSelectCode, fieldKey, typedValue, historyMode) {
+  const field = findCategoryField(fieldKey);
+  const value = findDataValue(categoryIndex, fieldKey, typedValue);
+  const matchingRecords = findCategoryMatches(categoryIndex, fieldKey, value);
+  const tubeCount = countModelCodes(matchingRecords);
+
+  hasSearchText = true;
+  updatePageLayout();
+  clearResultTables();
+
+  if (tubeCount > 0) {
+    const tubeWord = tubeCount === 1 ? "tube" : "tubes";
+    showResultStatus(value, `${field.label} · ${tubeCount} ${tubeWord}`, true);
+    renderTubeList(
+      document.querySelector('[data-role="category-result-head"]'),
+      document.querySelector('[data-role="category-result-rows"]'),
+      matchingRecords,
+      onSelectCode,
+    );
+    categoryResultElement.hidden = false;
+    watchTableOverflow(resultElement);
+    announce(`${field.label} ${value}: ${tubeCount} ${tubeWord} found.`);
+  } else {
+    showResultStatus(
+      "Not found",
+      `No tube has a ${field.label.toLowerCase()} that starts with this text.`,
+      false,
+    );
+    announce("Not found.");
+  }
+  resultElement.hidden = false;
+  updateAddress({ kind: "category", fieldKey, value }, historyMode);
+}
+
+/** Move to the top of the page and put the focus in the search field. */
+function returnToSearch() {
   const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
   searchInput.focus({ preventScroll: true });
@@ -153,25 +242,74 @@ async function initializeSearch() {
     }
 
     const tubeIndex = createTubeIndex(records);
+    const categoryIndex = createCategoryIndex(records);
+
+    /**
+     * Show the result for one page view, for example from the page address.
+     * @param {import("./page-address.js").PageView} view
+     * @param {"push" | "replace" | "none"} historyMode
+     */
+    const showView = (view, historyMode) => {
+      if (view.kind === "category") {
+        const value = findDataValue(categoryIndex, view.fieldKey, view.value);
+        searchCombobox.setText(value);
+        showCategoryResult(categoryIndex, selectCode, view.fieldKey, value, historyMode);
+      } else {
+        const modelCode = view.kind === "code" ? view.modelCode : "";
+        const suggestions = searchCombobox.setText(modelCode);
+        showSearchResult(tubeIndex, modelCode, suggestions, historyMode);
+      }
+    };
+
+    /**
+     * Show a code that the user selected in a list.
+     * @param {string} modelCode
+     */
+    const selectCode = (modelCode) => {
+      showView({ kind: "code", modelCode }, "push");
+      returnToSearch();
+    };
+
     const searchCombobox = initializeSearchCombobox({
       input: searchInput,
       listbox: document.querySelector("#model-code-suggestions"),
       clearButton: document.querySelector(".search__clear-button"),
-      getSuggestions: (typedCode) => findSuggestions(tubeIndex, typedCode),
-      onCodeChange: (typedCode, suggestions) => showSearchResult(tubeIndex, typedCode, suggestions),
+      getSuggestions: (typedText) => [
+        ...findCategorySuggestions(categoryIndex, typedText),
+        ...findSuggestions(tubeIndex, typedText),
+      ],
+      onInput: (typedText, suggestions) =>
+        showSearchResult(tubeIndex, typedText, suggestions, "replace"),
+      onSelect: (suggestion) => {
+        if (suggestion.kind === "category") {
+          showView(
+            { kind: "category", fieldKey: suggestion.field.key, value: suggestion.value },
+            "push",
+          );
+        } else {
+          showView({ kind: "code", modelCode: suggestion.modelCode }, "push");
+        }
+      },
     });
 
     renderTubeList(
       document.querySelector('[data-role="tube-list-head"]'),
       document.querySelector('[data-role="tube-list-rows"]'),
       records,
-      (modelCode) => selectCodeFromList(searchCombobox, modelCode),
+      selectCode,
     );
     watchTableOverflow(document.querySelector(".footer"));
 
-    // A code typed before the data loaded gets its result now.
-    if (searchInput.value !== "") {
-      searchCombobox.setCode(searchInput.value);
+    window.addEventListener("popstate", () => {
+      showView(readViewFromAddress(window.location.search), "none");
+    });
+
+    // The page address has priority. Else a code typed before the data loaded gets its result now.
+    const addressView = readViewFromAddress(window.location.search);
+    if (addressView.kind !== "empty") {
+      showView(addressView, "none");
+    } else if (searchInput.value !== "") {
+      showView({ kind: "code", modelCode: searchInput.value }, "replace");
     }
   } catch (error) {
     console.error(error);

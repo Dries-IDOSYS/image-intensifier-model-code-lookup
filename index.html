@@ -26,12 +26,12 @@
     <main class="page page--idle">
       <h1>Image intensifier model code lookup</h1>
       <p>
-        Type the model code from your tube or from its test sheet. Spaces and dashes are not
-        important.
+        Type the model code from your tube or from its test sheet. You can also type a brand,
+        family, colour, format or phosphor type. Spaces and dashes are not important.
       </p>
 
       <form class="search" role="search" autocomplete="off">
-        <label class="search__label" for="model-code-input">Model code</label>
+        <label class="search__label" for="model-code-input">Model code or category</label>
         <div class="search__field">
           <input
             class="search__input"
@@ -42,17 +42,17 @@
             aria-autocomplete="list"
             aria-expanded="false"
             aria-controls="model-code-suggestions"
-            placeholder="Type the code"
+            placeholder="Type a code, brand or family"
             spellcheck="false"
             autocapitalize="characters"
             autocorrect="off"
             enterkeyhint="search"
-            maxlength="30"
+            maxlength="40"
           />
           <button
             class="search__clear-button"
             type="button"
-            aria-label="Clear the model code"
+            aria-label="Clear the search text"
             hidden
           >
             ×
@@ -62,7 +62,7 @@
           class="suggestions"
           id="model-code-suggestions"
           role="listbox"
-          aria-label="Known codes"
+          aria-label="Known codes and categories"
           hidden
         ></ul>
       </form>
@@ -86,6 +86,19 @@
 
         <!-- One "Sheeted specification" section for each manufacturer with this code. -->
         <div data-role="sheeted-specifications"></div>
+
+        <!-- The tubes in a category, for example all tubes in one family. -->
+        <section aria-labelledby="category-result-title" data-role="category-result" hidden>
+          <h2 id="category-result-title">Matching tubes</h2>
+          <div class="data-table">
+            <div class="data-table__scroller" role="region" aria-labelledby="category-result-title">
+              <table class="data-table__table tube-list" aria-labelledby="category-result-title">
+                <thead data-role="category-result-head"></thead>
+                <tbody data-role="category-result-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
 
@@ -137,7 +150,7 @@
 
       <p class="footer__meta">
         <span class="footer__copyright"
-          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.5.2</span
+          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.6.0</span
         >
         <span class="footer__separator" aria-hidden="true">·</span>
         Data by
