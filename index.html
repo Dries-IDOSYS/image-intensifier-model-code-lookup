@@ -27,7 +27,7 @@
       <h1>Image intensifier model code lookup</h1>
       <p>
         Type the model code from your tube or from its test sheet. You can also type a brand,
-        family, colour, format or phosphor type. Spaces and dashes are not important.
+        family, color, format or phosphor type. Spaces and dashes are not important.
       </p>
 
       <form class="search" role="search" autocomplete="off">
@@ -78,10 +78,10 @@
       <div data-role="result" hidden>
         <p class="result-status" data-role="result-status"></p>
 
-        <!-- Filled from data/tubes.csv. Hidden when the tube has no values for it. -->
-        <section aria-labelledby="code-explanation-title" data-role="code-explanation" hidden>
-          <h2 id="code-explanation-title">Code explanation</h2>
-          <div data-role="code-explanation-table"></div>
+        <!-- The "Code" table. Values from data/tubes.csv now, and from the decoder later. -->
+        <section aria-labelledby="code-title" data-role="code" hidden>
+          <h2 id="code-title">Code</h2>
+          <div data-role="code-content"></div>
         </section>
 
         <!-- One "Sheeted specification" section for each manufacturer with this code. -->
@@ -150,7 +150,7 @@
 
       <p class="footer__meta">
         <span class="footer__copyright"
-          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.6.1</span
+          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.6.2</span
         >
         <span class="footer__separator" aria-hidden="true">·</span>
         Data by

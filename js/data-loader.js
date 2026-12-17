@@ -4,17 +4,14 @@
 
 import { parseCsv } from "./csv-parser.js";
 import {
-  AUTO_GATING_VALUES,
-  CODE_EXPLANATION_CSV_FIELDS,
   CSV_COLUMNS,
+  PERMITTED_VALUES,
   REQUIRED_COLUMNS,
   SHEETED_SPECIFICATION_FIELDS,
 } from "./fields.js";
 import { parseNumericValue } from "./numeric-value.js";
 
-const NUMERIC_FIELDS = [...CODE_EXPLANATION_CSV_FIELDS, ...SHEETED_SPECIFICATION_FIELDS].filter(
-  (field) => field.isNumeric,
-);
+const NUMERIC_FIELDS = SHEETED_SPECIFICATION_FIELDS.filter((field) => field.isNumeric);
 
 /**
  * Check the CSV columns and rows. Returns a list of problems.
@@ -54,12 +51,14 @@ export function validateTubeData(columns, records) {
         );
       }
     }
-    const autoGating = record.autoGating ?? "";
-    if (autoGating !== "" && !AUTO_GATING_VALUES.includes(autoGating)) {
-      problems.push(
-        `Row ${rowNumber}: "autoGating" value "${autoGating}" is not permitted. ` +
-          `Use ${AUTO_GATING_VALUES.map((value) => `"${value}"`).join(" or ")}.`,
-      );
+    for (const [key, permittedValues] of Object.entries(PERMITTED_VALUES)) {
+      const cellText = record[key] ?? "";
+      if (cellText !== "" && !permittedValues.includes(cellText)) {
+        problems.push(
+          `Row ${rowNumber}: "${key}" value "${cellText}" is not permitted. ` +
+            `Use ${permittedValues.map((value) => `"${value}"`).join(" or ")}.`,
+        );
+      }
     }
   });
 

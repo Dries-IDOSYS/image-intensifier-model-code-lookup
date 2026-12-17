@@ -1,20 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { validateTubeData } from "../js/data-loader.js";
-import { CODE_EXPLANATION_CSV_FIELDS, CSV_COLUMNS } from "../js/fields.js";
+import { CODE_FIELDS, CSV_COLUMNS, SPECIFICATION_TABLE_FIELDS } from "../js/fields.js";
 import {
   buildSpecificationRows,
   getRecordLabels,
   orderByManufacturer,
 } from "../js/specification-rows.js";
 
-test("puts the code explanation columns after the identity columns", () => {
+test("puts the code columns after the identity columns", () => {
   assert.deepEqual(CSV_COLUMNS.slice(0, 8), [
     "manufacturer",
     "modelCode",
     "specificationVersion",
     "family",
-    "colour",
+    "color",
     "format",
     "autoGating",
     "outputWindow",
@@ -37,18 +37,60 @@ test("reports an auto-gating value that is not Yes or No", () => {
   ]);
 });
 
-test("shows only the code explanation fields with a value", () => {
-  const { filledRows } = buildSpecificationRows(
-    [{ family: "Test family", format: "Test format", gain: "Test 1" }],
-    CODE_EXPLANATION_CSV_FIELDS,
+test("puts the code rows in the owner's order", () => {
+  assert.deepEqual(
+    CODE_FIELDS.map((field) => field.label),
+    [
+      "Brand",
+      "Family",
+      "Color",
+      "Series",
+      "Auto-gating",
+      "Image",
+      "Flag",
+      "Series number",
+      "Suffix",
+      "Format",
+    ],
+  );
+});
+
+test("puts empty code fields in the unknown list and leaves out sheet values", () => {
+  const { filledRows, emptyFields } = buildSpecificationRows(
+    [{ manufacturer: "Test", family: "Test family", format: "Test format", gain: "Test 1" }],
+    CODE_FIELDS,
   );
   assert.deepEqual(
     filledRows.map((row) => [row.field.label, row.values[0]]),
     [
+      ["Brand", "Test"],
       ["Family", "Test family"],
       ["Format", "Test format"],
     ],
   );
+  assert.equal(filledRows.length + emptyFields.length, CODE_FIELDS.length);
+});
+
+test("accepts Green, White and an empty value for color", () => {
+  const records = ["Green", "White", ""].map((color) => ({
+    manufacturer: "Test",
+    modelCode: "TST1",
+    color,
+  }));
+  assert.deepEqual(validateTubeData([...CSV_COLUMNS], records), []);
+});
+
+test("reports a color value that is not Green or White", () => {
+  const records = [{ manufacturer: "Test", modelCode: "TST1", color: "P43 green" }];
+  assert.deepEqual(validateTubeData([...CSV_COLUMNS], records), [
+    'Row 2: "color" value "P43 green" is not permitted. Use "Green" or "White".',
+  ]);
+});
+
+test("shows the output window in the sheeted specification, not in the code table", () => {
+  assert.ok(SPECIFICATION_TABLE_FIELDS.some((field) => field.key === "outputWindow"));
+  assert.ok(!SPECIFICATION_TABLE_FIELDS.some((field) => field.key === "manufacturer"));
+  assert.ok(!CODE_FIELDS.some((field) => field.key === "outputWindow"));
 });
 
 test("names record columns with the version, or with the manufacturer when there are more", () => {
@@ -82,10 +124,7 @@ test("orders records by manufacturer in the same order as the labels", () => {
 });
 
 test("shows the output window in mm and reports an unknown form", () => {
-  const { filledRows } = buildSpecificationRows(
-    [{ outputWindow: "18" }],
-    CODE_EXPLANATION_CSV_FIELDS,
-  );
+  const { filledRows } = buildSpecificationRows([{ outputWindow: "18" }]);
   assert.equal(filledRows[0].values[0], "18\u00A0mm");
   const records = [{ manufacturer: "Test", modelCode: "TST1", outputWindow: "18 mm" }];
   assert.equal(validateTubeData([...CSV_COLUMNS], records).length, 1);

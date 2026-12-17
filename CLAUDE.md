@@ -73,9 +73,13 @@ Data:
   `data/tubes.csv` when the address has `?test`. Keep these test tubes.
 - `data/metadata.json` field `dataUpdated` (`YYYY-MM-DD`) sets the date in "About this data".
 
-- `family`, `colour`, `format`, `autoGating` (`Yes`/`No`) and `outputWindow` (value in mm) are CSV columns.
-  They show in "Code explanation" (only rows with a value), not in "Sheeted specification".
-  Use `family` also for "series".
+- `family`, `color` (`Green`/`White`), `format`, `autoGating` (`Yes`/`No`) and `outputWindow` (value in mm)
+  are CSV columns. "Color" is the US spelling everywhere: label, column, `?color=`.
+- "Code" table (was "Code explanation"), rows in this order: Brand, Family, Color, Series, Auto-gating,
+  Image, Flag, Series number, Suffix, Format. Empty rows go to the closed list "Unknown values".
+  Legacy code `AB1234CD`: Series = `12`, Image = `3`, Flag = `4`, Suffix = `CD`.
+  Modern code: Series number = all 4 digits `1234`. Suffix = all characters after the 4 core digits.
+  Output window shows in "Sheeted specification", below useful cathode diameter.
 - A sheet value always has priority. The decoder fills only empty values.
   When the decoder value differs from the sheet value, the console shows a warning.
 
@@ -83,7 +87,7 @@ Search and results:
 
 - Exact match on the normalized code (uppercase, no spaces or dashes).
 - Suggestion list (combobox) of up to 8 codes that start with the typed text.
-- Category search (v0.6.0): brand, family, colour, format, phosphor type (`SEARCHABLE_CATEGORY_FIELDS`
+- Category search (v0.6.0): brand, family, color, format, phosphor type (`SEARCHABLE_CATEGORY_FIELDS`
   in `js/fields.js`). Up to 6 category suggestions come before the codes. Selecting one shows a list
   of its tubes. Spelling is tolerant: case, accents, spaces, dashes, dots, underscores and slashes
   are ignored, and "plus" is "+". A text finds all values that start with it, so "ECHO" finds the
@@ -92,25 +96,25 @@ Search and results:
   value uses only the start of the full value, so "DEP" does not list Photonis-DEP. A slash means
   "both": the lists for P22 and P43 both include P22/P43. DEP and DEDAL
   are separate companies; Photonis and Photonis-DEP are one company.
-- Page addresses: `?code=…` for a tube, `?brand=`, `?family=`, `?colour=`, `?format=`, `?phosphor=`
+- Page addresses: `?code=…` for a tube, `?brand=`, `?family=`, `?color=`, `?format=`, `?phosphor=`
   for a category. Selections make a history entry; typing replaces the current entry. `?test` stays.
 - Title and search field start in the vertical centre. They move up when the user types or opens
   "All known tubes". They move back when both are empty or closed. No animation with reduced motion.
-- "Sheeted specification": Brand first, then the sheet values. Empty values for each tube go to the
+- "Sheeted specification": only spec sheet values (no Brand). Empty values for each tube go to the
   closed disclosure "Values not on the sheet".
 - Wide tables show a fade at the edge that scrolls.
 
 Footer:
 
-- "About this data" panel, "All known tubes" panel (Brand, Model code, Family, Colour, Format),
+- "About this data" panel, "All known tubes" panel (Brand, Model code, Family, Color, Format),
   Discord credit for `@drieb`, and the IDOSYS copyright with the version.
 
 ## Open work
 
 - **Decoder** (next large step). A separate module next to `js/lookup.js`, with rules per
   manufacturer that the owner designs. It fills:
-  - the empty rows of the "Code explanation" table (fields in `js/fields.js`);
-  - empty Family, Colour and Format values in "All known tubes" (shown as "–");
+  - Series, Image, Flag, Series number and Suffix in the "Code" table (`CODE_FIELDS` in `js/fields.js`);
+  - empty Family, Color and Format values in "All known tubes" (shown as "–");
   - a status mark for generated values: orange `#f0a070` and blue `#7cc0ff`,
     always with a second sign, for example italics.
     If the decoder fills a field, that field must not also show as empty in the disclosure.

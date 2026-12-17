@@ -1,5 +1,5 @@
 /*
- * Search by category, for example brand, family or colour.
+ * Search by category, for example brand, family or color.
  * The searchable categories are in SEARCHABLE_CATEGORY_FIELDS in js/fields.js.
  *
  * Users write category values in different forms. These forms find the same value:

@@ -12,7 +12,7 @@ import {
   findCategorySuggestions,
   findDataValue,
 } from "./category-search.js";
-import { clearCodeExplanation, renderCodeExplanation } from "./code-explanation-table.js";
+import { clearCodeTable, renderCodeTable } from "./code-table.js";
 import { formatDataUpdated, loadMetadata, loadTubeData } from "./data-loader.js";
 import { initializeFooterPanels } from "./footer-panels.js";
 import { createTubeIndex, findExactMatches, findSuggestions } from "./lookup.js";
@@ -35,8 +35,8 @@ const LIVE_MESSAGE_DELAY_MILLISECONDS = 600;
 const pageElement = document.querySelector(".page");
 const resultElement = document.querySelector('[data-role="result"]');
 const resultStatusElement = document.querySelector('[data-role="result-status"]');
-const codeExplanationElement = document.querySelector('[data-role="code-explanation"]');
-const codeExplanationTableElement = document.querySelector('[data-role="code-explanation-table"]');
+const codeSectionElement = document.querySelector('[data-role="code"]');
+const codeContentElement = document.querySelector('[data-role="code-content"]');
 const specificationsElement = document.querySelector('[data-role="sheeted-specifications"]');
 const liveMessageElement = document.querySelector('[data-role="live-message"]');
 const searchInput = document.querySelector("#model-code-input");
@@ -117,7 +117,7 @@ function updateAddress(view, historyMode) {
 
 /** Remove the tables of the last result. */
 function clearResultTables() {
-  clearCodeExplanation(codeExplanationElement, codeExplanationTableElement);
+  clearCodeTable(codeSectionElement, codeContentElement);
   specificationsElement.replaceChildren();
   categoryResultElement.hidden = true;
 }
@@ -146,7 +146,7 @@ function showSearchResult(tubeIndex, typedCode, suggestions, historyMode) {
     const manufacturers = [...new Set(matchingRecords.map((record) => record.manufacturer))];
     showResultStatus(matchingRecords[0].modelCode, manufacturers.join(", "), true);
     categoryResultElement.hidden = true;
-    renderCodeExplanation(codeExplanationElement, codeExplanationTableElement, matchingRecords);
+    renderCodeTable(codeSectionElement, codeContentElement, matchingRecords);
     renderSpecificationSections(specificationsElement, matchingRecords);
     watchTableOverflow(resultElement);
     resultElement.hidden = false;
