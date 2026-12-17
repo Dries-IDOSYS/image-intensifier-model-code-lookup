@@ -173,8 +173,10 @@ Thus `ECHO+`, `echo +` and `ECHO plus` find the same family.
 A typed text finds all values that start with it.
 Thus `ECHO` finds ECHO, ECHO+, ECHO14 and ECHO14+.
 `ECHO14+` finds only ECHO14+.
-A word inside a value also matches when it has 2 or more characters.
-Thus `compact` finds "16 mm compact", and `P43` finds "P22/P43".
+In the suggestion list, a word inside a value also matches when it has 2 or more characters.
+Thus `compact` suggests "16 mm compact", and `P43` also suggests "P22/P43".
+The tube list of a value uses only the start of the full value.
+Thus the list for `DEP` does not include the tubes of "Photonis-DEP".
 
 ### Page addresses
 

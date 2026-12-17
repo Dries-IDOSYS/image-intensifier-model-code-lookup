@@ -69,8 +69,14 @@ test("finds values with other spellings", () => {
   assert.deepEqual(matchedCodes("format", "16"), ["TA3"]);
   assert.deepEqual(matchedCodes("format", "compact"), ["TA3"]);
   assert.deepEqual(matchedCodes("family", "ops2"), ["TB1"]);
-  assert.deepEqual(matchedCodes("phosphorType", "P20"), ["TA4", "TB1"]);
-  assert.deepEqual(matchedCodes("manufacturer", "beta"), ["TA4", "TB1", "TB2", "TB2"]);
+  assert.deepEqual(matchedCodes("family", "XD 4"), ["TB2", "TB2"]);
+});
+
+test("a tube list uses the start of the full value, and words only when nothing starts with it", () => {
+  assert.deepEqual(matchedCodes("phosphorType", "P20"), ["TB1"]);
+  assert.deepEqual(matchedCodes("phosphorType", "P10"), ["TA4"]);
+  assert.deepEqual(matchedCodes("manufacturer", "beta"), ["TB1", "TB2", "TB2"]);
+  assert.deepEqual(matchedCodes("manufacturer", "alpha"), ["TA1", "TA2", "TA3", "TA4"]);
 });
 
 test("finds a plus that the user did not type fully yet", () => {
@@ -81,6 +87,7 @@ test("finds a plus that the user did not type fully yet", () => {
 test("suggests the same value first, then in category order", () => {
   assert.deepEqual(suggestedValues("nova14"), ["Family: NOVA14", "Family: NOVA14+"]);
   assert.deepEqual(suggestedValues("p20"), ["Phosphor type: P20", "Phosphor type: P10/P20"]);
+  assert.deepEqual(suggestedValues("beta"), ["Brand: Beta", "Brand: Alpha-Beta"]);
   assert.deepEqual(suggestedValues("al"), ["Brand: Alpha", "Brand: Alpha-Beta"]);
 });
 

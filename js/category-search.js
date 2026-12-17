@@ -9,8 +9,10 @@
  *
  * A typed text finds all values that start with it. Thus "ECHO" finds ECHO, ECHO+, ECHO14 and
  * ECHO14+, but "ECHO14+" finds only ECHO14+.
- * A word inside a value also matches when it has 2 or more characters.
- * Thus "compact" finds "16 mm compact", and "P43" finds "P22/P43".
+ * In the suggestions, a word inside a value also matches when it has 2 or more characters.
+ * Thus "compact" suggests "16 mm compact", and "P43" also suggests "P22/P43".
+ * The tube list for a value uses only the start of the full value. Thus "DEP" does not list
+ * the tubes of "Photonis-DEP".
  */
 
 import { SEARCHABLE_CATEGORY_FIELDS } from "./fields.js";
@@ -156,6 +158,9 @@ export function findCategoryField(keyOrUrlParameter, fields = SEARCHABLE_CATEGOR
 
 /**
  * Find the tube records in one category that match a typed value.
+ * A value must start with the typed value. Thus "DEP" does not find "Photonis-DEP".
+ * When no value starts with it, a word inside a value can match. Thus "compact" finds
+ * "16 mm compact".
  * The order of the records is not defined. Sort them before you show them.
  * @param {CategoryEntry[]} categoryIndex
  * @param {string} fieldKey
@@ -164,11 +169,15 @@ export function findCategoryField(keyOrUrlParameter, fields = SEARCHABLE_CATEGOR
  */
 export function findCategoryMatches(categoryIndex, fieldKey, typedValue) {
   const typedForms = createTypedForms(typedValue);
-  return categoryIndex
-    .filter(
-      (entry) => entry.field.key === fieldKey && startsWithTypedText(entry.searchKeys, typedForms),
-    )
-    .flatMap((entry) => entry.tubeRecords);
+  const fieldEntries = categoryIndex.filter((entry) => entry.field.key === fieldKey);
+  const fullValueEntries = fieldEntries.filter((entry) =>
+    startsWithTypedText([entry.normalizedValue], typedForms),
+  );
+  const matchingEntries =
+    fullValueEntries.length > 0
+      ? fullValueEntries
+      : fieldEntries.filter((entry) => startsWithTypedText(entry.searchKeys, typedForms));
+  return matchingEntries.flatMap((entry) => entry.tubeRecords);
 }
 
 /**

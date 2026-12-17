@@ -87,7 +87,10 @@ Search and results:
   in `js/fields.js`). Up to 6 category suggestions come before the codes. Selecting one shows a list
   of its tubes. Spelling is tolerant: case, accents, spaces, dashes, dots, underscores and slashes
   are ignored, and "plus" is "+". A text finds all values that start with it, so "ECHO" finds the
-  whole ECHO family (ECHO+, ECHO14, ECHO14+). Words of 2+ characters inside a value also match.
+  whole ECHO family (ECHO+, ECHO14, ECHO14+), and "ECHO14" finds ECHO14 and ECHO14+. Words of
+  2+ characters inside a value also give suggestions ("P43" suggests "P22/P43"). The tube list of a
+  value uses only the start of the full value, so "DEP" does not list Photonis-DEP. DEP and DEDAL
+  are separate companies; Photonis and Photonis-DEP are one company.
 - Page addresses: `?code=…` for a tube, `?brand=`, `?family=`, `?colour=`, `?format=`, `?phosphor=`
   for a category. Selections make a history entry; typing replaces the current entry. `?test` stays.
 - Title and search field start in the vertical centre. They move up when the user types or opens
