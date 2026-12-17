@@ -12,46 +12,38 @@ export const IDENTITY_FIELDS = Object.freeze([
 ]);
 
 /**
- * Rows in the "Code explanation" table.
- * Some values come from the CSV, see CODE_EXPLANATION_CSV_KEYS.
- * The decoder will supply the other values in a later version.
+ * Rows in the "Code" table, in page order.
+ * Brand, family, color, auto-gating and format come from data/tubes.csv.
+ * The decoder will supply the other values in a later version. Until then they are empty.
  * A value from the sheet always has priority over a value from the decoder.
  */
-export const CODE_EXPLANATION_FIELDS = Object.freeze([
-  { key: "brand", label: "Brand" },
-  { key: "colour", label: "Colour" },
+export const CODE_FIELDS = Object.freeze([
+  { key: "manufacturer", label: "Brand" },
   { key: "family", label: "Family" },
-  { key: "modelNumber", label: "Model number" },
+  { key: "color", label: "Color" },
+  { key: "series", label: "Series" },
+  { key: "autoGating", label: "Auto-gating" },
   { key: "image", label: "Image" },
   { key: "flag", label: "Flag" },
+  { key: "seriesNumber", label: "Series number" },
   { key: "suffix", label: "Suffix" },
-  { key: "variant", label: "Variant" },
-  { key: "autoGating", label: "Auto-gating" },
   { key: "format", label: "Format" },
-  { key: "outputWindow", label: "Output window", isNumeric: true, unit: "mm" },
-  { key: "interface", label: "Interface" },
 ]);
 
 /**
- * "Code explanation" values that the owner writes in data/tubes.csv, in CSV column order.
- * autoGating must be "Yes" or "No". outputWindow is a value in mm, see js/numeric-value.js.
- * The other columns are text as the sheet shows it.
+ * Columns after the identity columns in data/tubes.csv, in CSV column order.
+ * outputWindow shows in "Sheeted specification", but its CSV column stays here.
  */
-export const CODE_EXPLANATION_CSV_KEYS = Object.freeze([
-  "family",
-  "colour",
-  "format",
-  "autoGating",
-  "outputWindow",
-]);
+const CODE_CSV_KEYS = Object.freeze(["family", "color", "format", "autoGating", "outputWindow"]);
 
-/** Rows in the "Code explanation" table that come from data/tubes.csv. */
-export const CODE_EXPLANATION_CSV_FIELDS = Object.freeze(
-  CODE_EXPLANATION_FIELDS.filter((field) => CODE_EXPLANATION_CSV_KEYS.includes(field.key)),
-);
-
-/** Permitted values in the "autoGating" column. */
-export const AUTO_GATING_VALUES = Object.freeze(["Yes", "No"]);
+/**
+ * Columns that permit only some values. Other values give a console warning.
+ * Only green and white phosphor screens are in modern tubes.
+ */
+export const PERMITTED_VALUES = Object.freeze({
+  color: Object.freeze(["Green", "White"]),
+  autoGating: Object.freeze(["Yes", "No"]),
+});
 
 /**
  * Values from the manufacturer test sheet. These come from data/tubes.csv.
@@ -76,6 +68,7 @@ export const SHEETED_SPECIFICATION_FIELDS = Object.freeze([
   { key: "equivalentBackgroundIllumination", label: "EBI", isNumeric: true, unit: "µlx" },
   { key: "halo", label: "Halo", isNumeric: true, unit: "mm" },
   { key: "usefulCathodeDiameter", label: "Useful cathode diameter", isNumeric: true, unit: "mm" },
+  { key: "outputWindow", label: "Output window", isNumeric: true, unit: "mm" },
   { key: "egacType", label: "EGAC type" },
   // Text with its unit in the value: the unit can be V or Ω.
   { key: "egacRange", label: "EGAC range" },
@@ -83,24 +76,18 @@ export const SHEETED_SPECIFICATION_FIELDS = Object.freeze([
   { key: "source", label: "Source" },
 ]);
 
-/**
- * Rows in the "Sheeted specification" table: the brand first, then the sheet values.
- * The brand comes from the "manufacturer" column.
- */
-export const SPECIFICATION_TABLE_FIELDS = Object.freeze([
-  { key: "manufacturer", label: "Brand" },
-  ...SHEETED_SPECIFICATION_FIELDS,
-]);
+/** Rows in the "Sheeted specification" table: only the values from the test sheet. */
+export const SPECIFICATION_TABLE_FIELDS = SHEETED_SPECIFICATION_FIELDS;
 
 /**
  * Columns in the "All known tubes" list.
- * Family, colour and format come from data/tubes.csv. The decoder will fill empty values later.
+ * Family, color and format come from data/tubes.csv. The decoder will fill empty values later.
  */
 export const TUBE_LIST_FIELDS = Object.freeze([
   { key: "manufacturer", label: "Brand" },
   { key: "modelCode", label: "Model code" },
   { key: "family", label: "Family" },
-  { key: "colour", label: "Colour" },
+  { key: "color", label: "Color" },
   { key: "format", label: "Format" },
 ]);
 
@@ -112,7 +99,7 @@ export const TUBE_LIST_FIELDS = Object.freeze([
 export const SEARCHABLE_CATEGORY_FIELDS = Object.freeze([
   { key: "manufacturer", label: "Brand", urlParameter: "brand" },
   { key: "family", label: "Family", urlParameter: "family" },
-  { key: "colour", label: "Colour", urlParameter: "colour" },
+  { key: "color", label: "Color", urlParameter: "color" },
   { key: "format", label: "Format", urlParameter: "format" },
   { key: "phosphorType", label: "Phosphor type", urlParameter: "phosphor" },
 ]);
@@ -120,8 +107,10 @@ export const SEARCHABLE_CATEGORY_FIELDS = Object.freeze([
 /** All columns in data/tubes.csv, in order. */
 export const CSV_COLUMNS = Object.freeze([
   ...IDENTITY_FIELDS.map((field) => field.key),
-  ...CODE_EXPLANATION_CSV_KEYS,
-  ...SHEETED_SPECIFICATION_FIELDS.map((field) => field.key),
+  ...CODE_CSV_KEYS,
+  ...SHEETED_SPECIFICATION_FIELDS.map((field) => field.key).filter(
+    (key) => !CODE_CSV_KEYS.includes(key),
+  ),
 ]);
 
 /** Columns that must have a value in each row. */

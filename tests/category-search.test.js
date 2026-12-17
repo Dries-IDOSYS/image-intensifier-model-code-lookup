@@ -12,8 +12,8 @@ import {
 
 // Test data only. These codes and values are not real tubes.
 const testRecords = [
-  { manufacturer: "Alpha", modelCode: "TA1", family: "NOVA", format: "MX-100", colour: "Green" },
-  { manufacturer: "Alpha", modelCode: "TA2", family: "NOVA+", format: "MX-100", colour: "green" },
+  { manufacturer: "Alpha", modelCode: "TA1", family: "NOVA", format: "MX-100", color: "Green" },
+  { manufacturer: "Alpha", modelCode: "TA2", family: "NOVA+", format: "MX-100", color: "green" },
   { manufacturer: "Alpha", modelCode: "TA3", family: "NOVA14", format: "16 mm compact" },
   { manufacturer: "Alpha-Beta", modelCode: "TA4", family: "NOVA14+", phosphorType: "P10/P20" },
   { manufacturer: "Beta", modelCode: "TB1", family: "OPS.2", phosphorType: "P20" },
@@ -51,10 +51,10 @@ test("makes search keys for the full value and for words of 2 or more characters
 });
 
 test("merges values that are different only in their form", () => {
-  const colourEntries = categoryIndex.filter((entry) => entry.field.key === "colour");
-  assert.equal(colourEntries.length, 1);
-  assert.equal(colourEntries[0].value, "Green");
-  assert.equal(colourEntries[0].tubeRecords.length, 2);
+  const colorEntries = categoryIndex.filter((entry) => entry.field.key === "color");
+  assert.equal(colorEntries.length, 1);
+  assert.equal(colorEntries[0].value, "Green");
+  assert.equal(colorEntries[0].tubeRecords.length, 2);
 });
 
 test("a family name finds all families that start with it", () => {

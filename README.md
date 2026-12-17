@@ -9,12 +9,12 @@ It does not need a build step.
 
 ## Status
 
-Version 0.6.1 has the search, the result tables with metric units and the footer.
+Version 0.7.0 has the search, the result tables with metric units and the footer.
 The search finds exact model code matches.
-The search also finds categories: brand, family, colour, format and phosphor type.
+The search also finds categories: brand, family, color, format and phosphor type.
 While you type, a list shows the known codes and categories that start with the typed characters.
 Each code and each category has its own page address.
-The "Code explanation" table shows the family, colour, format, auto-gating and output window from the CSV.
+The "Code" table shows the brand, family, color, auto-gating and format from the CSV.
 The decoder is not part of this version.
 
 ## Folders and files
@@ -36,7 +36,7 @@ The decoder is not part of this version.
 | `js/search-combobox.js`          | Search field with the suggestion list.                     |
 | `js/specification-rows.js`       | Prepares the specification rows and finds differences.     |
 | `js/specification-table.js`      | Writes the "Sheeted specification" tables.                 |
-| `js/code-explanation-table.js`   | Writes the "Code explanation" table.                       |
+| `js/code-table.js`               | Writes the "Code" table.                                   |
 | `js/table-overflow.js`           | Shows a fade when a table continues outside the screen.    |
 | `js/dom-helpers.js`              | Small helpers to make page elements.                       |
 | `js/tube-list.js`                | Writes the "All known tubes" list.                         |
@@ -60,8 +60,8 @@ Each row is one tube specification.
 | `manufacturer`                     | Yes      | Text   | Manufacturer name, for example Photonis.                              |
 | `modelCode`                        | Yes      | Text   | Model code as printed on the tube or the sheet.                       |
 | `specificationVersion`             | No       | Text   | Use this only when one model code has more than one sheet.            |
-| `family`                           | No       | Text   | Family or series name, as the sheet shows it.                         |
-| `colour`                           | No       | Text   | Screen colour, for example green or white.                            |
+| `family`                           | No       | Text   | Family name, as the sheet shows it, for example ECHO or XR5.          |
+| `color`                            | No       | Text   | Screen color. Write `Green` or `White`.                               |
 | `format`                           | No       | Text   | Tube format, for example MX10160 or 16 mm compact.                    |
 | `autoGating`                       | No       | Yes/No | Write `Yes` or `No`.                                                  |
 | `outputWindow`                     | No       | Value  | Output window in mm, for example `18`.                                |
@@ -130,14 +130,17 @@ Set this date in `data/metadata.json`.
 Use the format `YYYY-MM-DD`, for example `"dataUpdated": "2026-12-17"`.
 The page does not show the date when the value is empty.
 
-### Code explanation columns
+### Code columns
 
-The page shows `family`, `colour`, `format`, `autoGating` and `outputWindow` in the "Code explanation" table.
-The table shows only the rows with a value.
-The page hides the table when the tube has none of these values.
-The "All known tubes" list also shows the family, the colour and the format.
+The "Code" table shows these rows, in this order:
+Brand, Family, Color, Series, Auto-gating, Image, Flag, Series number, Suffix and Format.
+Brand comes from `manufacturer`. Family, color, auto-gating and format come from their columns.
+The decoder will supply series, image, flag, series number and suffix in a later version.
+Rows without a value go to the closed list "Unknown values" below the table.
+The "Sheeted specification" table shows `outputWindow`, below the useful cathode diameter.
+The "All known tubes" list also shows the family, the color and the format.
 
-Use `family` also when the manufacturer uses the word "series".
+Write `color` as `Green` or `White`, with a capital letter.
 Write `autoGating` as `Yes` or `No`, with a capital letter.
 For other values, the browser console names the row.
 
@@ -189,7 +192,7 @@ Each result has its own page address. Copy the address to share the result.
 | `?code=RG1499B`   | The specification of one model code.          |
 | `?brand=Photonis` | The tubes of one brand.                       |
 | `?family=ECHO`    | The tubes of one family and its sub-families. |
-| `?colour=White`   | The tubes with one screen colour.             |
+| `?color=White`    | The tubes with one screen color.              |
 | `?format=MX10160` | The tubes with one format.                    |
 | `?phosphor=P43`   | The tubes with one phosphor type.             |
 

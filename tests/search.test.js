@@ -81,13 +81,10 @@ test("never marks a single record as different", () => {
   assert.equal(filledRows[0].isDifferent, false);
 });
 
-test("puts the brand from the manufacturer column in the first row", () => {
+test("shows only sheet values in the sheeted specification, without the brand", () => {
   const { filledRows } = buildSpecificationRows([{ manufacturer: "Test Alpha", gain: "Test 1" }]);
   assert.deepEqual(
     filledRows.map((row) => [row.field.label, row.values[0]]),
-    [
-      ["Brand", "Test Alpha"],
-      ["Gain", "Test 1"],
-    ],
+    [["Gain", "Test 1"]],
   );
 });

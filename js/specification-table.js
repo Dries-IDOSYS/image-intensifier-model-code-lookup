@@ -11,6 +11,7 @@ import {
 } from "./specification-rows.js";
 
 const NOT_ON_SHEET_TEXT = "Not on the sheet";
+const NOT_ON_SHEET_SUMMARY_TEXT = "Values not on the sheet";
 const DIFFERENT_TEXT = "Versions are different";
 
 /**
@@ -35,9 +36,10 @@ export function createVersionHeader(versionLabels) {
 /**
  * Make one row: a label and one value for each version.
  * @param {{ field: { label: string }, values: string[], isDifferent: boolean }} specificationRow
+ * @param {string} [emptyText] Screen reader text for an empty value.
  * @returns {HTMLTableRowElement}
  */
-export function createValueRow({ field, values, isDifferent }) {
+export function createValueRow({ field, values, isDifferent }, emptyText = NOT_ON_SHEET_TEXT) {
   const row = createElement("tr", "data-table__row");
   const label = createElement("th", "data-table__label", field.label);
   label.scope = "row";
@@ -54,7 +56,7 @@ export function createValueRow({ field, values, isDifferent }) {
     const cell = createElement("td", "data-table__value");
     if (value === "") {
       cell.classList.add("data-table__value--empty");
-      cell.append(createEmptyValue(NOT_ON_SHEET_TEXT));
+      cell.append(createEmptyValue(emptyText));
     } else {
       cell.textContent = value;
     }
@@ -67,15 +69,22 @@ export function createValueRow({ field, values, isDifferent }) {
  * Make the closed list with the fields that have no value.
  * @param {{ label: string }[]} emptyFields
  * @param {string} idPrefix
+ * @param {string} [summaryText] The visible name of the list. The count follows it.
+ * @param {string} [emptyText] Screen reader text for an empty value.
  * @returns {HTMLDetailsElement}
  */
-function createEmptyFieldsDisclosure(emptyFields, idPrefix) {
+export function createEmptyFieldsDisclosure(
+  emptyFields,
+  idPrefix,
+  summaryText = NOT_ON_SHEET_SUMMARY_TEXT,
+  emptyText = NOT_ON_SHEET_TEXT,
+) {
   const disclosure = createElement("details", "disclosure");
   const summaryId = `${idPrefix}-empty-summary`;
   const summary = createElement(
     "summary",
     "disclosure__summary",
-    `Values not on the sheet (${emptyFields.length})`,
+    `${summaryText} (${emptyFields.length})`,
   );
   summary.id = summaryId;
 
@@ -86,7 +95,7 @@ function createEmptyFieldsDisclosure(emptyFields, idPrefix) {
     const label = createElement("th", "data-table__label", field.label);
     label.scope = "row";
     const value = createElement("td", "data-table__value data-table__value--empty");
-    value.append(createEmptyValue(NOT_ON_SHEET_TEXT));
+    value.append(createEmptyValue(emptyText));
     row.append(label, value);
     body.append(row);
   }
@@ -128,7 +137,7 @@ function createSpecificationSection(group, groupIndex, showManufacturer) {
       table.append(createVersionHeader(getVersionLabels(group.tubeRecords)));
     }
     const body = createElement("tbody");
-    body.append(...filledRows.map(createValueRow));
+    body.append(...filledRows.map((filledRow) => createValueRow(filledRow)));
     table.append(body);
     section.append(createScrollableTable(table, headingId));
   }
