@@ -28,13 +28,14 @@ export const CODE_EXPLANATION_FIELDS = Object.freeze([
   { key: "variant", label: "Variant" },
   { key: "autoGating", label: "Auto-gating" },
   { key: "format", label: "Format" },
-  { key: "inputWindow", label: "Input window" },
+  { key: "inputWindow", label: "Input window", isNumeric: true, unit: "mm" },
   { key: "interface", label: "Interface" },
 ]);
 
 /**
  * "Code explanation" values that the owner writes in data/tubes.csv, in CSV column order.
- * autoGating must be "Yes" or "No". The other columns are text as the sheet shows it.
+ * autoGating must be "Yes" or "No". inputWindow is a value in mm, see js/numeric-value.js.
+ * The other columns are text as the sheet shows it.
  */
 export const CODE_EXPLANATION_CSV_KEYS = Object.freeze([
   "family",

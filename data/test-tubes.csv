@@ -1,7 +1,7 @@
 manufacturer;modelCode;specificationVersion;family;colour;format;autoGating;inputWindow;phosphorType;signalToNoiseRatio;resolution;figureOfMerit;gain;equivalentBackgroundIllumination;halo;usefulCathodeDiameter;egacType;egacRange;introductionDate;source
-Test Alpha;TST-100;Older specification;Test family A;Test green;Test format 18 mm;Yes;Test glass;Test phosphor;Over 10;Over 20;Over 200;1000 to 2000;Less than 0.5;;Over 10;;;;Test sheet A
-Test Alpha;TST100;Newer specification;Test family A;Test green;Test format 18 mm;No;Test glass;Test phosphor;Over 10;Over 20;Over 200;1500 to 2500;Less than 0,5;;Over 10;;;;Test sheet B
+Test Alpha;TST-100;Older specification;Test family A;Test green;Test format 18 mm;Yes;18;Test phosphor;Over 10;Over 20;Over 200;1000 to 2000;Less than 0.5;;Over 10;;;;Test sheet A
+Test Alpha;TST100;Newer specification;Test family A;Test green;Test format 18 mm;No;18;Test phosphor;Over 10;Over 20;Over 200;1500 to 2500;Less than 0,5;;Over 10;;;;Test sheet B
 Test Alpha;TST101;;Test family A;;;;;Test phosphor;Over 12;;;;;;;;;;Test sheet C
 Test Beta;TST-200;;;;;;;"Test, with comma";15;Over 25;;Over 3000;;Less than 1.5;;Test EGAC type;Test 1 V to 2 V;;Test sheet D
-Test Beta;TST-1000-WITH-A-VERY-LONG-CODE;;Test family B with a long name;Test white;Test format 16 mm compact;Yes;Test fiber optic;Test phosphor with a long name for overflow;Over 20;Over 30;Over 600;12345 to 67890;Less than 0.25;Less than 1.25;Over 16.5;Test EGAC type;Test 3 kΩ to 4 kΩ;Test date;Test sheet E
+Test Beta;TST-1000-WITH-A-VERY-LONG-CODE;;Test family B with a long name;Test white;Test format 16 mm compact;Yes;16;Test phosphor with a long name for overflow;Over 20;Over 30;Over 600;12345 to 67890;Less than 0.25;Less than 1.25;Over 16.5;Test EGAC type;Test 3 kΩ to 4 kΩ;Test date;Test sheet E
 Test Beta;TST-300;;;;;Maybe;;Test phosphor;Over 10;Over 20 lp/mm;;16,000;;;;;;;Test sheet F: values with an unknown form

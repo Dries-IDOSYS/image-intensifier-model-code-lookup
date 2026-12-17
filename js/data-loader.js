@@ -5,13 +5,16 @@
 import { parseCsv } from "./csv-parser.js";
 import {
   AUTO_GATING_VALUES,
+  CODE_EXPLANATION_CSV_FIELDS,
   CSV_COLUMNS,
   REQUIRED_COLUMNS,
   SHEETED_SPECIFICATION_FIELDS,
 } from "./fields.js";
 import { parseNumericValue } from "./numeric-value.js";
 
-const NUMERIC_FIELDS = SHEETED_SPECIFICATION_FIELDS.filter((field) => field.isNumeric);
+const NUMERIC_FIELDS = [...CODE_EXPLANATION_CSV_FIELDS, ...SHEETED_SPECIFICATION_FIELDS].filter(
+  (field) => field.isNumeric,
+);
 
 /**
  * Check the CSV columns and rows. Returns a list of problems.
