@@ -133,7 +133,33 @@
   text-align: right;
 }
 
-/* ---------- Data table (sheeted specification, tube list) ---------- */
+/* ---------- Result status ---------- */
+
+.result-status {
+  margin: var(--space-large) 0 var(--space-small);
+  padding: 0.7rem var(--space-medium);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.result-status__detail {
+  display: block;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.result-status--not-found {
+  border-style: dashed;
+  border-color: var(--color-text-muted);
+  color: var(--color-text);
+}
+
+/* ---------- Data table (code explanation, sheeted specification, tube list) ---------- */
 
 .data-table {
   position: relative;

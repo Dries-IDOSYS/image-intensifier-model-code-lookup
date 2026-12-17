@@ -12,6 +12,7 @@ import {
   findCategorySuggestions,
   findDataValue,
 } from "./category-search.js";
+import { clearCodeExplanation, renderCodeExplanation } from "./code-explanation-table.js";
 import { formatDataUpdated, loadMetadata, loadTubeData } from "./data-loader.js";
 import { initializeFooterPanels } from "./footer-panels.js";
 import { createTubeIndex, findExactMatches, findSuggestions } from "./lookup.js";
@@ -33,6 +34,9 @@ const LIVE_MESSAGE_DELAY_MILLISECONDS = 600;
 
 const pageElement = document.querySelector(".page");
 const resultElement = document.querySelector('[data-role="result"]');
+const resultStatusElement = document.querySelector('[data-role="result-status"]');
+const codeExplanationElement = document.querySelector('[data-role="code-explanation"]');
+const codeExplanationTableElement = document.querySelector('[data-role="code-explanation-table"]');
 const specificationsElement = document.querySelector('[data-role="sheeted-specifications"]');
 const liveMessageElement = document.querySelector('[data-role="live-message"]');
 const searchInput = document.querySelector("#model-code-input");
@@ -66,6 +70,23 @@ function announce(message) {
 }
 
 /**
+ * Write the result status text.
+ * @param {string} title
+ * @param {string} detail
+ * @param {boolean} isFound
+ */
+function showResultStatus(title, detail, isFound) {
+  resultStatusElement.classList.toggle("result-status--not-found", !isFound);
+  resultStatusElement.replaceChildren(document.createTextNode(title));
+  if (detail) {
+    const detailElement = document.createElement("small");
+    detailElement.className = "result-status__detail";
+    detailElement.textContent = detail;
+    resultStatusElement.append(detailElement);
+  }
+}
+
+/**
  * Change the page address and the page title to agree with the result.
  * "push" makes a new browser history entry, so that the Back button returns to the last result.
  * "replace" changes the current entry. This is for each typed character.
@@ -96,6 +117,7 @@ function updateAddress(view, historyMode) {
 
 /** Remove the tables of the last result. */
 function clearResultTables() {
+  clearCodeExplanation(codeExplanationElement, codeExplanationTableElement);
   specificationsElement.replaceChildren();
   categoryResultElement.hidden = true;
 }
@@ -122,7 +144,9 @@ function showSearchResult(tubeIndex, typedCode, suggestions, historyMode) {
 
   if (matchingRecords.length > 0) {
     const manufacturers = [...new Set(matchingRecords.map((record) => record.manufacturer))];
+    showResultStatus(matchingRecords[0].modelCode, manufacturers.join(", "), true);
     categoryResultElement.hidden = true;
+    renderCodeExplanation(codeExplanationElement, codeExplanationTableElement, matchingRecords);
     renderSpecificationSections(specificationsElement, matchingRecords);
     watchTableOverflow(resultElement);
     resultElement.hidden = false;
@@ -134,8 +158,13 @@ function showSearchResult(tubeIndex, typedCode, suggestions, historyMode) {
     announce(`${count} ${count === 1 ? "suggestion" : "suggestions"} for these characters.`);
     updateAddress(EMPTY_VIEW, historyMode);
   } else {
+    showResultStatus(
+      "Not found",
+      "No code or category starts with this text. Examine the text and type it again.",
+      false,
+    );
     clearResultTables();
-    resultElement.hidden = true;
+    resultElement.hidden = false;
     announce("Not found.");
     updateAddress(EMPTY_VIEW, historyMode);
   }
@@ -161,6 +190,7 @@ function showCategoryResult(categoryIndex, onSelectCode, fieldKey, typedValue, h
 
   if (tubeCount > 0) {
     const tubeWord = tubeCount === 1 ? "tube" : "tubes";
+    showResultStatus(value, `${field.label} · ${tubeCount} ${tubeWord}`, true);
     renderTubeList(
       document.querySelector('[data-role="category-result-head"]'),
       document.querySelector('[data-role="category-result-rows"]'),
@@ -169,12 +199,16 @@ function showCategoryResult(categoryIndex, onSelectCode, fieldKey, typedValue, h
     );
     categoryResultElement.hidden = false;
     watchTableOverflow(resultElement);
-    resultElement.hidden = false;
     announce(`${field.label} ${value}: ${tubeCount} ${tubeWord} found.`);
   } else {
-    resultElement.hidden = true;
+    showResultStatus(
+      "Not found",
+      `No tube has a ${field.label.toLowerCase()} that starts with this text.`,
+      false,
+    );
     announce("Not found.");
   }
+  resultElement.hidden = false;
   updateAddress({ kind: "category", fieldKey, value }, historyMode);
 }
 
@@ -279,7 +313,8 @@ async function initializeSearch() {
     }
   } catch (error) {
     console.error(error);
-    announce("The data did not load. Reload the page to try again.");
+    showResultStatus("The data did not load", "Reload the page to try again.", false);
+    resultElement.hidden = false;
   }
 }
 

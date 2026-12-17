@@ -82,8 +82,8 @@ test("adds a converted gain row after the gain row", () => {
     { manufacturer: "Test", gain: "19100 to 25464" },
   ]);
   const labels = filledRows.map((row) => row.field.label);
-  assert.deepEqual(labels, ["Gain", "Gain (imperial)"]);
-  assert.equal(filledRows[1].isDifferent, true);
+  assert.deepEqual(labels, ["Brand", "Gain", "Gain (imperial)"]);
+  assert.equal(filledRows[2].isDifferent, true);
   assert.ok(!emptyFields.some((field) => field.label === "Gain (imperial)"));
 });
 
@@ -91,7 +91,7 @@ test("leaves out the converted row when gain is empty", () => {
   const { filledRows } = buildSpecificationRows([{ manufacturer: "Test", gain: "" }]);
   assert.deepEqual(
     filledRows.map((row) => row.field.label),
-    [],
+    ["Brand"],
   );
 });
 
