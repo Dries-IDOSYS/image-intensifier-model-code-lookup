@@ -89,7 +89,8 @@ Search and results:
   are ignored, and "plus" is "+". A text finds all values that start with it, so "ECHO" finds the
   whole ECHO family (ECHO+, ECHO14, ECHO14+), and "ECHO14" finds ECHO14 and ECHO14+. Words of
   2+ characters inside a value also give suggestions ("P43" suggests "P22/P43"). The tube list of a
-  value uses only the start of the full value, so "DEP" does not list Photonis-DEP. DEP and DEDAL
+  value uses only the start of the full value, so "DEP" does not list Photonis-DEP. A slash means
+  "both": the lists for P22 and P43 both include P22/P43. DEP and DEDAL
   are separate companies; Photonis and Photonis-DEP are one company.
 - Page addresses: `?code=…` for a tube, `?brand=`, `?family=`, `?colour=`, `?format=`, `?phosphor=`
   for a category. Selections make a history entry; typing replaces the current entry. `?test` stays.
