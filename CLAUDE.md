@@ -74,7 +74,9 @@ Data:
 - `data/metadata.json` field `dataUpdated` (`YYYY-MM-DD`) sets the date in "About this data".
 
 - `family`, `colour`, `format`, `autoGating` (`Yes`/`No`) and `outputWindow` (value in mm) are CSV columns.
-  They show in "Code explanation" (only rows with a value), not in "Sheeted specification".
+  They are for "Code explanation", never for "Sheeted specification".
+  The owner removed "Code explanation" and the blue result status box (v0.6.2).
+  The owner decides later how and when they show. Do not add them back without the owner.
   Use `family` also for "series".
 - A sheet value always has priority. The decoder fills only empty values.
   When the decoder value differs from the sheet value, the console shows a warning.
@@ -96,7 +98,7 @@ Search and results:
   for a category. Selections make a history entry; typing replaces the current entry. `?test` stays.
 - Title and search field start in the vertical centre. They move up when the user types or opens
   "All known tubes". They move back when both are empty or closed. No animation with reduced motion.
-- "Sheeted specification": Brand first, then the sheet values. Empty values for each tube go to the
+- "Sheeted specification": only values from the spec sheet. Brand goes to "Code explanation" later. Empty values for each tube go to the
   closed disclosure "Values not on the sheet".
 - Wide tables show a fade at the edge that scrolls.
 
@@ -109,11 +111,10 @@ Footer:
 
 - **Decoder** (next large step). A separate module next to `js/lookup.js`, with rules per
   manufacturer that the owner designs. It fills:
-  - the empty rows of the "Code explanation" table (fields in `js/fields.js`);
+  - the "Code explanation" table (fields in `js/fields.js`; not on the page now, see Decisions);
   - empty Family, Colour and Format values in "All known tubes" (shown as "–");
   - a status mark for generated values: orange `#f0a070` and blue `#7cc0ff`,
     always with a second sign, for example italics.
     If the decoder fills a field, that field must not also show as empty in the disclosure.
 - Favicon.
-- Real data in `data/tubes.csv`. The example row "Example manufacturer" is still there.
-  The owner replaces it.
+- More real data in `data/tubes.csv`. The owner supplies it.

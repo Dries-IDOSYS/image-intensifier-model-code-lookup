@@ -1,5 +1,5 @@
 /*
- * Prepares the "Sheeted specification" and "Code explanation" data for one or more tube records.
+ * Prepares the "Sheeted specification" data for one or more tube records.
  * This module has no DOM code, so the tests can use it directly.
  */
 
@@ -34,36 +34,6 @@ export function getVersionLabels(tubeRecords) {
   return tubeRecords.map(
     (tubeRecord, index) => tubeRecord.specificationVersion || `Version ${index + 1}`,
   );
-}
-
-/**
- * Get the column names when the records can come from more than one manufacturer.
- * With more than one manufacturer, each name starts with the manufacturer.
- * @param {Record<string, string>[]} tubeRecords
- * @returns {string[]}
- */
-export function getRecordLabels(tubeRecords) {
-  const groups = groupByManufacturer(tubeRecords);
-  if (groups.length === 1) {
-    return getVersionLabels(tubeRecords);
-  }
-  return groups.flatMap((group) => {
-    if (group.tubeRecords.length === 1) {
-      return [group.manufacturer];
-    }
-    return getVersionLabels(group.tubeRecords).map(
-      (versionLabel) => `${group.manufacturer} · ${versionLabel}`,
-    );
-  });
-}
-
-/**
- * Put the records in the same order as getRecordLabels: grouped by manufacturer.
- * @param {Record<string, string>[]} tubeRecords
- * @returns {Record<string, string>[]}
- */
-export function orderByManufacturer(tubeRecords) {
-  return groupByManufacturer(tubeRecords).flatMap((group) => group.tubeRecords);
 }
 
 /**

@@ -2,11 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { validateTubeData } from "../js/data-loader.js";
 import { CODE_EXPLANATION_CSV_FIELDS, CSV_COLUMNS } from "../js/fields.js";
-import {
-  buildSpecificationRows,
-  getRecordLabels,
-  orderByManufacturer,
-} from "../js/specification-rows.js";
+import { buildSpecificationRows } from "../js/specification-rows.js";
 
 test("puts the code explanation columns after the identity columns", () => {
   assert.deepEqual(CSV_COLUMNS.slice(0, 8), [
@@ -48,36 +44,6 @@ test("shows only the code explanation fields with a value", () => {
       ["Family", "Test family"],
       ["Format", "Test format"],
     ],
-  );
-});
-
-test("names record columns with the version, or with the manufacturer when there are more", () => {
-  assert.deepEqual(
-    getRecordLabels([
-      { manufacturer: "Alpha", specificationVersion: "Older" },
-      { manufacturer: "Alpha" },
-    ]),
-    ["Older", "Version 2"],
-  );
-  assert.deepEqual(
-    getRecordLabels([
-      { manufacturer: "Alpha", specificationVersion: "Older" },
-      { manufacturer: "Beta" },
-      { manufacturer: "Alpha", specificationVersion: "Newer" },
-    ]),
-    ["Alpha · Older", "Alpha · Newer", "Beta"],
-  );
-});
-
-test("orders records by manufacturer in the same order as the labels", () => {
-  const ordered = orderByManufacturer([
-    { manufacturer: "Alpha", modelCode: "1" },
-    { manufacturer: "Beta", modelCode: "2" },
-    { manufacturer: "Alpha", modelCode: "3" },
-  ]);
-  assert.deepEqual(
-    ordered.map((record) => record.modelCode),
-    ["1", "3", "2"],
   );
 });
 

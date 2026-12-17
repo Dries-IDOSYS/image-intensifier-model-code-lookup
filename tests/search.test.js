@@ -68,7 +68,7 @@ test("splits fields into filled rows and empty fields, and marks differences", (
     ],
   );
   assert.ok(emptyFields.some((field) => field.key === "halo"));
-  assert.equal(filledRows.length + emptyFields.length, 13);
+  assert.equal(filledRows.length + emptyFields.length, 12);
 });
 
 test("marks a value that is empty in one version as different", () => {
@@ -81,13 +81,13 @@ test("never marks a single record as different", () => {
   assert.equal(filledRows[0].isDifferent, false);
 });
 
-test("puts the brand from the manufacturer column in the first row", () => {
-  const { filledRows } = buildSpecificationRows([{ manufacturer: "Test Alpha", gain: "Test 1" }]);
+test("shows only sheet values, without the brand and the code explanation values", () => {
+  const { filledRows, emptyFields } = buildSpecificationRows([
+    { manufacturer: "Test Alpha", family: "Test family", gain: "Test 1" },
+  ]);
   assert.deepEqual(
     filledRows.map((row) => [row.field.label, row.values[0]]),
-    [
-      ["Brand", "Test Alpha"],
-      ["Gain", "Test 1"],
-    ],
+    [["Gain", "Test 1"]],
   );
+  assert.ok(!emptyFields.some((field) => ["manufacturer", "family"].includes(field.key)));
 });
