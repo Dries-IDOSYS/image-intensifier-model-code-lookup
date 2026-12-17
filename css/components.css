@@ -1,0 +1,181 @@
+/*
+ * Components. Class names use BEM: block__element--modifier.
+ */
+
+/* ---------- Background scintillation ---------- */
+
+.background-scintillation {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Search ---------- */
+
+.search {
+  margin-bottom: var(--space-large);
+}
+
+.search__field {
+  position: relative;
+}
+
+.search__label {
+  display: block;
+  margin-bottom: var(--space-small);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.search__input {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 0.6rem 3.2rem;
+  border: var(--border-control);
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-input);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.search__input::placeholder {
+  color: var(--color-text-muted);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.search__clear-button {
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-input);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.search__clear-button:hover {
+  background: var(--color-highlight);
+  color: var(--color-text);
+}
+
+/* ---------- Result status ---------- */
+
+.result-status {
+  margin: var(--space-large) 0 var(--space-small);
+  padding: 0.7rem var(--space-medium);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.result-status--not-found {
+  border-style: dashed;
+  border-color: var(--color-text-muted);
+  color: var(--color-text);
+}
+
+/* ---------- Data table (code explanation, sheeted specification) ---------- */
+
+.data-table {
+  overflow-x: auto;
+  border: var(--border-separator);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.data-table__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table__label,
+.data-table__value {
+  padding: 0.6rem var(--space-medium);
+  border-bottom: var(--border-separator);
+  vertical-align: top;
+}
+
+.data-table__label {
+  color: var(--color-text-muted);
+  font-weight: 400;
+  text-align: left;
+}
+
+.data-table__value {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.data-table__row:last-child > * {
+  border-bottom: 0;
+}
+
+/* ---------- Disclosure (empty values) ---------- */
+
+.disclosure {
+  margin-top: var(--space-small);
+}
+
+.disclosure__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--touch-target);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+  list-style: none;
+}
+
+.disclosure__summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure__summary::before {
+  content: "▸";
+  transition: transform var(--duration-short);
+}
+
+.disclosure[open] > .disclosure__summary::before {
+  transform: rotate(90deg);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  width: 100%;
+  max-width: var(--column-width);
+  margin: 0 auto;
+  padding: 0 var(--space-medium) var(--space-large);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.footer__meta {
+  margin: 0;
+  font-size: var(--font-size-tiny);
+}

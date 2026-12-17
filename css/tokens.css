@@ -1,0 +1,77 @@
+/*
+ * Design tokens.
+ * All colours, fonts and sizes are set here.
+ * Other style sheets use these custom properties only.
+ *
+ * Measured contrast (WCAG 2.2):
+ *   text on background ............ 15.8:1
+ *   muted text on background ....... 6.9:1
+ *   muted text on card ............. 6.3:1
+ *   control border on background ... 3.7:1
+ *   control border on card ......... 3.3:1
+ */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../fonts/JetBrainsMono-Variable.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Colours */
+  --color-background: #0d0d0e;
+  --color-card: rgb(26 26 27 / 0.82);
+  --color-card-solid: #181819;
+  --color-text: #e9e8e4;
+  --color-text-muted: #9b9a95;
+  --color-accent: #c4dcff;
+  --color-status-orange: #f0a070;
+  --color-status-blue: #7cc0ff;
+  --color-separator: #2c2c2e;
+  --color-control-border: #6b6b6e;
+  --color-highlight: color-mix(in srgb, var(--color-accent) 16%, transparent);
+
+  /* Fonts */
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Font sizes */
+  --font-size-body: 1rem;
+  --font-size-small: 0.85rem;
+  --font-size-tiny: 0.75rem;
+  --font-size-title: 1.8rem;
+  --font-size-input: 1.8rem;
+
+  /* Spacing */
+  --space-extra-small: 0.25rem;
+  --space-small: 0.5rem;
+  --space-medium: 1rem;
+  --space-large: 1.5rem;
+  --space-extra-large: 2rem;
+
+  /* Shapes */
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --border-control: 2px solid var(--color-control-border);
+  --border-separator: 1px solid var(--color-separator);
+  --focus-outline: 3px solid var(--color-accent);
+
+  /* Layout */
+  --column-width: 40rem;
+  --touch-target: 44px;
+
+  /* Motion */
+  --duration-short: 0.15s;
+  --duration-medium: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-short: 0s;
+    --duration-medium: 0s;
+  }
+}

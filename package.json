@@ -1,0 +1,20 @@
+{
+  "name": "image-intensifier-model-code-lookup",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static web page to look up image intensifier tube model codes.",
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Image intensifier model code lookup</title>
+    <meta
+      name="description"
+      content="Type the model code of an image intensifier tube. See the specification values from the manufacturer test sheet."
+    />
+    <link
+      rel="preload"
+      href="fonts/JetBrainsMono-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <canvas class="background-scintillation" aria-hidden="true"></canvas>
+
+    <main class="page">
+      <h1>Image intensifier model code lookup</h1>
+      <p>
+        Type the model code from your tube or from its test sheet. Spaces and dashes are not
+        important.
+      </p>
+
+      <form class="search" role="search" autocomplete="off">
+        <label class="search__label" for="model-code-input">Model code</label>
+        <div class="search__field">
+          <input
+            class="search__input"
+            id="model-code-input"
+            name="modelCode"
+            type="text"
+            placeholder="Type the code"
+            spellcheck="false"
+            autocapitalize="characters"
+            autocorrect="off"
+            enterkeyhint="search"
+            maxlength="30"
+          />
+          <button
+            class="search__clear-button"
+            type="button"
+            aria-label="Clear the model code"
+            hidden
+          >
+            ×
+          </button>
+        </div>
+      </form>
+
+      <noscript><p>This page needs JavaScript.</p></noscript>
+
+      <p class="visually-hidden" aria-live="polite" data-role="live-message"></p>
+
+      <div data-role="result" hidden>
+        <p class="result-status" data-role="result-status"></p>
+
+        <!-- Filled by the decoder in a later version. Keep it hidden until then. -->
+        <section aria-labelledby="code-explanation-title" data-role="code-explanation" hidden>
+          <h2 id="code-explanation-title">Code explanation</h2>
+          <div class="data-table">
+            <table class="data-table__table">
+              <tbody data-role="code-explanation-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="sheeted-specification-title" data-role="sheeted-specification">
+          <h2 id="sheeted-specification-title">Sheeted specification</h2>
+          <div class="data-table">
+            <table class="data-table__table">
+              <tbody data-role="sheeted-specification-rows"></tbody>
+            </table>
+          </div>
+          <details class="disclosure" data-role="empty-values" hidden>
+            <summary class="disclosure__summary">Values not on the sheet</summary>
+            <div class="data-table">
+              <table class="data-table__table">
+                <tbody data-role="empty-values-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__meta">
+        © <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.1.0
+      </p>
+    </footer>
+  </body>
+</html>
