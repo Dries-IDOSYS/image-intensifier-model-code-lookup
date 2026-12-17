@@ -49,23 +49,23 @@ Each row is one tube specification.
 
 ### Columns
 
-| Column                             | Required | Content                                                            |
-| ---------------------------------- | -------- | ------------------------------------------------------------------ |
-| `manufacturer`                     | Yes      | Manufacturer name, for example Photonis.                           |
-| `modelCode`                        | Yes      | Model code as printed on the tube or the sheet.                    |
-| `specificationVersion`             | No       | Use this only when one model code has more than one sheet.         |
-| `phosphorType`                     | No       | Phosphor type.                                                     |
-| `signalToNoiseRatio`               | No       | Signal-to-noise ratio.                                             |
-| `resolution`                       | No       | Resolution.                                                        |
-| `figureOfMerit`                    | No       | Figure of merit (FOM).                                             |
-| `gain`                             | No       | Gain.                                                              |
-| `equivalentBackgroundIllumination` | No       | Equivalent background illumination (EBI).                          |
-| `halo`                             | No       | Halo.                                                              |
-| `usefulCathodeDiameter`            | No       | Useful cathode diameter.                                           |
-| `egacType`                         | No       | EGAC type, for example pigtail, 3-pad or 2-pad voltage controlled. |
-| `egacRange`                        | No       | Voltage or resistance for maximum gain and for minimum gain.       |
-| `introductionDate`                 | No       | Introduction date.                                                 |
-| `source`                           | No       | Name of the source document.                                       |
+| Column                             | Required | Type  | Content                                                               |
+| ---------------------------------- | -------- | ----- | --------------------------------------------------------------------- |
+| `manufacturer`                     | Yes      | Text  | Manufacturer name, for example Photonis.                              |
+| `modelCode`                        | Yes      | Text  | Model code as printed on the tube or the sheet.                       |
+| `specificationVersion`             | No       | Text  | Use this only when one model code has more than one sheet.            |
+| `phosphorType`                     | No       | Text  | Phosphor type, for example P43.                                       |
+| `signalToNoiseRatio`               | No       | Value | Signal-to-noise ratio. No unit.                                       |
+| `resolution`                       | No       | Value | Resolution in lp/mm.                                                  |
+| `figureOfMerit`                    | No       | Value | Figure of merit (FOM). No unit.                                       |
+| `gain`                             | No       | Value | Gain in cd/m²/lx. The page also shows the gain in fL/fc.              |
+| `equivalentBackgroundIllumination` | No       | Value | Equivalent background illumination (EBI) in µlx.                      |
+| `halo`                             | No       | Value | Halo in mm.                                                           |
+| `usefulCathodeDiameter`            | No       | Value | Useful cathode diameter in mm.                                        |
+| `egacType`                         | No       | Text  | EGAC type, for example pigtail, 3-pad or 2-pad voltage controlled.    |
+| `egacRange`                        | No       | Text  | Voltage or resistance for maximum and minimum gain. Include the unit. |
+| `introductionDate`                 | No       | Text  | Introduction date.                                                    |
+| `source`                           | No       | Text  | Name of the source document.                                          |
 
 ### More than one specification version
 
@@ -77,14 +77,33 @@ The page marks rows with different values with the sign ≠.
 
 ### Rules for values
 
-- Write each value as the sheet shows it. Include the unit.
-- Leave a cell empty when the value is not known.
-- The page shows empty values in a closed list below the table.
 - Do not change the column names in the first row.
+- Leave a cell empty when the sheet does not give the value.
+- The page shows empty values in a closed list below the table.
 - Spaces and dashes in `modelCode` are not important for the search.
+- Write text columns as the sheet shows them.
 
-The first data row is an example.
-Replace it with real data.
+### Value columns
+
+Write value columns without a unit. The page adds the metric unit.
+Use one of these forms:
+
+| Form    | Example in the CSV | Text on the page          |
+| ------- | ------------------ | ------------------------- |
+| Number  | `30`               | 30                        |
+| Minimum | `Over 72`          | Over 72 lp/mm             |
+| Maximum | `Less than 0.20`   | Less than 0.20 µlx        |
+| Range   | `16000 to 22000`   | 16,000 to 22,000 cd/m²/lx |
+
+- Do not use a thousands separator. Write `16000`, not `16,000`.
+- Use a point or a comma as the decimal mark.
+- A comma before exactly 3 digits is not accepted, because `16,000` can mean 16000 or 16.
+  Use a point in this case, for example `0.200`.
+- The page shows a value with an unknown form without changes.
+  The browser console then shows the row and the column.
+
+The page converts the gain to fL/fc: 1 cd/m²/lx = π fL/fc.
+The page rounds the converted value to 3 significant digits.
 
 ### Test data
 

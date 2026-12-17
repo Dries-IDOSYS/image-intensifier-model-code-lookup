@@ -3,7 +3,10 @@
  */
 
 import { parseCsv } from "./csv-parser.js";
-import { CSV_COLUMNS, REQUIRED_COLUMNS } from "./fields.js";
+import { CSV_COLUMNS, REQUIRED_COLUMNS, SHEETED_SPECIFICATION_FIELDS } from "./fields.js";
+import { parseNumericValue } from "./numeric-value.js";
+
+const NUMERIC_FIELDS = SHEETED_SPECIFICATION_FIELDS.filter((field) => field.isNumeric);
 
 /**
  * Check the CSV columns and rows. Returns a list of problems.
@@ -32,6 +35,15 @@ export function validateTubeData(columns, records) {
     for (const requiredColumn of REQUIRED_COLUMNS) {
       if (!record[requiredColumn]) {
         problems.push(`Row ${rowNumber}: "${requiredColumn}" is empty.`);
+      }
+    }
+    for (const field of NUMERIC_FIELDS) {
+      const cellText = record[field.key] ?? "";
+      if (cellText !== "" && !parseNumericValue(cellText)) {
+        problems.push(
+          `Row ${rowNumber}: "${field.key}" value "${cellText}" has an unknown form. ` +
+            `Use a number, "Over" number, "Less than" number or number "to" number.`,
+        );
       }
     }
   });
