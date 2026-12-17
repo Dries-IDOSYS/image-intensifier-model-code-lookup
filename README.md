@@ -9,7 +9,7 @@ It does not need a build step.
 
 ## Status
 
-Version 0.3.0 has the search, the result tables and the footer.
+Version 0.4.0 has the search, the result tables with metric units and the footer.
 The search finds exact model code matches.
 While you type, a list shows the known codes that start with the typed characters.
 The decoder and the "Code explanation" table are not part of this version.
