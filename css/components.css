@@ -77,6 +77,16 @@
   color: var(--color-text);
 }
 
+/* ---------- Test mode notice ---------- */
+
+.test-mode-notice {
+  padding: 0.6rem var(--space-medium);
+  border: 2px dashed var(--color-status-orange);
+  border-radius: var(--radius-card);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+}
+
 /* ---------- Suggestions ---------- */
 
 .suggestions {

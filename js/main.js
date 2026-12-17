@@ -14,6 +14,11 @@ import { watchTableOverflow } from "./table-overflow.js";
 import { renderTubeList } from "./tube-list.js";
 
 const TUBE_DATA_URL = "data/tubes.csv";
+const TEST_TUBE_DATA_URL = "data/test-tubes.csv";
+
+// Add "?test" to the page address to load the test tubes in place of the real data.
+const isTestMode = new URLSearchParams(window.location.search).has("test");
+const activeTubeDataUrl = isTestMode ? TEST_TUBE_DATA_URL : TUBE_DATA_URL;
 const METADATA_URL = "data/metadata.json";
 const LIVE_MESSAGE_DELAY_MILLISECONDS = 600;
 
@@ -137,9 +142,9 @@ async function showDataUpdated() {
 
 async function initializeSearch() {
   try {
-    const { records, problems } = await loadTubeData(TUBE_DATA_URL);
+    const { records, problems } = await loadTubeData(activeTubeDataUrl);
     for (const problem of problems) {
-      console.warn(`data/tubes.csv: ${problem}`);
+      console.warn(`${activeTubeDataUrl}: ${problem}`);
     }
 
     const tubeIndex = createTubeIndex(records);
@@ -171,6 +176,7 @@ async function initializeSearch() {
 }
 
 function initializePage() {
+  document.querySelector('[data-role="test-mode-notice"]').hidden = !isTestMode;
   const backgroundCanvas = document.querySelector(".background-scintillation");
   if (backgroundCanvas) {
     startBackgroundScintillation(backgroundCanvas);

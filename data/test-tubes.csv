@@ -1,0 +1,6 @@
+manufacturer;modelCode;specificationVersion;phosphorType;signalToNoiseRatio;resolution;figureOfMerit;gain;equivalentBackgroundIllumination;halo;usefulCathodeDiameter;egacType;egacRange;introductionDate;source
+Test Alpha;TST-100;Older specification;Test phosphor;Test 1;Test 2;Test 3;Test gain A;;;Test 4;;;;Test sheet A
+Test Alpha;TST100;Newer specification;Test phosphor;Test 1;Test 2;Test 3;Test gain B;Test EBI;;Test 4;;;;Test sheet B
+Test Alpha;TST101;;Test phosphor;Test 5;;;;;;;;;;Test sheet C
+Test Beta;TST-200;;"Test, with comma";Test 6;Test 7;;;;;;;;;Test sheet D
+Test Beta;TST-1000-WITH-A-VERY-LONG-CODE;;Test phosphor with a long name for overflow;Test 8;Test 9;Test 10;Test 11;Test 12;Test 13;Test 14;Test 15;Test 16;Test 17;Test sheet E

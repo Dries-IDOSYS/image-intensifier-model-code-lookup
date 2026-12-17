@@ -37,6 +37,7 @@ The decoder and the "Code explanation" table are not part of this version.
 | `js/footer-panels.js`            | Opens and closes the footer panels.                        |
 | `js/background-scintillation.js` | Decorative background effect.                              |
 | `data/tubes.csv`                 | Tube data.                                                 |
+| `data/test-tubes.csv`            | Test tubes. These are not real tubes.                      |
 | `data/metadata.json`             | Date of the last data update.                              |
 | `fonts/`                         | JetBrains Mono font and its licence (SIL OFL 1.1).         |
 | `tests/`                         | Automatic tests for the JavaScript modules.                |
@@ -84,6 +85,13 @@ The page marks rows with different values with the sign ≠.
 
 The first data row is an example.
 Replace it with real data.
+
+### Test data
+
+`data/test-tubes.csv` contains test tubes. These tubes are not real.
+Add `?test` to the page address to load the test tubes, for example `http://localhost:8000/?test`.
+The page then shows a notice and uses the test tubes in place of `data/tubes.csv`.
+Use the test tubes to examine the page layout, for example two specification versions.
 
 ### Data update date
 
