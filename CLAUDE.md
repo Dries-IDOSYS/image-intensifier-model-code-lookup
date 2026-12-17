@@ -83,6 +83,13 @@ Search and results:
 
 - Exact match on the normalized code (uppercase, no spaces or dashes).
 - Suggestion list (combobox) of up to 8 codes that start with the typed text.
+- Category search (v0.6.0): brand, family, colour, format, phosphor type (`SEARCHABLE_CATEGORY_FIELDS`
+  in `js/fields.js`). Up to 6 category suggestions come before the codes. Selecting one shows a list
+  of its tubes. Spelling is tolerant: case, accents, spaces, dashes, dots, underscores and slashes
+  are ignored, and "plus" is "+". A text finds all values that start with it, so "ECHO" finds the
+  whole ECHO family (ECHO+, ECHO14, ECHO14+). Words of 2+ characters inside a value also match.
+- Page addresses: `?code=…` for a tube, `?brand=`, `?family=`, `?colour=`, `?format=`, `?phosphor=`
+  for a category. Selections make a history entry; typing replaces the current entry. `?test` stays.
 - Title and search field start in the vertical centre. They move up when the user types or opens
   "All known tubes". They move back when both are empty or closed. No animation with reduced motion.
 - "Sheeted specification": Brand first, then the sheet values. Empty values for each tube go to the

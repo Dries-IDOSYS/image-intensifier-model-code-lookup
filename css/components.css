@@ -127,7 +127,7 @@
   font-weight: 600;
 }
 
-.suggestions__manufacturer {
+.suggestions__detail {
   color: var(--color-text-muted);
   font-size: var(--font-size-small);
   text-align: right;

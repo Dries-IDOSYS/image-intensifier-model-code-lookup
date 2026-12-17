@@ -1,0 +1,103 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  countModelCodes,
+  createCategoryIndex,
+  createSearchKeys,
+  findCategoryMatches,
+  findCategorySuggestions,
+  findDataValue,
+  normalizeSearchText,
+} from "../js/category-search.js";
+
+// Test data only. These codes and values are not real tubes.
+const testRecords = [
+  { manufacturer: "Alpha", modelCode: "TA1", family: "NOVA", format: "MX-100", colour: "Green" },
+  { manufacturer: "Alpha", modelCode: "TA2", family: "NOVA+", format: "MX-100", colour: "green" },
+  { manufacturer: "Alpha", modelCode: "TA3", family: "NOVA14", format: "16 mm compact" },
+  { manufacturer: "Alpha-Beta", modelCode: "TA4", family: "NOVA14+", phosphorType: "P10/P20" },
+  { manufacturer: "Beta", modelCode: "TB1", family: "OPS.2", phosphorType: "P20" },
+  { manufacturer: "Beta", modelCode: "TB2", specificationVersion: "Old", family: "XD-4" },
+  { manufacturer: "Beta", modelCode: "TB2", specificationVersion: "New", family: "XD-4" },
+];
+
+const categoryIndex = createCategoryIndex(testRecords);
+
+const suggestedValues = (typedText) =>
+  findCategorySuggestions(categoryIndex, typedText, 20).map(
+    (suggestion) => `${suggestion.field.label}: ${suggestion.value}`,
+  );
+
+const matchedCodes = (fieldKey, typedValue) =>
+  findCategoryMatches(categoryIndex, fieldKey, typedValue)
+    .map((record) => record.modelCode)
+    .sort();
+
+test("normalizes case, spaces, dashes, dots, slashes and the word plus", () => {
+  for (const typedText of ["NOVA+", "nova +", "Nova plus", "NOVA-PLUS", "novaplus"]) {
+    assert.equal(normalizeSearchText(typedText), "NOVA+");
+  }
+  assert.equal(normalizeSearchText("MX-868"), "MX868");
+  assert.equal(normalizeSearchText("mx 868"), "MX868");
+  assert.equal(normalizeSearchText("OPS.4"), "OPS4");
+  assert.equal(normalizeSearchText("P22/P43"), "P22P43");
+  assert.equal(normalizeSearchText("Vérde"), "VERDE");
+});
+
+test("makes search keys for the full value and for words of 2 or more characters", () => {
+  assert.deepEqual(createSearchKeys("16 mm compact"), ["16MMCOMPACT", "MMCOMPACT", "COMPACT"]);
+  assert.deepEqual(createSearchKeys("P10/P20"), ["P10P20", "P20"]);
+  assert.deepEqual(createSearchKeys("XD-4"), ["XD4"]);
+});
+
+test("merges values that are different only in their form", () => {
+  const colourEntries = categoryIndex.filter((entry) => entry.field.key === "colour");
+  assert.equal(colourEntries.length, 1);
+  assert.equal(colourEntries[0].value, "Green");
+  assert.equal(colourEntries[0].tubeRecords.length, 2);
+});
+
+test("a family name finds all families that start with it", () => {
+  assert.deepEqual(matchedCodes("family", "nova"), ["TA1", "TA2", "TA3", "TA4"]);
+  assert.deepEqual(matchedCodes("family", "Nova 14"), ["TA3", "TA4"]);
+  assert.deepEqual(matchedCodes("family", "NOVA14 plus"), ["TA4"]);
+  assert.deepEqual(matchedCodes("family", "nova+"), ["TA2"]);
+});
+
+test("finds values with other spellings", () => {
+  assert.deepEqual(matchedCodes("format", "mx100"), ["TA1", "TA2"]);
+  assert.deepEqual(matchedCodes("format", "16"), ["TA3"]);
+  assert.deepEqual(matchedCodes("format", "compact"), ["TA3"]);
+  assert.deepEqual(matchedCodes("family", "ops2"), ["TB1"]);
+  assert.deepEqual(matchedCodes("phosphorType", "P20"), ["TA4", "TB1"]);
+  assert.deepEqual(matchedCodes("manufacturer", "beta"), ["TA4", "TB1", "TB2", "TB2"]);
+});
+
+test("finds a plus that the user did not type fully yet", () => {
+  assert.deepEqual(matchedCodes("family", "NOVA PL"), ["TA2"]);
+  assert.deepEqual(suggestedValues("nova14 plu"), ["Family: NOVA14+"]);
+});
+
+test("suggests the same value first, then in category order", () => {
+  assert.deepEqual(suggestedValues("nova14"), ["Family: NOVA14", "Family: NOVA14+"]);
+  assert.deepEqual(suggestedValues("p20"), ["Phosphor type: P20", "Phosphor type: P10/P20"]);
+  assert.deepEqual(suggestedValues("al"), ["Brand: Alpha", "Brand: Alpha-Beta"]);
+});
+
+test("counts each model code once in a suggestion", () => {
+  const [suggestion] = findCategorySuggestions(categoryIndex, "XD4");
+  assert.equal(suggestion.value, "XD-4");
+  assert.equal(suggestion.tubeCount, 1);
+  assert.equal(countModelCodes(testRecords), 6);
+});
+
+test("limits the suggestions and gives none for an empty text", () => {
+  assert.equal(findCategorySuggestions(categoryIndex, "n", 2).length, 2);
+  assert.deepEqual(findCategorySuggestions(categoryIndex, " - "), []);
+  assert.deepEqual(findCategoryMatches(categoryIndex, "family", ""), []);
+});
+
+test("finds the value as the data writes it", () => {
+  assert.equal(findDataValue(categoryIndex, "family", "nova plus"), "NOVA+");
+  assert.equal(findDataValue(categoryIndex, "family", " nov "), "nov");
+});

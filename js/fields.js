@@ -104,6 +104,19 @@ export const TUBE_LIST_FIELDS = Object.freeze([
   { key: "format", label: "Format" },
 ]);
 
+/**
+ * Categories that the search field finds, in the order of the suggestions.
+ * urlParameter is the name in the page address, for example "?family=ECHO".
+ * To make a new category searchable, add one line here.
+ */
+export const SEARCHABLE_CATEGORY_FIELDS = Object.freeze([
+  { key: "manufacturer", label: "Brand", urlParameter: "brand" },
+  { key: "family", label: "Family", urlParameter: "family" },
+  { key: "colour", label: "Colour", urlParameter: "colour" },
+  { key: "format", label: "Format", urlParameter: "format" },
+  { key: "phosphorType", label: "Phosphor type", urlParameter: "phosphor" },
+]);
+
 /** All columns in data/tubes.csv, in order. */
 export const CSV_COLUMNS = Object.freeze([
   ...IDENTITY_FIELDS.map((field) => field.key),

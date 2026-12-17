@@ -10,8 +10,22 @@
 import { createElement } from "./dom-helpers.js";
 
 /**
- * @typedef {{ normalizedCode: string, modelCode: string, manufacturers: string[] }} Suggestion
+ * @typedef {{ kind: "code", normalizedCode: string, modelCode: string, manufacturers: string[] }}
+ *   CodeSuggestion
+ * @typedef {{ kind: "category", field: { label: string }, value: string, tubeCount: number }}
+ *   CategorySuggestion
+ * @typedef {CodeSuggestion | CategorySuggestion} Suggestion
  */
+
+/**
+ * Make the text after a category value, for example "Family · 9 tubes".
+ * @param {CategorySuggestion} suggestion
+ * @returns {string}
+ */
+function describeCategorySuggestion(suggestion) {
+  const tubeWord = suggestion.tubeCount === 1 ? "tube" : "tubes";
+  return `${suggestion.field.label} · ${suggestion.tubeCount} ${tubeWord}`;
+}
 
 /**
  * Connect the search field, the suggestion list and the clear button.
@@ -19,17 +33,19 @@ import { createElement } from "./dom-helpers.js";
  *   input: HTMLInputElement,
  *   listbox: HTMLUListElement,
  *   clearButton: HTMLButtonElement,
- *   getSuggestions: (typedCode: string) => Suggestion[],
- *   onCodeChange: (typedCode: string, suggestions: Suggestion[]) => void,
+ *   getSuggestions: (typedText: string) => Suggestion[],
+ *   onInput: (typedText: string, suggestions: Suggestion[]) => void,
+ *   onSelect: (suggestion: Suggestion) => void,
  * }} options
- * @returns {{ setCode: (modelCode: string) => void }}
+ * @returns {{ setText: (text: string) => Suggestion[] }}
  */
 export function initializeSearchCombobox({
   input,
   listbox,
   clearButton,
   getSuggestions,
-  onCodeChange,
+  onInput,
+  onSelect,
 }) {
   let suggestions = [];
   let activeIndex = -1;
@@ -58,19 +74,30 @@ export function initializeSearchCombobox({
     setActiveIndex(-1);
   }
 
-  function renderList() {
-    const options = suggestions.map((suggestion, index) => {
-      const option = createElement("li", "suggestions__option");
-      option.id = getOptionId(index);
-      option.setAttribute("role", "option");
-      option.setAttribute("aria-selected", "false");
+  function createOption(suggestion, index) {
+    const option = createElement(
+      "li",
+      `suggestions__option suggestions__option--${suggestion.kind}`,
+    );
+    option.id = getOptionId(index);
+    option.setAttribute("role", "option");
+    option.setAttribute("aria-selected", "false");
+    if (suggestion.kind === "category") {
+      option.append(
+        createElement("span", "suggestions__code", suggestion.value),
+        createElement("span", "suggestions__detail", describeCategorySuggestion(suggestion)),
+      );
+    } else {
       option.append(
         createElement("span", "suggestions__code", suggestion.modelCode),
-        createElement("span", "suggestions__manufacturer", suggestion.manufacturers.join(", ")),
+        createElement("span", "suggestions__detail", suggestion.manufacturers.join(", ")),
       );
-      return option;
-    });
-    listbox.replaceChildren(...options);
+    }
+    return option;
+  }
+
+  function renderList() {
+    listbox.replaceChildren(...suggestions.map(createOption));
     activeIndex = -1;
     input.removeAttribute("aria-activedescendant");
 
@@ -79,24 +106,40 @@ export function initializeSearchCombobox({
     input.setAttribute("aria-expanded", String(hasSuggestions));
   }
 
-  function updateFromInput() {
-    const typedCode = input.value;
-    clearButton.hidden = typedCode === "";
-    suggestions = getSuggestions(typedCode);
+  function updateSuggestions() {
+    clearButton.hidden = input.value === "";
+    suggestions = getSuggestions(input.value);
     renderList();
-    onCodeChange(typedCode, suggestions);
   }
 
-  function setCode(modelCode) {
-    input.value = modelCode;
+  function updateFromInput() {
+    updateSuggestions();
+    onInput(input.value, suggestions);
+  }
+
+  /**
+   * Put a text in the search field and close the list.
+   * This does not call onInput. The caller shows the result.
+   * @param {string} text
+   * @returns {Suggestion[]} The suggestions for the text.
+   */
+  function setText(text) {
+    input.value = text;
+    updateSuggestions();
+    closeList();
+    return suggestions;
+  }
+
+  function clearText() {
+    input.value = "";
     updateFromInput();
   }
 
   function selectSuggestion(index) {
     const suggestion = suggestions[index];
     if (suggestion) {
-      setCode(suggestion.modelCode);
       closeList();
+      onSelect(suggestion);
     }
   }
 
@@ -122,7 +165,7 @@ export function initializeSearchCombobox({
         closeList();
       } else if (input.value !== "") {
         event.preventDefault();
-        setCode("");
+        clearText();
       }
     }
   });
@@ -144,11 +187,11 @@ export function initializeSearchCombobox({
   });
 
   clearButton.addEventListener("click", () => {
-    setCode("");
+    clearText();
     input.focus();
   });
 
   input.form?.addEventListener("submit", (event) => event.preventDefault());
 
-  return { setCode };
+  return { setText };
 }
