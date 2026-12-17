@@ -47,6 +47,15 @@ export const SHEETED_SPECIFICATION_FIELDS = Object.freeze([
 ]);
 
 /**
+ * Rows in the "Sheeted specification" table: the brand first, then the sheet values.
+ * The brand comes from the "manufacturer" column.
+ */
+export const SPECIFICATION_TABLE_FIELDS = Object.freeze([
+  { key: "manufacturer", label: "Brand" },
+  ...SHEETED_SPECIFICATION_FIELDS,
+]);
+
+/**
  * Columns in the "All known tubes" list.
  * Family, colour and format come from the decoder in a later version. Until then they are empty.
  */

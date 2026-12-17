@@ -24,7 +24,19 @@ const specificationsElement = document.querySelector('[data-role="sheeted-specif
 const liveMessageElement = document.querySelector('[data-role="live-message"]');
 const searchInput = document.querySelector("#model-code-input");
 
+const TUBE_LIST_PANEL_ID = "tube-list-panel";
+
 let liveMessageTimer = 0;
+let hasTypedCode = false;
+let isTubeListOpen = false;
+
+/**
+ * Keep the search near the centre only when there is no code and the tube list is closed.
+ * Otherwise move it up, so the suggestions, the result or the list have more space.
+ */
+function updatePageLayout() {
+  pageElement.classList.toggle("page--idle", !hasTypedCode && !isTubeListOpen);
+}
 
 /**
  * Tell screen reader users the search result, after a short delay.
@@ -62,10 +74,10 @@ function showResultStatus(title, detail, isFound) {
  * @param {{ modelCode: string }[]} suggestions
  */
 function showSearchResult(tubeIndex, typedCode, suggestions) {
-  const hasCode = normalizeModelCode(typedCode) !== "";
-  pageElement.classList.toggle("page--idle", !hasCode);
+  hasTypedCode = normalizeModelCode(typedCode) !== "";
+  updatePageLayout();
 
-  if (!hasCode) {
+  if (!hasTypedCode) {
     resultElement.hidden = true;
     announce("");
     return;
@@ -163,7 +175,12 @@ function initializePage() {
   if (backgroundCanvas) {
     startBackgroundScintillation(backgroundCanvas);
   }
-  initializeFooterPanels(document.querySelector(".footer"));
+  initializeFooterPanels(document.querySelector(".footer"), (panelId, isOpen) => {
+    if (panelId === TUBE_LIST_PANEL_ID) {
+      isTubeListOpen = isOpen;
+      updatePageLayout();
+    }
+  });
   showDataUpdated();
   initializeSearch();
 }

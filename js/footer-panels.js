@@ -5,8 +5,9 @@
 /**
  * Connect each toggle button to its panel.
  * @param {ParentNode} footerElement
+ * @param {(panelId: string, isOpen: boolean) => void} [onPanelToggle] Called after each change.
  */
-export function initializeFooterPanels(footerElement) {
+export function initializeFooterPanels(footerElement, onPanelToggle = () => {}) {
   const toggleButtons = footerElement.querySelectorAll("[aria-controls][aria-expanded]");
 
   for (const toggleButton of toggleButtons) {
@@ -18,6 +19,7 @@ export function initializeFooterPanels(footerElement) {
       const isExpanded = toggleButton.getAttribute("aria-expanded") === "true";
       toggleButton.setAttribute("aria-expanded", String(!isExpanded));
       panel.hidden = isExpanded;
+      onPanelToggle(panel.id, !isExpanded);
     });
   }
 }
