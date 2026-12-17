@@ -78,20 +78,10 @@
       <div data-role="result" hidden>
         <p class="result-status" data-role="result-status"></p>
 
-        <!-- Filled by the decoder in a later version. Keep it hidden until then. -->
+        <!-- Filled from data/tubes.csv. Hidden when the tube has no values for it. -->
         <section aria-labelledby="code-explanation-title" data-role="code-explanation" hidden>
           <h2 id="code-explanation-title">Code explanation</h2>
-          <div class="data-table">
-            <div
-              class="data-table__scroller"
-              role="region"
-              aria-labelledby="code-explanation-title"
-            >
-              <table class="data-table__table">
-                <tbody data-role="code-explanation-rows"></tbody>
-              </table>
-            </div>
-          </div>
+          <div data-role="code-explanation-table"></div>
         </section>
 
         <!-- One "Sheeted specification" section for each manufacturer with this code. -->
@@ -147,7 +137,7 @@
 
       <p class="footer__meta">
         <span class="footer__copyright"
-          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.4.0</span
+          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.5.0</span
         >
         <span class="footer__separator" aria-hidden="true">·</span>
         Data by

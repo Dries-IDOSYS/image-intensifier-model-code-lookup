@@ -73,6 +73,12 @@ Data:
   `data/tubes.csv` when the address has `?test`. Keep these test tubes.
 - `data/metadata.json` field `dataUpdated` (`YYYY-MM-DD`) sets the date in "About this data".
 
+- `family`, `colour`, `format`, `autoGating` (`Yes`/`No`) and `inputWindow` are CSV columns.
+  They show in "Code explanation" (only rows with a value), not in "Sheeted specification".
+  Use `family` also for "series".
+- A sheet value always has priority. The decoder fills only empty values.
+  When the decoder value differs from the sheet value, the console shows a warning.
+
 Search and results:
 
 - Exact match on the normalized code (uppercase, no spaces or dashes).
@@ -92,8 +98,8 @@ Footer:
 
 - **Decoder** (next large step). A separate module next to `js/lookup.js`, with rules per
   manufacturer that the owner designs. It fills:
-  - the "Code explanation" table (now `hidden` in `index.html`; fields in `js/fields.js`);
-  - Family, Colour and Format in "All known tubes" (now empty, shown as "–");
+  - the empty rows of the "Code explanation" table (fields in `js/fields.js`);
+  - empty Family, Colour and Format values in "All known tubes" (shown as "–");
   - a status mark for generated values: orange `#f0a070` and blue `#7cc0ff`,
     always with a second sign, for example italics.
     If the decoder fills a field, that field must not also show as empty in the disclosure.

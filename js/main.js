@@ -4,6 +4,7 @@
  */
 
 import { startBackgroundScintillation } from "./background-scintillation.js";
+import { clearCodeExplanation, renderCodeExplanation } from "./code-explanation-table.js";
 import { formatDataUpdated, loadMetadata, loadTubeData } from "./data-loader.js";
 import { initializeFooterPanels } from "./footer-panels.js";
 import { createTubeIndex, findExactMatches, findSuggestions } from "./lookup.js";
@@ -25,6 +26,8 @@ const LIVE_MESSAGE_DELAY_MILLISECONDS = 600;
 const pageElement = document.querySelector(".page");
 const resultElement = document.querySelector('[data-role="result"]');
 const resultStatusElement = document.querySelector('[data-role="result-status"]');
+const codeExplanationElement = document.querySelector('[data-role="code-explanation"]');
+const codeExplanationTableElement = document.querySelector('[data-role="code-explanation-table"]');
 const specificationsElement = document.querySelector('[data-role="sheeted-specifications"]');
 const liveMessageElement = document.querySelector('[data-role="live-message"]');
 const searchInput = document.querySelector("#model-code-input");
@@ -93,8 +96,9 @@ function showSearchResult(tubeIndex, typedCode, suggestions) {
   if (matchingRecords.length > 0) {
     const manufacturers = [...new Set(matchingRecords.map((record) => record.manufacturer))];
     showResultStatus(matchingRecords[0].modelCode, manufacturers.join(", "), true);
+    renderCodeExplanation(codeExplanationElement, codeExplanationTableElement, matchingRecords);
     renderSpecificationSections(specificationsElement, matchingRecords);
-    watchTableOverflow(specificationsElement);
+    watchTableOverflow(resultElement);
     resultElement.hidden = false;
     announce(`Code found: ${matchingRecords[0].modelCode}, ${manufacturers.join(", ")}.`);
   } else if (suggestions.length > 0) {
@@ -107,6 +111,7 @@ function showSearchResult(tubeIndex, typedCode, suggestions) {
       "This code is not in the list. Examine the code and type it again.",
       false,
     );
+    clearCodeExplanation(codeExplanationElement, codeExplanationTableElement);
     specificationsElement.replaceChildren();
     resultElement.hidden = false;
     announce("Code not found.");

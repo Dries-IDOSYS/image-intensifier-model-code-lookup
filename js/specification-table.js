@@ -18,7 +18,7 @@ const DIFFERENT_TEXT = "Versions are different";
  * @param {string[]} versionLabels
  * @returns {HTMLTableSectionElement}
  */
-function createVersionHeader(versionLabels) {
+export function createVersionHeader(versionLabels) {
   const head = createElement("thead");
   const row = createElement("tr", "data-table__row");
   const corner = createElement("td", "data-table__label");
@@ -37,7 +37,7 @@ function createVersionHeader(versionLabels) {
  * @param {{ field: { label: string }, values: string[], isDifferent: boolean }} specificationRow
  * @returns {HTMLTableRowElement}
  */
-function createValueRow({ field, values, isDifferent }) {
+export function createValueRow({ field, values, isDifferent }) {
   const row = createElement("tr", "data-table__row");
   const label = createElement("th", "data-table__label", field.label);
   label.scope = "row";
