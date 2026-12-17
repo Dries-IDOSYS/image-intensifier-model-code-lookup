@@ -9,7 +9,7 @@ It does not need a build step.
 
 ## Status
 
-Version 0.7.0 has the search, the result tables with metric units and the footer.
+Version 0.6.2 has the search, the result tables with metric units and the footer.
 The search finds exact model code matches.
 The search also finds categories: brand, family, color, format and phosphor type.
 While you type, a list shows the known codes and categories that start with the typed characters.
