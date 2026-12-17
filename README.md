@@ -9,10 +9,10 @@ It does not need a build step.
 
 ## Status
 
-Version 0.5.1 has the search, the result tables with metric units and the footer.
+Version 0.5.2 has the search, the result tables with metric units and the footer.
 The search finds exact model code matches.
 While you type, a list shows the known codes that start with the typed characters.
-The "Code explanation" table shows the family, colour, format, auto-gating and input window from the CSV.
+The "Code explanation" table shows the family, colour, format, auto-gating and output window from the CSV.
 The decoder is not part of this version.
 
 ## Folders and files
@@ -60,7 +60,7 @@ Each row is one tube specification.
 | `colour`                           | No       | Text   | Screen colour, for example green or white.                            |
 | `format`                           | No       | Text   | Tube format, for example MX10160 or 16 mm compact.                    |
 | `autoGating`                       | No       | Yes/No | Write `Yes` or `No`.                                                  |
-| `inputWindow`                      | No       | Value  | Input window in mm, for example `18`.                                 |
+| `outputWindow`                     | No       | Value  | Output window in mm, for example `18`.                                |
 | `phosphorType`                     | No       | Text   | Phosphor type, for example P43.                                       |
 | `signalToNoiseRatio`               | No       | Value  | Signal-to-noise ratio. No unit.                                       |
 | `resolution`                       | No       | Value  | Resolution in lp/mm.                                                  |
@@ -128,7 +128,7 @@ The page does not show the date when the value is empty.
 
 ### Code explanation columns
 
-The page shows `family`, `colour`, `format`, `autoGating` and `inputWindow` in the "Code explanation" table.
+The page shows `family`, `colour`, `format`, `autoGating` and `outputWindow` in the "Code explanation" table.
 The table shows only the rows with a value.
 The page hides the table when the tube has none of these values.
 The "All known tubes" list also shows the family, the colour and the format.

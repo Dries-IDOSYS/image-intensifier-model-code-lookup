@@ -1,4 +1,4 @@
-manufacturer;modelCode;specificationVersion;family;colour;format;autoGating;inputWindow;phosphorType;signalToNoiseRatio;resolution;figureOfMerit;gain;equivalentBackgroundIllumination;halo;usefulCathodeDiameter;egacType;egacRange;introductionDate;source
+manufacturer;modelCode;specificationVersion;family;colour;format;autoGating;outputWindow;phosphorType;signalToNoiseRatio;resolution;figureOfMerit;gain;equivalentBackgroundIllumination;halo;usefulCathodeDiameter;egacType;egacRange;introductionDate;source
 Test Alpha;TST-100;Older specification;Test family A;Test green;Test format 18 mm;Yes;18;Test phosphor;Over 10;Over 20;Over 200;1000 to 2000;Less than 0.5;;Over 10;;;;Test sheet A
 Test Alpha;TST100;Newer specification;Test family A;Test green;Test format 18 mm;No;18;Test phosphor;Over 10;Over 20;Over 200;1500 to 2500;Less than 0,5;;Over 10;;;;Test sheet B
 Test Alpha;TST101;;Test family A;;;;;Test phosphor;Over 12;;;;;;;;;;Test sheet C
