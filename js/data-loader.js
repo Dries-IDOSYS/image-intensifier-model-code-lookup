@@ -39,6 +39,44 @@ export function validateTubeData(columns, records) {
   return problems;
 }
 
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Make the "Data updated" text from an ISO date (YYYY-MM-DD).
+ * Returns an empty text when the date is empty or not valid.
+ * @param {string} isoDate
+ * @returns {string}
+ */
+export function formatDataUpdated(isoDate) {
+  if (typeof isoDate !== "string" || !ISO_DATE_PATTERN.test(isoDate)) {
+    return "";
+  }
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== isoDate) {
+    return "";
+  }
+  const formattedDate = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+  return `Data updated ${formattedDate}.`;
+}
+
+/**
+ * Load the metadata file.
+ * @param {string} url
+ * @returns {Promise<{ dataUpdated?: string }>}
+ */
+export async function loadMetadata(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Cannot load ${url}. Status ${response.status}.`);
+  }
+  return response.json();
+}
+
 /**
  * Load the tube data file.
  * @param {string} url
