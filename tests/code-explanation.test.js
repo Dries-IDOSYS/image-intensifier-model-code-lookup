@@ -17,7 +17,7 @@ test("puts the code explanation columns after the identity columns", () => {
     "colour",
     "format",
     "autoGating",
-    "inputWindow",
+    "outputWindow",
   ]);
 });
 
@@ -81,12 +81,12 @@ test("orders records by manufacturer in the same order as the labels", () => {
   );
 });
 
-test("shows the input window in mm and reports an unknown form", () => {
+test("shows the output window in mm and reports an unknown form", () => {
   const { filledRows } = buildSpecificationRows(
-    [{ inputWindow: "18" }],
+    [{ outputWindow: "18" }],
     CODE_EXPLANATION_CSV_FIELDS,
   );
   assert.equal(filledRows[0].values[0], "18\u00A0mm");
-  const records = [{ manufacturer: "Test", modelCode: "TST1", inputWindow: "18 mm" }];
+  const records = [{ manufacturer: "Test", modelCode: "TST1", outputWindow: "18 mm" }];
   assert.equal(validateTubeData([...CSV_COLUMNS], records).length, 1);
 });
