@@ -79,6 +79,11 @@ a:hover {
   transition: padding-top var(--duration-medium) ease;
 }
 
+/* More space after the intro separates the title group from the search group. */
+.page__intro {
+  margin-bottom: var(--space-extra-large);
+}
+
 /* Before the first search, the title and the search field are near the vertical centre. */
 .page--idle {
   padding-top: max(var(--space-extra-large), calc(32vh - 5rem));
