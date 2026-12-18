@@ -1,14 +1,20 @@
 /*
- * Background scintillation: small random light points, like the view through an image intensifier.
+ * Background scintillation: random photon events, like the view through an image intensifier.
+ * The algorithm comes from the previous site (Photonis Tube Code Database).
+ * Each frame adds faint single-pixel events. A few events are bright and get a small cross.
+ * Old events fade out over some frames, like phosphor decay.
  * This effect is decorative only.
  * It does not run when the user prefers reduced motion, or when the page is not visible.
  */
 
-const PHOTONS_PER_SECOND_PER_MEGAPIXEL = 60;
-const PHOTON_LIFETIME_MILLISECONDS = 450;
-const PHOTON_MINIMUM_RADIUS = 0.5;
-const PHOTON_MAXIMUM_RADIUS = 1.3;
-const PHOTON_MAXIMUM_OPACITY = 0.55;
+const FRAME_INTERVAL_MILLISECONDS = 62;
+const CSS_PIXELS_PER_EVENT = 3200;
+const MAXIMUM_PIXEL_RATIO = 3;
+const DECAY_OPACITY = 0.45;
+const MINIMUM_EVENT_OPACITY = 0.05;
+const EVENT_OPACITY_RANGE = 0.3;
+const BRIGHT_EVENT_THRESHOLD = 0.97;
+const BRIGHT_EVENT_HALO_FACTOR = 0.35;
 
 /**
  * Start the effect on a canvas.
@@ -21,69 +27,69 @@ export function startBackgroundScintillation(canvas) {
   }
 
   const reducedMotionQuery = matchMedia("(prefers-reduced-motion: reduce)");
-  const photonColour = getComputedStyle(document.documentElement)
-    .getPropertyValue("--color-accent")
+  const eventColourChannels = getComputedStyle(document.documentElement)
+    .getPropertyValue("--color-scintillation-channels")
     .trim();
 
-  let photons = [];
+  let pixelRatio = 1;
   let animationFrameId = 0;
-  let previousTime = 0;
+  let previousFrameTime = 0;
 
   function resizeCanvas() {
-    const pixelRatio = window.devicePixelRatio || 1;
-    canvas.width = Math.round(window.innerWidth * pixelRatio);
-    canvas.height = Math.round(window.innerHeight * pixelRatio);
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    pixelRatio = Math.min(window.devicePixelRatio || 1, MAXIMUM_PIXEL_RATIO);
+    canvas.width = Math.ceil(window.innerWidth * pixelRatio);
+    canvas.height = Math.ceil(window.innerHeight * pixelRatio);
   }
 
-  function addPhotons(elapsedMilliseconds, currentTime) {
-    const megapixels = (window.innerWidth * window.innerHeight) / 1_000_000;
-    const expectedCount =
-      (PHOTONS_PER_SECOND_PER_MEGAPIXEL * megapixels * elapsedMilliseconds) / 1000;
-    let newCount = Math.floor(expectedCount);
-    if (Math.random() < expectedCount - newCount) {
-      newCount += 1;
-    }
-    for (let count = 0; count < newCount; count += 1) {
-      photons.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        radius:
-          PHOTON_MINIMUM_RADIUS + Math.random() * (PHOTON_MAXIMUM_RADIUS - PHOTON_MINIMUM_RADIUS),
-        startTime: currentTime,
-      });
+  function fadeOldEvents() {
+    context.globalCompositeOperation = "destination-out";
+    context.fillStyle = `rgba(0, 0, 0, ${DECAY_OPACITY})`;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function drawEvent(positionX, positionY, opacity) {
+    context.fillStyle = `rgba(${eventColourChannels}, ${opacity})`;
+    context.fillRect(positionX, positionY, 1, 1);
+  }
+
+  function drawBrightEventHalo(positionX, positionY, opacity) {
+    context.fillStyle = `rgba(${eventColourChannels}, ${opacity * BRIGHT_EVENT_HALO_FACTOR})`;
+    context.fillRect(positionX - 1, positionY, 3, 1);
+    context.fillRect(positionX, positionY - 1, 1, 3);
+  }
+
+  function drawNewEvents() {
+    context.globalCompositeOperation = "lighter";
+    const cssPixelArea = (canvas.width * canvas.height) / (pixelRatio * pixelRatio);
+    const eventCount = Math.round(cssPixelArea / CSS_PIXELS_PER_EVENT);
+    for (let eventIndex = 0; eventIndex < eventCount; eventIndex += 1) {
+      const positionX = Math.random() * canvas.width;
+      const positionY = Math.random() * canvas.height;
+      const brightness = Math.random();
+      // Most events are faint. A few events are bright.
+      const opacity = MINIMUM_EVENT_OPACITY + EVENT_OPACITY_RANGE * brightness ** 3;
+      drawEvent(positionX, positionY, opacity);
+      if (brightness > BRIGHT_EVENT_THRESHOLD) {
+        drawBrightEventHalo(positionX, positionY, opacity);
+      }
     }
   }
 
   function drawFrame(currentTime) {
-    const elapsedMilliseconds = previousTime === 0 ? 0 : Math.min(currentTime - previousTime, 100);
-    previousTime = currentTime;
-
-    addPhotons(elapsedMilliseconds, currentTime);
-    photons = photons.filter(
-      (photon) => currentTime - photon.startTime < PHOTON_LIFETIME_MILLISECONDS,
-    );
-
-    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    context.fillStyle = photonColour;
-    for (const photon of photons) {
-      const age = (currentTime - photon.startTime) / PHOTON_LIFETIME_MILLISECONDS;
-      context.globalAlpha = PHOTON_MAXIMUM_OPACITY * (1 - age);
-      context.beginPath();
-      context.arc(photon.x, photon.y, photon.radius, 0, Math.PI * 2);
-      context.fill();
-    }
-    context.globalAlpha = 1;
-
     animationFrameId = requestAnimationFrame(drawFrame);
+    if (currentTime - previousFrameTime < FRAME_INTERVAL_MILLISECONDS) {
+      return;
+    }
+    previousFrameTime = currentTime;
+    fadeOldEvents();
+    drawNewEvents();
   }
 
   function stopAnimation() {
     cancelAnimationFrame(animationFrameId);
     animationFrameId = 0;
-    previousTime = 0;
-    photons = [];
-    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    previousFrameTime = 0;
+    context.clearRect(0, 0, canvas.width, canvas.height);
   }
 
   function updateAnimationState() {

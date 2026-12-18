@@ -32,7 +32,7 @@ export const CODE_FIELDS = Object.freeze([
 
 /**
  * Columns after the identity columns in data/tubes.csv, in CSV column order.
- * outputWindow shows in "Sheeted specification", but its CSV column stays here.
+ * outputWindow shows in "Specification", but its CSV column stays here.
  */
 const CODE_CSV_KEYS = Object.freeze(["family", "color", "format", "autoGating", "outputWindow"]);
 
@@ -76,7 +76,7 @@ export const SHEETED_SPECIFICATION_FIELDS = Object.freeze([
   { key: "source", label: "Source" },
 ]);
 
-/** Rows in the "Sheeted specification" table: only the values from the test sheet. */
+/** Rows in the "Specification" table: only the values from the test sheet. */
 export const SPECIFICATION_TABLE_FIELDS = SHEETED_SPECIFICATION_FIELDS;
 
 /**

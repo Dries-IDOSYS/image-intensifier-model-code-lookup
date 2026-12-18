@@ -33,6 +33,8 @@
   --color-status-blue: #7cc0ff;
   --color-separator: #2c2c2e;
   --color-control-border: #6b6b6e;
+  /* RGB channels of the background scintillation events (used in rgba() by JavaScript) */
+  --color-scintillation-channels: 214, 226, 242;
   --color-highlight: color-mix(in srgb, var(--color-accent) 16%, transparent);
 
   /* Fonts */

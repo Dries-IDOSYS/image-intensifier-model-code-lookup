@@ -1,5 +1,5 @@
 /*
- * Prepares the "Sheeted specification" and "Code" data for one or more tube records.
+ * Prepares the "Specification" and "Code" data for one or more tube records.
  * This module has no DOM code, so the tests can use it directly.
  */
 
