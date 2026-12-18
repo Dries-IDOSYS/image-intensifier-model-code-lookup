@@ -1,6 +1,6 @@
 /*
  * Entry point.
- * Starts the background, loads the data, and connects the search, the results and the footer.
+ * Starts the background, loads the data, and connects the search, the results and the panels.
  */
 
 import { startBackgroundScintillation } from "./background-scintillation.js";
@@ -14,7 +14,7 @@ import {
 } from "./category-search.js";
 import { clearCodeTable, renderCodeTable } from "./code-table.js";
 import { formatDataUpdated, loadMetadata, loadTubeData } from "./data-loader.js";
-import { initializeFooterPanels } from "./footer-panels.js";
+import { closeInfoPanels, initializeInfoPanels } from "./info-panels.js";
 import { createTubeIndex, findExactMatches, findSuggestions } from "./lookup.js";
 import { normalizeModelCode } from "./normalize-code.js";
 import { EMPTY_VIEW, createAddressSearch, readViewFromAddress } from "./page-address.js";
@@ -41,6 +41,7 @@ const specificationsElement = document.querySelector('[data-role="sheeted-specif
 const liveMessageElement = document.querySelector('[data-role="live-message"]');
 const searchInput = document.querySelector("#model-code-input");
 const categoryResultElement = document.querySelector('[data-role="category-result"]');
+const infoPanelsElement = document.querySelector('[data-role="info-panels"]');
 const PAGE_TITLE = document.title;
 
 const TUBE_LIST_PANEL_ID = "tube-list-panel";
@@ -52,9 +53,24 @@ let isTubeListOpen = false;
 /**
  * Keep the search near the centre only when there is no code and the tube list is closed.
  * Otherwise move it up, so the suggestions, the result or the list have more space.
+ * The information panels show only while the search field is empty.
  */
 function updatePageLayout() {
+  if (hasSearchText && !infoPanelsElement.hidden) {
+    closeInfoPanels(infoPanelsElement);
+    isTubeListOpen = false;
+  }
+  infoPanelsElement.hidden = hasSearchText;
   pageElement.classList.toggle("page--idle", !hasSearchText && !isTubeListOpen);
+}
+
+/**
+ * Show the number of known tubes after "All known tubes".
+ * Two specification versions of one code count as one tube.
+ * @param {number} tubeCount
+ */
+function showTubeCount(tubeCount) {
+  document.querySelector('[data-role="tube-count"]').textContent = ` (${tubeCount})`;
 }
 
 /**
@@ -298,7 +314,8 @@ async function initializeSearch() {
       records,
       selectCode,
     );
-    watchTableOverflow(document.querySelector(".footer"));
+    showTubeCount(countModelCodes(records));
+    watchTableOverflow(infoPanelsElement);
 
     window.addEventListener("popstate", () => {
       showView(readViewFromAddress(window.location.search), "none");
@@ -324,7 +341,7 @@ function initializePage() {
   if (backgroundCanvas) {
     startBackgroundScintillation(backgroundCanvas);
   }
-  initializeFooterPanels(document.querySelector(".footer"), (panelId, isOpen) => {
+  initializeInfoPanels(infoPanelsElement, (panelId, isOpen) => {
     if (panelId === TUBE_LIST_PANEL_ID) {
       isTubeListOpen = isOpen;
       updatePageLayout();

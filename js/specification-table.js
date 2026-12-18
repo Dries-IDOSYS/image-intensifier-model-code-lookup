@@ -11,7 +11,7 @@ import {
 } from "./specification-rows.js";
 
 const NOT_ON_SHEET_TEXT = "Not on the sheet";
-const NOT_ON_SHEET_SUMMARY_TEXT = "Unknown values";
+const NOT_ON_SHEET_SUMMARY_TEXT = "Not on the test sheet";
 const DIFFERENT_TEXT = "Versions are different";
 
 /**

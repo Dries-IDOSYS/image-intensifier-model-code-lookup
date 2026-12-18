@@ -1,7 +1,7 @@
 /*
  * Writes the "Code" table.
  * In this version, the values come from data/tubes.csv only. The decoder fills the other values later.
- * Fields without a value go to the closed list "Unknown values" below the table.
+ * Fields without a value go to the closed list "Not decoded" below the table.
  */
 
 import { createElement, createScrollableTable } from "./dom-helpers.js";
@@ -19,7 +19,7 @@ import {
 
 const TITLE_ID = "code-title";
 const ID_PREFIX = "code";
-const UNKNOWN_SUMMARY_TEXT = "Unknown values";
+const UNKNOWN_SUMMARY_TEXT = "Not decoded";
 const UNKNOWN_TEXT = "Unknown";
 
 /**
@@ -42,7 +42,7 @@ function createCodeTable(orderedRecords, filledRows) {
 }
 
 /**
- * Write the table and the "Unknown values" list for the matching records.
+ * Write the table and the "Not decoded" list for the matching records.
  * @param {HTMLElement} section The "Code" section.
  * @param {HTMLElement} container The element that gets the table and the list.
  * @param {Record<string, string>[]} matchingRecords

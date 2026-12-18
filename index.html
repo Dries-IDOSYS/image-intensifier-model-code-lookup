@@ -67,6 +67,54 @@
         ></ul>
       </form>
 
+      <!-- Information panels. They show only while the search field is empty. -->
+      <div class="info-panels" data-role="info-panels">
+        <div class="info-panels__toggles">
+          <button
+            class="info-panels__toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="about-panel"
+          >
+            About this data
+          </button>
+          <button
+            class="info-panels__toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="tube-list-panel"
+          >
+            All known tubes<span data-role="tube-count"></span>
+          </button>
+        </div>
+
+        <div class="info-panels__panel" id="about-panel" hidden>
+          <h2>About this data</h2>
+          <p>
+            The specifications come from manufacturer test sheets and specification documents. The
+            values are the minimum and maximum limits for the tube type. They are not the measured
+            values of one tube.
+          </p>
+          <p>
+            IDOSYS is not a part of a manufacturer on this page. The manufacturers did not examine
+            this data. Use the data only as a guide. Always examine the test sheet of your tube.
+          </p>
+          <p data-role="data-updated" hidden></p>
+        </div>
+
+        <div class="info-panels__panel" id="tube-list-panel" hidden>
+          <h2 id="tube-list-title">All known tubes</h2>
+          <div class="data-table">
+            <div class="data-table__scroller" role="region" aria-labelledby="tube-list-title">
+              <table class="data-table__table tube-list" aria-labelledby="tube-list-title">
+                <thead data-role="tube-list-head"></thead>
+                <tbody data-role="tube-list-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <noscript><p>This page needs JavaScript.</p></noscript>
 
       <p class="test-mode-notice" data-role="test-mode-notice" hidden>
@@ -103,54 +151,9 @@
     </main>
 
     <footer class="footer">
-      <div class="footer__panel" id="tube-list-panel" hidden>
-        <h2 id="tube-list-title">All known tubes</h2>
-        <div class="data-table">
-          <div class="data-table__scroller" role="region" aria-labelledby="tube-list-title">
-            <table class="data-table__table tube-list" aria-labelledby="tube-list-title">
-              <thead data-role="tube-list-head"></thead>
-              <tbody data-role="tube-list-rows"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer__panel" id="about-panel" hidden>
-        <h2>About this data</h2>
-        <p>
-          The specifications come from manufacturer test sheets and specification documents. The
-          values are the minimum and maximum limits for the tube type. They are not the measured
-          values of one tube.
-        </p>
-        <p>
-          IDOSYS is not a part of a manufacturer on this page. The manufacturers did not examine
-          this data. Use the data only as a guide. Always examine the test sheet of your tube.
-        </p>
-        <p data-role="data-updated" hidden></p>
-      </div>
-
-      <div class="footer__toggles">
-        <button
-          class="footer__toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="about-panel"
-        >
-          About this data
-        </button>
-        <button
-          class="footer__toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="tube-list-panel"
-        >
-          All known tubes
-        </button>
-      </div>
-
       <p class="footer__meta">
         <span class="footer__copyright"
-          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.6.3</span
+          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.6.4</span
         >
         <span class="footer__separator" aria-hidden="true">·</span>
         Data by
