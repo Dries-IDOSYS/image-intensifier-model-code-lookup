@@ -2,6 +2,9 @@
  * Small DOM helpers. All text goes in with textContent, never as HTML.
  */
 
+const FROM_CODE_TEXT = "from the code";
+const UNCERTAIN_TEXT = "uncertain";
+
 /**
  * Make an element with a class and optional text.
  * @param {string} tagName
@@ -47,4 +50,25 @@ export function createScrollableTable(table, labelledById) {
   scroller.append(table);
   wrapper.append(scroller);
   return wrapper;
+}
+
+/**
+ * Make the content for a value. A sheet value is plain text.
+ * A decoded value is blue and italic. An uncertain decoded value is orange and italic,
+ * and shows the word "uncertain". Screen readers also read that the value comes from the code.
+ * @param {import("./decoder.js").FieldValue} fieldValue
+ * @returns {Node}
+ */
+export function createFieldValueContent({ text, source, certainty }) {
+  if (source !== "decoder") {
+    return document.createTextNode(text);
+  }
+  const isUncertain = certainty === "uncertain";
+  const modifier = isUncertain ? "field-value--uncertain" : "field-value--decoded";
+  const content = createElement("span", `field-value ${modifier}`, text);
+  if (isUncertain) {
+    content.append(" ", createElement("span", "field-value__status", UNCERTAIN_TEXT));
+  }
+  content.append(createElement("span", "visually-hidden", ` (${FROM_CODE_TEXT})`));
+  return content;
 }

@@ -267,6 +267,49 @@
   font-family: var(--font-mono);
 }
 
+/* ---------- Decoded values ---------- */
+
+/* A value from the decoder: blue and italic. The color always has a second sign. */
+.field-value--decoded {
+  color: var(--color-status-blue);
+  font-style: italic;
+}
+
+/* An uncertain value from the decoder: orange, italic and the word "uncertain". */
+.field-value--uncertain {
+  color: var(--color-status-orange);
+  font-style: italic;
+}
+
+.field-value__status {
+  font-family: var(--font-body);
+  font-size: var(--font-size-tiny);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* The part of the code that gives the value, after the row label. */
+.code-part {
+  display: inline-block;
+  padding: 0 0.45em;
+  border: var(--border-tag);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-tiny);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* The text that explains the colors below the "Code" table. */
+.code-legend {
+  margin: var(--space-small) var(--space-small) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
 /* ---------- Specification ---------- */
 
 .specification__manufacturer {
@@ -421,6 +464,11 @@
 
 .tube-list__cell {
   font-family: var(--font-mono);
+}
+
+/* A long decoded value can wrap, so that the other columns stay visible. */
+.tube-list__cell .field-value {
+  white-space: normal;
 }
 
 .tube-list__code-button {

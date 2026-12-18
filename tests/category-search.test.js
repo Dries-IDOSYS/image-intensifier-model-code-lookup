@@ -112,3 +112,23 @@ test("finds the value as the data writes it", () => {
   assert.equal(findDataValue(categoryIndex, "family", "nova plus"), "NOVA+");
   assert.equal(findDataValue(categoryIndex, "family", " nov "), "nov");
 });
+
+test("finds a short name in parentheses", () => {
+  const records = [{ manufacturer: "Alpha", modelCode: "TA5", family: "Test Name-2 (TN-2)" }];
+  const index = createCategoryIndex(records);
+  assert.deepEqual(
+    findCategorySuggestions(index, "TN-2").map((suggestion) => suggestion.value),
+    ["Test Name-2 (TN-2)"],
+  );
+  assert.equal(normalizeSearchText("Test (TN-2)"), "TESTTN2");
+});
+
+test("reads the values with the given function", () => {
+  const records = [{ manufacturer: "Alpha", modelCode: "TA6" }];
+  const readValue = (record, key) => (key === "family" ? "NOVA" : record[key]);
+  const index = createCategoryIndex(records, undefined, readValue);
+  assert.deepEqual(
+    findCategoryMatches(index, "family", "nova").map((record) => record.modelCode),
+    ["TA6"],
+  );
+});

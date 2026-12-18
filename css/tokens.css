@@ -9,6 +9,10 @@
  *   muted text on card ............. 6.3:1
  *   control border on background ... 3.7:1
  *   control border on card ......... 3.3:1
+ *   status blue on background ..... 10.0:1
+ *   status blue on card ............ 9.2:1
+ *   status orange on background .... 9.2:1
+ *   status orange on card .......... 8.4:1
  */
 
 @font-face {
@@ -62,6 +66,7 @@
   --radius-pill: 999px;
   --border-control: 2px solid var(--color-control-border);
   --border-separator: 1px solid var(--color-separator);
+  --border-tag: 1px solid var(--color-control-border);
   --focus-outline: 3px solid var(--color-accent);
 
   /* Layout */

@@ -1,9 +1,10 @@
 /*
  * "All known tubes" list.
  * Sorted by manufacturer, then by model code.
+ * An empty family, color or format shows the decoded value, if the decoder has one.
  */
 
-import { createElement, createEmptyValue } from "./dom-helpers.js";
+import { createElement, createEmptyValue, createFieldValueContent } from "./dom-helpers.js";
 import { TUBE_LIST_FIELDS } from "./fields.js";
 
 const NOT_KNOWN_TEXT = "Not known";
@@ -62,13 +63,31 @@ function createCodeCell(tubeRecord, onSelectCode) {
 }
 
 /**
+ * Get the sheet value of a field, without a decoded value.
+ * @param {Record<string, string>} tubeRecord
+ * @param {string} key
+ * @returns {import("./decoder.js").FieldValue}
+ */
+function readSheetValue(tubeRecord, key) {
+  return { text: String(tubeRecord[key] ?? "").trim(), source: "sheet" };
+}
+
+/**
  * Write the header row and one row for each tube.
  * @param {HTMLTableSectionElement} headElement
  * @param {HTMLTableSectionElement} rowsElement
  * @param {Record<string, string>[]} tubeRecords
  * @param {(modelCode: string) => void} onSelectCode Called when the user selects a code.
+ * @param {(tubeRecord: Record<string, string>, key: string) => import("./decoder.js").FieldValue}
+ *   [readFieldValue] Gets the value of a field. Default: the sheet value only.
  */
-export function renderTubeList(headElement, rowsElement, tubeRecords, onSelectCode) {
+export function renderTubeList(
+  headElement,
+  rowsElement,
+  tubeRecords,
+  onSelectCode,
+  readFieldValue = readSheetValue,
+) {
   const headerRow = document.createElement("tr");
   for (const field of TUBE_LIST_FIELDS) {
     const header = document.createElement("th");
@@ -82,15 +101,16 @@ export function renderTubeList(headElement, rowsElement, tubeRecords, onSelectCo
   const rows = sortTubeRecords(tubeRecords).map((tubeRecord) => {
     const row = document.createElement("tr");
     for (const field of TUBE_LIST_FIELDS) {
-      const value = tubeRecord[field.key] ?? "";
       if (field.key === "modelCode") {
         row.append(createCodeCell(tubeRecord, onSelectCode));
-      } else if (value === "") {
+        continue;
+      }
+      const fieldValue = readFieldValue(tubeRecord, field.key);
+      if (fieldValue.text === "") {
         row.append(createEmptyCell());
       } else {
-        const cell = document.createElement("td");
-        cell.className = "tube-list__cell";
-        cell.textContent = value;
+        const cell = createElement("td", "tube-list__cell");
+        cell.append(createFieldValueContent(fieldValue));
         row.append(cell);
       }
     }

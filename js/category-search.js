@@ -19,8 +19,8 @@
 import { SEARCHABLE_CATEGORY_FIELDS } from "./fields.js";
 import { normalizeModelCode } from "./normalize-code.js";
 
-// Whitespace, dashes, dots, underscores and slashes.
-const IGNORED_CHARACTERS = /[\s\u002D\u2010-\u2015._/\\]/g;
+// Whitespace, dashes, dots, underscores, slashes and parentheses.
+const IGNORED_CHARACTERS = /[\s\u002D\u2010-\u2015._/\\()]/g;
 // The character between two values that both apply, for example "P22/P43".
 const VALUE_LIST_SEPARATOR = "/";
 // Characters between the words of a value.
@@ -51,7 +51,8 @@ const DEFAULT_CATEGORY_SUGGESTION_LIMIT = 6;
 
 /**
  * Change a text to the form that the search compares.
- * Removes accents, spaces, dashes, dots, underscores and slashes. Changes "plus" to "+".
+ * Removes accents, spaces, dashes, dots, underscores, slashes and parentheses.
+ * Changes "plus" to "+".
  * @param {string} text
  * @returns {string}
  */
@@ -126,20 +127,36 @@ function startsWithTypedText(searchKeys, typedForms) {
 }
 
 /**
+ * Get the value of a field from the record.
+ * @param {Record<string, string>} tubeRecord
+ * @param {string} key
+ * @returns {string}
+ */
+function readRecordValue(tubeRecord, key) {
+  return tubeRecord[key] ?? "";
+}
+
+/**
  * Make one entry for each different value in each searchable category.
  * Values that are different only in their form, for example "Green" and "green", become one entry.
  * The entry shows the first form in the data.
  * @param {Record<string, string>[]} tubeRecords
  * @param {readonly CategoryField[]} [fields]
+ * @param {(tubeRecord: Record<string, string>, key: string) => string} [readValue]
+ *   Gets the value of a field, for example with the decoded value. Default: the record value.
  * @returns {CategoryEntry[]}
  */
-export function createCategoryIndex(tubeRecords, fields = SEARCHABLE_CATEGORY_FIELDS) {
+export function createCategoryIndex(
+  tubeRecords,
+  fields = SEARCHABLE_CATEGORY_FIELDS,
+  readValue = readRecordValue,
+) {
   const categoryIndex = [];
 
   for (const field of fields) {
     const entriesByValue = new Map();
     for (const tubeRecord of tubeRecords) {
-      const value = (tubeRecord[field.key] ?? "").trim();
+      const value = String(readValue(tubeRecord, field.key) ?? "").trim();
       const normalizedValue = normalizeSearchText(value);
       if (normalizedValue === "") {
         continue;
