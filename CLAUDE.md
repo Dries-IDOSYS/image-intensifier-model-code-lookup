@@ -77,7 +77,7 @@ Data:
 - `family`, `color` (`Green`/`White`), `format`, `autoGating` (`Yes`/`No`) and `outputWindow` (value in mm)
   are CSV columns. "Color" is the US spelling everywhere: label, column, `?color=`.
 - "Code" table (was "Code explanation"), rows in this order: Brand, Family, Color, Series, Auto-gating,
-  Image, Flag, Series number, Suffix, Format. Empty rows go to the closed list "Unknown values".
+  Image, Flag, Series number, Suffix, Format. Empty rows go to the closed list "Not decoded".
   Legacy code `AB1234CD`: Series = `12`, Image = `3`, Flag = `4`, Suffix = `CD`.
   Modern code: Series number = all 4 digits `1234`. Suffix = all characters after the 4 core digits.
   Output window shows in "Specification", below useful cathode diameter.
@@ -102,13 +102,17 @@ Search and results:
 - Title and search field start in the vertical centre. They move up when the user types or opens
   "All known tubes". They move back when both are empty or closed. No animation with reduced motion.
 - "Specification": only spec sheet values (no Brand). Empty values for each tube go to the
-  closed disclosure "Unknown values".
+  closed disclosure "Not on the test sheet".
 - Wide tables show a fade at the edge that scrolls.
 
-Footer:
+Information panels and footer:
 
-- "About this data" panel, "All known tubes" panel (Brand, Model code, Family, Color, Format),
-  Discord credit for `@drieb`, and the IDOSYS copyright with the version.
+- Below the search field: "About this data" and "All known tubes" toggles. Their panels open downwards.
+  The toggles and panels hide while the search field has text, and come back closed when it is empty.
+- "All known tubes (90)": the count is the number of different model codes (`countModelCodes`).
+  Two specification versions of one code count as one tube.
+- The tube list panel has Brand, Model code, Family, Color, Format.
+- Footer: Discord credit for `@drieb`, and the IDOSYS copyright with the version.
 
 ## Open work
 

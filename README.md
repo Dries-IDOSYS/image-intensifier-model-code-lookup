@@ -9,7 +9,7 @@ It does not need a build step.
 
 ## Status
 
-Version 0.6.3 has the search, the result tables with metric units and the footer.
+Version 0.6.4 has the search, the result tables with metric units, the information panels and the footer.
 The search finds exact model code matches.
 The search also finds categories: brand, family, color, format and phosphor type.
 While you type, a list shows the known codes and categories that start with the typed characters.
@@ -40,7 +40,7 @@ The decoder is not part of this version.
 | `js/table-overflow.js`           | Shows a fade when a table continues outside the screen.    |
 | `js/dom-helpers.js`              | Small helpers to make page elements.                       |
 | `js/tube-list.js`                | Writes the "All known tubes" list.                         |
-| `js/footer-panels.js`            | Opens and closes the footer panels.                        |
+| `js/info-panels.js`              | Opens and closes the information panels.                   |
 | `js/background-scintillation.js` | Decorative background effect.                              |
 | `data/tubes.csv`                 | Tube data.                                                 |
 | `data/test-tubes.csv`            | Test tubes. These are not real tubes.                      |
@@ -136,7 +136,7 @@ The "Code" table shows these rows, in this order:
 Brand, Family, Color, Series, Auto-gating, Image, Flag, Series number, Suffix and Format.
 Brand comes from `manufacturer`. Family, color, auto-gating and format come from their columns.
 The decoder will supply series, image, flag, series number and suffix in a later version.
-Rows without a value go to the closed list "Unknown values" below the table.
+Rows without a value go to the closed list "Not decoded" below the table.
 The "Specification" table shows `outputWindow`, below the useful cathode diameter.
 The "All known tubes" list also shows the family, the color and the format.
 
