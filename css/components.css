@@ -25,7 +25,8 @@
 
 .search__label {
   display: block;
-  margin-bottom: var(--space-small);
+  /* Same visible distance to the field as the toggle text below the field (about 13 px). */
+  margin-bottom: calc(var(--space-small) + var(--space-extra-small));
   color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--font-size-small);
