@@ -9,44 +9,46 @@ It does not need a build step.
 
 ## Status
 
-Version 0.6.9 has the search, the result tables with metric units, the information panels and the footer.
+Version 0.7.0 has the search, the result tables with metric units, the information panels, the footer and the decoder.
 The search finds exact model code matches.
 The search also finds categories: brand, family, color, format and phosphor type.
 While you type, a list shows the known codes and categories that start with the typed characters.
 Each code and each category has its own page address.
-The "Code" table shows the brand, family, color, auto-gating and format from the CSV.
-The decoder is not part of this version.
+The decoder reads the model code and fills the empty values in the "Code" table.
+The decoder reads only the codes in `data/tubes.csv`.
 
 ## Folders and files
 
-| Path                             | Content                                                    |
-| -------------------------------- | ---------------------------------------------------------- |
-| `index.html`                     | The page.                                                  |
-| `css/tokens.css`                 | Colours, fonts and sizes. Change design values here only.  |
-| `css/base.css`                   | Reset, typography and page layout.                         |
-| `css/components.css`             | Search field, tables, disclosure and footer.               |
-| `js/main.js`                     | Entry point.                                               |
-| `js/fields.js`                   | Field names and labels for the CSV columns and the tables. |
-| `js/csv-parser.js`               | Reads CSV text.                                            |
-| `js/data-loader.js`              | Loads and checks `data/tubes.csv`.                         |
-| `js/normalize-code.js`           | Removes spaces and dashes from a model code.               |
-| `js/lookup.js`                   | Finds exact model code matches and suggestions.            |
-| `js/category-search.js`          | Finds categories, for example a family, in other forms.    |
-| `js/page-address.js`             | Reads and makes the page address for a code or a category. |
-| `js/search-combobox.js`          | Search field with the suggestion list.                     |
-| `js/specification-rows.js`       | Prepares the specification rows and finds differences.     |
-| `js/specification-table.js`      | Writes the "Specification" tables.                         |
-| `js/code-table.js`               | Writes the "Code" table.                                   |
-| `js/table-overflow.js`           | Shows a fade when a table continues outside the screen.    |
-| `js/dom-helpers.js`              | Small helpers to make page elements.                       |
-| `js/tube-list.js`                | Writes the "All known tubes" list.                         |
-| `js/info-panels.js`              | Opens and closes the information panels.                   |
-| `js/background-scintillation.js` | Decorative background effect.                              |
-| `data/tubes.csv`                 | Tube data.                                                 |
-| `data/test-tubes.csv`            | Test tubes. These are not real tubes.                      |
-| `data/metadata.json`             | Date of the last data update.                              |
-| `fonts/`                         | JetBrains Mono font and its licence (SIL OFL 1.1).         |
-| `tests/`                         | Automatic tests for the JavaScript modules.                |
+| Path                             | Content                                                         |
+| -------------------------------- | --------------------------------------------------------------- |
+| `index.html`                     | The page.                                                       |
+| `css/tokens.css`                 | Colours, fonts and sizes. Change design values here only.       |
+| `css/base.css`                   | Reset, typography and page layout.                              |
+| `css/components.css`             | Search field, tables, decoded values, disclosure and footer.    |
+| `js/main.js`                     | Entry point.                                                    |
+| `js/fields.js`                   | Field names and labels for the CSV columns and the tables.      |
+| `js/csv-parser.js`               | Reads CSV text.                                                 |
+| `js/data-loader.js`              | Loads and checks `data/tubes.csv`.                              |
+| `js/normalize-code.js`           | Removes spaces and dashes from a model code.                    |
+| `js/lookup.js`                   | Finds exact model code matches and suggestions.                 |
+| `js/category-search.js`          | Finds categories, for example a family, in other forms.         |
+| `js/page-address.js`             | Reads and makes the page address for a code or a category.      |
+| `js/search-combobox.js`          | Search field with the suggestion list.                          |
+| `js/specification-rows.js`       | Prepares the specification rows and finds differences.          |
+| `js/specification-table.js`      | Writes the "Specification" tables.                              |
+| `js/decoder.js`                  | Reads a model code with the decoder rules.                      |
+| `js/code-rows.js`                | Prepares the "Code" rows: the sheet value or the decoded value. |
+| `js/code-table.js`               | Writes the "Code" table.                                        |
+| `js/table-overflow.js`           | Shows a fade when a table continues outside the screen.         |
+| `js/dom-helpers.js`              | Small helpers to make page elements.                            |
+| `js/tube-list.js`                | Writes the "All known tubes" list.                              |
+| `js/info-panels.js`              | Opens and closes the information panels.                        |
+| `js/background-scintillation.js` | Decorative background effect.                                   |
+| `data/tubes.csv`                 | Tube data.                                                      |
+| `data/test-tubes.csv`            | Test tubes. These are not real tubes.                           |
+| `data/metadata.json`             | Date of the last data update.                                   |
+| `fonts/`                         | JetBrains Mono font and its licence (SIL OFL 1.1).              |
+| `tests/`                         | Automatic tests for the JavaScript modules.                     |
 
 ## Tube data
 
@@ -133,19 +135,17 @@ The page does not show the date when the value is empty.
 ### Code columns
 
 The "Code" table shows these rows, in this order:
-Brand, Family, Color, Series, Auto-gating, Image, Flag, Series number, Suffix and Format.
+Brand, Family, Color, Auto-gating, Image, Flag, Series number, Suffix, Format and Output window.
 Brand comes from `manufacturer`. Family, color, auto-gating and format come from their columns.
-The decoder will supply series, image, flag, series number and suffix in a later version.
+The decoder fills the empty rows from the model code. See [Decoder](#decoder).
 Rows without a value go to the closed list "Not decoded" below the table.
 The "Specification" table shows `outputWindow`, below the useful cathode diameter.
+The "Code" table shows the output window only when `outputWindow` is empty.
 The "All known tubes" list also shows the family, the color and the format.
 
 Write `color` as `Green` or `White`, with a capital letter.
 Write `autoGating` as `Yes` or `No`, with a capital letter.
 For other values, the browser console names the row.
-
-A value from the sheet always has priority over a value from the decoder.
-The decoder will fill only the empty values in a later version.
 
 ### Edit the data in Apple Numbers
 
@@ -156,6 +156,32 @@ The decoder will fill only the empty values in a later version.
 5. Save the file as `data/tubes.csv`. Replace the old file.
 
 The page accepts a comma or a semicolon as the delimiter.
+
+## Decoder
+
+`js/decoder.js` reads a model code and gives values for the "Code" table.
+The owner designs the rules. They are in the owner's document "Decoder rules", tab "Rules".
+The decoder reads the codes of Photonis, Photonis-DEP, DEP and DEDAL.
+It reads two code formats:
+
+- Legacy codes, for example `XX2540BP`: letters, family, image, flag and suffix.
+- Modern codes, for example `ZBG1577C`: prefix, series number and suffix.
+
+A value from the sheet always has priority over a value from the decoder.
+The decoder fills only the empty values.
+When a decoded value is different from the sheet value, the browser console shows a warning.
+
+The page marks the decoded values in the "Code" table and in the "All known tubes" list:
+
+| Text on the page                    | Source                                    |
+| ----------------------------------- | ----------------------------------------- |
+| Normal text                         | The test sheet.                           |
+| Blue italic text                    | The model code.                           |
+| Orange italic text with "uncertain" | The model code. The value is not certain. |
+
+A tag next to the row name shows the part of the code that gives the value.
+A row that the code format does not have shows "Not in this code" in the "Not decoded" list.
+The category search uses the certain decoded values, but not the uncertain decoded values.
 
 ## Search
 
@@ -232,6 +258,8 @@ The page itself does not need Node.js.
 
 The page targets WCAG 2.2 level AA.
 The background effect stops when the user prefers reduced motion.
+Decoded values do not use color alone: they are italic, and uncertain values have the word "uncertain".
+The code part tags and the decoded values have a text for screen readers.
 
 ## Licence
 

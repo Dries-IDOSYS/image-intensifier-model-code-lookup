@@ -34,6 +34,19 @@ export function createVersionHeader(versionLabels) {
 }
 
 /**
+ * Mark a row where the versions have different values: a "≠" sign after the label.
+ * Screen readers read a text in place of the sign.
+ * @param {HTMLTableRowElement} row
+ * @param {HTMLTableCellElement} label
+ */
+export function markDifferentRow(row, label) {
+  row.classList.add("data-table__row--different");
+  const marker = createElement("span", "data-table__different-marker", "≠");
+  marker.setAttribute("aria-hidden", "true");
+  label.append(" ", marker, createElement("span", "visually-hidden", `(${DIFFERENT_TEXT})`));
+}
+
+/**
  * Make one row: a label and one value for each version.
  * @param {{ field: { label: string }, values: string[], isDifferent: boolean }} specificationRow
  * @param {string} [emptyText] Screen reader text for an empty value.
@@ -45,10 +58,7 @@ export function createValueRow({ field, values, isDifferent }, emptyText = NOT_O
   label.scope = "row";
 
   if (isDifferent) {
-    row.classList.add("data-table__row--different");
-    const marker = createElement("span", "data-table__different-marker", "≠");
-    marker.setAttribute("aria-hidden", "true");
-    label.append(" ", marker, createElement("span", "visually-hidden", `(${DIFFERENT_TEXT})`));
+    markDifferentRow(row, label);
   }
   row.append(label);
 
@@ -67,7 +77,8 @@ export function createValueRow({ field, values, isDifferent }, emptyText = NOT_O
 
 /**
  * Make the closed list with the fields that have no value.
- * @param {{ label: string }[]} emptyFields
+ * A field with visibleText shows that text in place of the dash.
+ * @param {{ label: string, visibleText?: string }[]} emptyFields
  * @param {string} idPrefix
  * @param {string} [summaryText] The visible name of the list. The count follows it.
  * @param {string} [emptyText] Screen reader text for an empty value.
@@ -95,7 +106,11 @@ export function createEmptyFieldsDisclosure(
     const label = createElement("th", "data-table__label", field.label);
     label.scope = "row";
     const value = createElement("td", "data-table__value data-table__value--empty");
-    value.append(createEmptyValue(emptyText));
+    if (field.visibleText) {
+      value.textContent = field.visibleText;
+    } else {
+      value.append(createEmptyValue(emptyText));
+    }
     row.append(label, value);
     body.append(row);
   }

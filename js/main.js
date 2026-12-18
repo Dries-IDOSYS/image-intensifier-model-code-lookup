@@ -14,6 +14,8 @@ import {
 } from "./category-search.js";
 import { clearCodeTable, renderCodeTable } from "./code-table.js";
 import { formatDataUpdated, loadMetadata, loadTubeData } from "./data-loader.js";
+import { createFieldValueReader, findDecoderConflicts, getSearchText } from "./decoder.js";
+import { SEARCHABLE_CATEGORY_FIELDS } from "./fields.js";
 import { closeInfoPanels, initializeInfoPanels } from "./info-panels.js";
 import { createTubeIndex, findExactMatches, findSuggestions } from "./lookup.js";
 import { normalizeModelCode } from "./normalize-code.js";
@@ -31,8 +33,6 @@ const isTestMode = new URLSearchParams(window.location.search).has("test");
 const activeTubeDataUrl = isTestMode ? TEST_TUBE_DATA_URL : TUBE_DATA_URL;
 const METADATA_URL = "data/metadata.json";
 const LIVE_MESSAGE_DELAY_MILLISECONDS = 600;
-// Below this width, the full placeholder does not fit in the search field.
-const NARROW_SCREEN_QUERY = "(max-width: 40rem)";
 
 const pageElement = document.querySelector(".page");
 const resultElement = document.querySelector('[data-role="result"]');
@@ -190,11 +190,20 @@ function showSearchResult(tubeIndex, typedCode, suggestions, historyMode) {
  * Show all tubes in one category, for example all tubes in the ECHO family.
  * @param {import("./category-search.js").CategoryEntry[]} categoryIndex
  * @param {(modelCode: string) => void} onSelectCode
+ * @param {(tubeRecord: Record<string, string>, key: string) => import("./decoder.js").FieldValue}
+ *   readFieldValue Gets the sheet value or the decoded value of a field.
  * @param {string} fieldKey
  * @param {string} typedValue
  * @param {"push" | "replace" | "none"} historyMode
  */
-function showCategoryResult(categoryIndex, onSelectCode, fieldKey, typedValue, historyMode) {
+function showCategoryResult(
+  categoryIndex,
+  onSelectCode,
+  readFieldValue,
+  fieldKey,
+  typedValue,
+  historyMode,
+) {
   const field = findCategoryField(fieldKey);
   const value = findDataValue(categoryIndex, fieldKey, typedValue);
   const matchingRecords = findCategoryMatches(categoryIndex, fieldKey, value);
@@ -212,6 +221,7 @@ function showCategoryResult(categoryIndex, onSelectCode, fieldKey, typedValue, h
       document.querySelector('[data-role="category-result-rows"]'),
       matchingRecords,
       onSelectCode,
+      readFieldValue,
     );
     categoryResultElement.hidden = false;
     watchTableOverflow(resultElement);
@@ -256,9 +266,17 @@ async function initializeSearch() {
     for (const problem of problems) {
       console.warn(`${activeTubeDataUrl}: ${problem}`);
     }
+    for (const conflict of findDecoderConflicts(records)) {
+      console.warn(`${activeTubeDataUrl}: ${conflict}`);
+    }
 
+    // The search and the lists use the sheet value, or else the decoded value.
+    // The category search does not use uncertain decoded values.
+    const readFieldValue = createFieldValueReader(records);
     const tubeIndex = createTubeIndex(records);
-    const categoryIndex = createCategoryIndex(records);
+    const categoryIndex = createCategoryIndex(records, SEARCHABLE_CATEGORY_FIELDS, (record, key) =>
+      getSearchText(readFieldValue(record, key)),
+    );
 
     /**
      * Show the result for one page view, for example from the page address.
@@ -269,7 +287,14 @@ async function initializeSearch() {
       if (view.kind === "category") {
         const value = findDataValue(categoryIndex, view.fieldKey, view.value);
         searchCombobox.setText(value);
-        showCategoryResult(categoryIndex, selectCode, view.fieldKey, value, historyMode);
+        showCategoryResult(
+          categoryIndex,
+          selectCode,
+          readFieldValue,
+          view.fieldKey,
+          value,
+          historyMode,
+        );
       } else {
         const modelCode = view.kind === "code" ? view.modelCode : "";
         const suggestions = searchCombobox.setText(modelCode);
@@ -313,6 +338,7 @@ async function initializeSearch() {
       document.querySelector('[data-role="tube-list-rows"]'),
       records,
       selectCode,
+      readFieldValue,
     );
     showTubeCount(countModelCodes(records));
     watchTableOverflow(infoPanelsElement);
@@ -335,23 +361,8 @@ async function initializeSearch() {
   }
 }
 
-/**
- * Show a shorter placeholder on narrow screens, because the long text does not fit.
- */
-function initializePlaceholder() {
-  const longPlaceholder = searchInput.placeholder;
-  const shortPlaceholder = searchInput.dataset.shortPlaceholder || longPlaceholder;
-  const narrowScreenQuery = matchMedia(NARROW_SCREEN_QUERY);
-  const updatePlaceholder = () => {
-    searchInput.placeholder = narrowScreenQuery.matches ? shortPlaceholder : longPlaceholder;
-  };
-  updatePlaceholder();
-  narrowScreenQuery.addEventListener("change", updatePlaceholder);
-}
-
 function initializePage() {
   document.querySelector('[data-role="test-mode-notice"]').hidden = !isTestMode;
-  initializePlaceholder();
   const backgroundCanvas = document.querySelector(".background-scintillation");
   if (backgroundCanvas) {
     startBackgroundScintillation(backgroundCanvas);

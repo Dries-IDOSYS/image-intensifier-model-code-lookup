@@ -13,26 +13,27 @@ export const IDENTITY_FIELDS = Object.freeze([
 
 /**
  * Rows in the "Code" table, in page order.
- * Brand, family, color, auto-gating and format come from data/tubes.csv.
- * The decoder will supply the other values in a later version. Until then they are empty.
- * A value from the sheet always has priority over a value from the decoder.
+ * Brand comes from data/tubes.csv. The decoder (js/decoder.js) supplies image, flag,
+ * series number and suffix. Family, color, auto-gating and format come from data/tubes.csv,
+ * and the decoder fills an empty value. A value from the sheet always has priority.
+ * The output window row shows the decoded value only when the sheet has no output window.
  */
 export const CODE_FIELDS = Object.freeze([
   { key: "manufacturer", label: "Brand" },
   { key: "family", label: "Family" },
   { key: "color", label: "Color" },
-  { key: "series", label: "Series" },
   { key: "autoGating", label: "Auto-gating" },
   { key: "image", label: "Image" },
   { key: "flag", label: "Flag" },
   { key: "seriesNumber", label: "Series number" },
   { key: "suffix", label: "Suffix" },
   { key: "format", label: "Format" },
+  { key: "outputWindow", label: "Output window", isNumeric: true, unit: "mm" },
 ]);
 
 /**
  * Columns after the identity columns in data/tubes.csv, in CSV column order.
- * outputWindow shows in "Specification", but its CSV column stays here.
+ * The sheet value of outputWindow shows in "Specification", but its CSV column stays here.
  */
 const CODE_CSV_KEYS = Object.freeze(["family", "color", "format", "autoGating", "outputWindow"]);
 
@@ -81,7 +82,7 @@ export const SPECIFICATION_TABLE_FIELDS = SHEETED_SPECIFICATION_FIELDS;
 
 /**
  * Columns in the "All known tubes" list.
- * Family, color and format come from data/tubes.csv. The decoder will fill empty values later.
+ * Family, color and format come from data/tubes.csv. The decoder fills an empty value.
  */
 export const TUBE_LIST_FIELDS = Object.freeze([
   { key: "manufacturer", label: "Brand" },

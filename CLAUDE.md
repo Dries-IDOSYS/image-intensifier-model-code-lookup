@@ -76,13 +76,33 @@ Data:
 
 - `family`, `color` (`Green`/`White`), `format`, `autoGating` (`Yes`/`No`) and `outputWindow` (value in mm)
   are CSV columns. "Color" is the US spelling everywhere: label, column, `?color=`.
-- "Code" table (was "Code explanation"), rows in this order: Brand, Family, Color, Series, Auto-gating,
-  Image, Flag, Series number, Suffix, Format. Empty rows go to the closed list "Not decoded".
-  Legacy code `AB1234CD`: Series = `12`, Image = `3`, Flag = `4`, Suffix = `CD`.
+- "Code" table (was "Code explanation"), rows in this order: Brand, Family, Color, Auto-gating, Image,
+  Flag, Series number, Suffix, Format, Output window. There is no "Series" row, because series = family.
+  Empty rows go to the closed list "Not decoded".
+  Legacy code `AB1234CD`: Family = `12`, Image = `3`, Flag = `4`, Suffix = `CD`.
   Modern code: Series number = all 4 digits `1234`. Suffix = all characters after the 4 core digits.
-  Output window shows in "Specification", below useful cathode diameter.
+  The sheet output window shows in "Specification", below useful cathode diameter.
+  The "Code" row "Output window" shows only when a sheet has no output window value.
 - A sheet value always has priority. The decoder fills only empty values.
   When the decoder value differs from the sheet value, the console shows a warning.
+
+Decoder (v0.7.0):
+
+- `js/decoder.js` holds the decode rules and has no DOM code. `js/code-rows.js` prepares the "Code" rows.
+- The rules come from the owner only. The source is the tab "Rules" of the owner's Claude Doc
+  "Decoder rules": https://claude.ai/artifact/8WCs83YLg4YKnDCgWUEHSo. Change a rule only when the owner asks.
+- The decoder reads the codes of Photonis, Photonis-DEP, DEP and DEDAL. DEDAL makes Photonis tubes under
+  license. Legacy codes start with `X` (`12-34-5-6-7(8)`). Modern codes start with `R` or `Z`.
+- Marks: blue italic = value from the code. Orange italic with the word "uncertain" = uncertain value
+  from the code. Sheet values have the normal text color. A legend below the "Code" table explains the colors.
+- A decoded row has a tag with its code part, next to the row name. There is no tag when the value is
+  the code part, for example a series number.
+- Rows that a code format does not have show "Not in this code" in "Not decoded".
+- The console compares a family by its full name, its name before the parentheses, or its short name (SHD-3).
+  For a modern code, a sheet family with "+" agrees with the decoded family without "+".
+- "All known tubes" shows decoded Family, Color and Format values with the same marks.
+- The category search uses certain decoded values only.
+- The decoder reads only the codes in the data. A typed code that is not in the data gets no decoded values.
 
 Search and results:
 
@@ -90,8 +110,8 @@ Search and results:
 - Suggestion list (combobox) of up to 8 codes that start with the typed text.
 - Category search (v0.6.0): brand, family, color, format, phosphor type (`SEARCHABLE_CATEGORY_FIELDS`
   in `js/fields.js`). Up to 6 category suggestions come before the codes. Selecting one shows a list
-  of its tubes. Spelling is tolerant: case, accents, spaces, dashes, dots, underscores and slashes
-  are ignored, and "plus" is "+". A text finds all values that start with it, so "ECHO" finds the
+  of its tubes. Spelling is tolerant: case, accents, spaces, dashes, dots, underscores, slashes
+  and parentheses are ignored, and "plus" is "+". A text finds all values that start with it, so "ECHO" finds the
   whole ECHO family (ECHO+, ECHO14, ECHO14+), and "ECHO14" finds ECHO14 and ECHO14+. Words of
   2+ characters inside a value also give suggestions ("P43" suggests "P22/P43"). The tube list of a
   value uses only the start of the full value, so "DEP" does not list Photonis-DEP. A slash means
@@ -110,7 +130,7 @@ Information panels and footer:
 - Below the search field: "About this data" and "All known tubes" toggles. Their panels open downwards.
   The toggles are two equal pill buttons with the width of the field (stacked on narrow screens).
   Label, field, suggestions and toggles use one gap: `--space-search-cluster`.
-  Placeholder: "Type a code, brand or family"; "Type a code" at 40rem width or less (it does not fit).
+  Placeholder: "Type a code" on all screen widths (v0.7.0).
   The toggles and panels hide while the search field has text, and come back closed when it is empty.
 - "All known tubes (90)": the count is the number of different model codes (`countModelCodes`).
   Two specification versions of one code count as one tube.
@@ -119,13 +139,5 @@ Information panels and footer:
 
 ## Open work
 
-- **Decoder** (next large step). A separate module next to `js/lookup.js`, with rules per
-  manufacturer that the owner designs. It fills:
-  - Series, Image, Flag, Series number and Suffix in the "Code" table (`CODE_FIELDS` in `js/fields.js`);
-  - empty Family, Color and Format values in "All known tubes" (shown as "–");
-  - a status mark for generated values: orange `#f0a070` and blue `#7cc0ff`,
-    always with a second sign, for example italics.
-    If the decoder fills a field, that field must not also show as empty in the disclosure.
+- Decode a typed code that is not in the data (later step, not planned yet).
 - Favicon.
-- Real data in `data/tubes.csv`. The example row "Example manufacturer" is still there.
-  The owner replaces it.

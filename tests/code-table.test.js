@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { validateTubeData } from "../js/data-loader.js";
+import { buildCodeRows } from "../js/code-rows.js";
 import { CODE_FIELDS, CSV_COLUMNS, SPECIFICATION_TABLE_FIELDS } from "../js/fields.js";
 import {
   buildSpecificationRows,
@@ -44,24 +45,23 @@ test("puts the code rows in the owner's order", () => {
       "Brand",
       "Family",
       "Color",
-      "Series",
       "Auto-gating",
       "Image",
       "Flag",
       "Series number",
       "Suffix",
       "Format",
+      "Output window",
     ],
   );
 });
 
 test("puts empty code fields in the unknown list and leaves out sheet values", () => {
-  const { filledRows, emptyFields } = buildSpecificationRows(
-    [{ manufacturer: "Test", family: "Test family", format: "Test format", gain: "Test 1" }],
-    CODE_FIELDS,
-  );
+  const { filledRows, emptyFields } = buildCodeRows([
+    { manufacturer: "Test", family: "Test family", format: "Test format", gain: "Test 1" },
+  ]);
   assert.deepEqual(
-    filledRows.map((row) => [row.field.label, row.values[0]]),
+    filledRows.map((row) => [row.field.label, row.cells[0].text]),
     [
       ["Brand", "Test"],
       ["Family", "Test family"],
@@ -87,10 +87,14 @@ test("reports a color value that is not Green or White", () => {
   ]);
 });
 
-test("shows the output window in the sheeted specification, not in the code table", () => {
+test("shows a sheet output window only in the sheeted specification", () => {
   assert.ok(SPECIFICATION_TABLE_FIELDS.some((field) => field.key === "outputWindow"));
   assert.ok(!SPECIFICATION_TABLE_FIELDS.some((field) => field.key === "manufacturer"));
-  assert.ok(!CODE_FIELDS.some((field) => field.key === "outputWindow"));
+  const { filledRows, emptyFields } = buildCodeRows([
+    { manufacturer: "Test", modelCode: "TST1", outputWindow: "18" },
+  ]);
+  const codeKeys = [...filledRows, ...emptyFields].map((row) => row.field.key);
+  assert.ok(!codeKeys.includes("outputWindow"));
 });
 
 test("names record columns with the version, or with the manufacturer when there are more", () => {
