@@ -31,6 +31,8 @@ const isTestMode = new URLSearchParams(window.location.search).has("test");
 const activeTubeDataUrl = isTestMode ? TEST_TUBE_DATA_URL : TUBE_DATA_URL;
 const METADATA_URL = "data/metadata.json";
 const LIVE_MESSAGE_DELAY_MILLISECONDS = 600;
+// Below this width, the full placeholder does not fit in the search field.
+const NARROW_SCREEN_QUERY = "(max-width: 40rem)";
 
 const pageElement = document.querySelector(".page");
 const resultElement = document.querySelector('[data-role="result"]');
@@ -333,8 +335,23 @@ async function initializeSearch() {
   }
 }
 
+/**
+ * Show a shorter placeholder on narrow screens, because the long text does not fit.
+ */
+function initializePlaceholder() {
+  const longPlaceholder = searchInput.placeholder;
+  const shortPlaceholder = searchInput.dataset.shortPlaceholder || longPlaceholder;
+  const narrowScreenQuery = matchMedia(NARROW_SCREEN_QUERY);
+  const updatePlaceholder = () => {
+    searchInput.placeholder = narrowScreenQuery.matches ? shortPlaceholder : longPlaceholder;
+  };
+  updatePlaceholder();
+  narrowScreenQuery.addEventListener("change", updatePlaceholder);
+}
+
 function initializePage() {
   document.querySelector('[data-role="test-mode-notice"]').hidden = !isTestMode;
+  initializePlaceholder();
   const backgroundCanvas = document.querySelector(".background-scintillation");
   if (backgroundCanvas) {
     startBackgroundScintillation(backgroundCanvas);
