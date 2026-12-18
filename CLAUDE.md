@@ -110,6 +110,7 @@ Information panels and footer:
 - Below the search field: "About this data" and "All known tubes" toggles. Their panels open downwards.
   The toggles are two equal pill buttons with the width of the field (stacked on narrow screens).
   Label, field, suggestions and toggles use one gap: `--space-search-cluster`.
+  Placeholder: "Type a code, brand or family"; "Type a code" at 40rem width or less (it does not fit).
   The toggles and panels hide while the search field has text, and come back closed when it is empty.
 - "All known tubes (90)": the count is the number of different model codes (`countModelCodes`).
   Two specification versions of one code count as one tube.

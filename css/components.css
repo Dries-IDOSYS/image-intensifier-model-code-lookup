@@ -50,6 +50,11 @@
   text-transform: uppercase;
 }
 
+/* An empty field has no clear button, so the placeholder can use more of the width. */
+.search__input:placeholder-shown {
+  padding-inline: var(--space-medium);
+}
+
 .search__input::placeholder {
   color: var(--color-text-muted);
   letter-spacing: 0;
