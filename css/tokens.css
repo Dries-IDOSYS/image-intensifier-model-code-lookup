@@ -54,6 +54,8 @@
   --space-medium: 1rem;
   --space-large: 1.5rem;
   --space-extra-large: 2rem;
+  /* Gap between the search field and the controls above and below it */
+  --space-search-cluster: 0.75rem;
 
   /* Shapes */
   --radius-card: 12px;
@@ -65,6 +67,7 @@
   /* Layout */
   --column-width: 40rem;
   --touch-target: 44px;
+  --search-field-height: 3.8rem;
 
   /* Motion */
   --duration-short: 0.15s;

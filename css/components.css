@@ -25,8 +25,7 @@
 
 .search__label {
   display: block;
-  /* Same visible distance to the field as the toggle text below the field (about 13 px). */
-  margin-bottom: calc(var(--space-small) + var(--space-extra-small));
+  margin-bottom: var(--space-search-cluster);
   color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--font-size-small);
@@ -37,7 +36,7 @@
 
 .search__input {
   width: 100%;
-  min-height: var(--touch-target);
+  height: var(--search-field-height);
   padding: 0.6rem 3.2rem;
   border: var(--border-control);
   border-radius: var(--radius-pill);
@@ -55,6 +54,15 @@
   color: var(--color-text-muted);
   letter-spacing: 0;
   text-transform: none;
+}
+
+/*
+ * An empty field uses a smaller, lighter font, so the placeholder fits on narrow screens.
+ * The fixed height stops a layout jump when the user starts to type.
+ */
+.search__input:placeholder-shown {
+  font-size: var(--font-size-small);
+  font-weight: 400;
 }
 
 .search__clear-button {
@@ -92,7 +100,7 @@
 
 .suggestions {
   max-height: 18rem;
-  margin: var(--space-small) 0 0;
+  margin: var(--space-search-cluster) 0 0;
   padding: 0.3rem;
   overflow-y: auto;
   border: var(--border-separator);
@@ -303,12 +311,11 @@
 /* ---------- Information panels ---------- */
 
 /*
- * The toggles stay 44 px high (touch target).
  * The negative margin cancels the bottom margin of the search form.
- * The toggle text then shows near the field, at almost the same distance as the label above it.
+ * The toggles then have the same gap to the field as the label above it.
  */
 .info-panels {
-  margin-top: calc(var(--space-large) * -1);
+  margin-top: calc(var(--space-search-cluster) - var(--space-large));
   margin-bottom: var(--space-large);
 }
 
@@ -322,33 +329,55 @@
   margin-top: 0;
 }
 
+/* Two equal toggles that together have the width of the search field. Narrow screens stack them. */
 .info-panels__toggles {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--space-large);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-search-cluster);
 }
 
 .info-panels__toggle {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: space-between;
+  gap: var(--space-small);
   min-height: var(--touch-target);
-  padding: 0;
-  border: 0;
-  background: none;
+  padding: 0 1.1rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
   color: var(--color-text);
   font-family: var(--font-mono);
   font-size: var(--font-size-small);
+  text-align: left;
   cursor: pointer;
+  transition:
+    border-color var(--duration-short),
+    background-color var(--duration-short);
 }
 
-.info-panels__toggle::before {
-  content: "▸";
+.info-panels__toggle:hover {
+  background: var(--color-highlight);
+}
+
+/* An open toggle has an accent border and a turned arrow. */
+.info-panels__toggle[aria-expanded="true"] {
+  border-color: var(--color-accent);
+}
+
+.info-panels__toggle::after {
+  content: "▾";
+  flex: none;
+  color: var(--color-text-muted);
   transition: transform var(--duration-short);
 }
 
-.info-panels__toggle[aria-expanded="true"]::before {
-  transform: rotate(90deg);
+.info-panels__toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+.info-panels__count {
+  color: var(--color-text-muted);
 }
 
 /* ---------- Footer ---------- */

@@ -25,7 +25,7 @@
 
     <main class="page page--idle">
       <h1>Image intensifier model code lookup</h1>
-      <p>
+      <p class="page__intro">
         Type the model code from your tube or from its test sheet. You can also type a brand,
         family, color, format or phosphor type. Spaces and dashes are not important.
       </p>
@@ -84,7 +84,9 @@
             aria-expanded="false"
             aria-controls="tube-list-panel"
           >
-            All known tubes<span data-role="tube-count"></span>
+            <span
+              >All known tubes<span class="info-panels__count" data-role="tube-count"></span
+            ></span>
           </button>
         </div>
 
@@ -153,7 +155,7 @@
     <footer class="footer">
       <p class="footer__meta">
         <span class="footer__copyright"
-          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.6.6</span
+          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.6.7</span
         >
         <span class="footer__separator" aria-hidden="true">·</span>
         Data by
