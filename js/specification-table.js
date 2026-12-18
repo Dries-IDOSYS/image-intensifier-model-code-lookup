@@ -1,5 +1,5 @@
 /*
- * Writes one "Sheeted specification" section for each manufacturer.
+ * Writes one "Specification" section for each manufacturer.
  * More than one specification version shows as more than one value column.
  */
 
@@ -11,7 +11,7 @@ import {
 } from "./specification-rows.js";
 
 const NOT_ON_SHEET_TEXT = "Not on the sheet";
-const NOT_ON_SHEET_SUMMARY_TEXT = "Values not on the sheet";
+const NOT_ON_SHEET_SUMMARY_TEXT = "Unknown values";
 const DIFFERENT_TEXT = "Versions are different";
 
 /**
@@ -118,7 +118,7 @@ function createSpecificationSection(group, groupIndex, showManufacturer) {
   const section = createElement("section", "specification");
   section.setAttribute("aria-labelledby", headingId);
 
-  const heading = createElement("h2", "", "Sheeted specification");
+  const heading = createElement("h2", "", "Specification");
   heading.id = headingId;
   if (showManufacturer) {
     heading.append(

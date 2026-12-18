@@ -9,7 +9,7 @@ It does not need a build step.
 
 ## Status
 
-Version 0.6.2 has the search, the result tables with metric units and the footer.
+Version 0.6.3 has the search, the result tables with metric units and the footer.
 The search finds exact model code matches.
 The search also finds categories: brand, family, color, format and phosphor type.
 While you type, a list shows the known codes and categories that start with the typed characters.
@@ -35,7 +35,7 @@ The decoder is not part of this version.
 | `js/page-address.js`             | Reads and makes the page address for a code or a category. |
 | `js/search-combobox.js`          | Search field with the suggestion list.                     |
 | `js/specification-rows.js`       | Prepares the specification rows and finds differences.     |
-| `js/specification-table.js`      | Writes the "Sheeted specification" tables.                 |
+| `js/specification-table.js`      | Writes the "Specification" tables.                         |
 | `js/code-table.js`               | Writes the "Code" table.                                   |
 | `js/table-overflow.js`           | Shows a fade when a table continues outside the screen.    |
 | `js/dom-helpers.js`              | Small helpers to make page elements.                       |
@@ -137,7 +137,7 @@ Brand, Family, Color, Series, Auto-gating, Image, Flag, Series number, Suffix an
 Brand comes from `manufacturer`. Family, color, auto-gating and format come from their columns.
 The decoder will supply series, image, flag, series number and suffix in a later version.
 Rows without a value go to the closed list "Unknown values" below the table.
-The "Sheeted specification" table shows `outputWindow`, below the useful cathode diameter.
+The "Specification" table shows `outputWindow`, below the useful cathode diameter.
 The "All known tubes" list also shows the family, the color and the format.
 
 Write `color` as `Green` or `White`, with a capital letter.

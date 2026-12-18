@@ -17,6 +17,7 @@ This is a rewrite of the old site `Dries-IDOSYS/Photonis-Tube-Code-Database`.
 
 - **Do not use data or decode rules from the old site.** Its tube entries and rules are not verified.
   Use the old site only as a design specification (layout, colours, behaviour). Do not copy its code.
+  Exception (owner request, v0.6.3): `js/background-scintillation.js` uses the scintillation algorithm of the old site.
 - **Do not search for tube specifications.** The owner supplies all tube data.
 - **Do not add, change or delete real tube data** in `data/tubes.csv` unless the owner asks.
 - All project output is in English: code, comments, identifiers, documentation, commit messages.
@@ -79,7 +80,7 @@ Data:
   Image, Flag, Series number, Suffix, Format. Empty rows go to the closed list "Unknown values".
   Legacy code `AB1234CD`: Series = `12`, Image = `3`, Flag = `4`, Suffix = `CD`.
   Modern code: Series number = all 4 digits `1234`. Suffix = all characters after the 4 core digits.
-  Output window shows in "Sheeted specification", below useful cathode diameter.
+  Output window shows in "Specification", below useful cathode diameter.
 - A sheet value always has priority. The decoder fills only empty values.
   When the decoder value differs from the sheet value, the console shows a warning.
 
@@ -100,8 +101,8 @@ Search and results:
   for a category. Selections make a history entry; typing replaces the current entry. `?test` stays.
 - Title and search field start in the vertical centre. They move up when the user types or opens
   "All known tubes". They move back when both are empty or closed. No animation with reduced motion.
-- "Sheeted specification": only spec sheet values (no Brand). Empty values for each tube go to the
-  closed disclosure "Values not on the sheet".
+- "Specification": only spec sheet values (no Brand). Empty values for each tube go to the
+  closed disclosure "Unknown values".
 - Wide tables show a fade at the edge that scrolls.
 
 Footer:
