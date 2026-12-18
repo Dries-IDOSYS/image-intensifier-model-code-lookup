@@ -56,15 +56,6 @@
   text-transform: none;
 }
 
-/*
- * An empty field uses a smaller, lighter font, so the placeholder fits on narrow screens.
- * The fixed height stops a layout jump when the user starts to type.
- */
-.search__input:placeholder-shown {
-  font-size: var(--font-size-small);
-  font-weight: 400;
-}
-
 .search__clear-button {
   position: absolute;
   top: 50%;
