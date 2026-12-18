@@ -100,7 +100,7 @@ Search and results:
 - Page addresses: `?code=…` for a tube, `?brand=`, `?family=`, `?color=`, `?format=`, `?phosphor=`
   for a category. Selections make a history entry; typing replaces the current entry. `?test` stays.
 - Title and search field start in the vertical centre. They move up when the user types or opens
-  "All known tubes". They move back when both are empty or closed. No animation with reduced motion.
+  "About this data" or "All known tubes". They move back when the field is empty and the panels are closed. No animation with reduced motion.
 - "Specification": only spec sheet values (no Brand). Empty values for each tube go to the
   closed disclosure "Not on the test sheet".
 - Wide tables show a fade at the edge that scrolls.

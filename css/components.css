@@ -301,7 +301,13 @@
 
 /* ---------- Information panels ---------- */
 
+/*
+ * The toggles stay 44 px high (touch target).
+ * The negative margin cancels the bottom margin of the search form.
+ * The toggle text then shows near the field, at almost the same distance as the label above it.
+ */
 .info-panels {
+  margin-top: calc(var(--space-large) * -1);
   margin-bottom: var(--space-large);
 }
 

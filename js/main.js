@@ -44,24 +44,22 @@ const categoryResultElement = document.querySelector('[data-role="category-resul
 const infoPanelsElement = document.querySelector('[data-role="info-panels"]');
 const PAGE_TITLE = document.title;
 
-const TUBE_LIST_PANEL_ID = "tube-list-panel";
-
 let liveMessageTimer = 0;
 let hasSearchText = false;
-let isTubeListOpen = false;
+let isInfoPanelOpen = false;
 
 /**
- * Keep the search near the centre only when there is no code and the tube list is closed.
+ * Keep the search near the centre only when there is no code and all information panels are closed.
  * Otherwise move it up, so the suggestions, the result or the list have more space.
  * The information panels show only while the search field is empty.
  */
 function updatePageLayout() {
   if (hasSearchText && !infoPanelsElement.hidden) {
     closeInfoPanels(infoPanelsElement);
-    isTubeListOpen = false;
+    isInfoPanelOpen = false;
   }
   infoPanelsElement.hidden = hasSearchText;
-  pageElement.classList.toggle("page--idle", !hasSearchText && !isTubeListOpen);
+  pageElement.classList.toggle("page--idle", !hasSearchText && !isInfoPanelOpen);
 }
 
 /**
@@ -341,11 +339,9 @@ function initializePage() {
   if (backgroundCanvas) {
     startBackgroundScintillation(backgroundCanvas);
   }
-  initializeInfoPanels(infoPanelsElement, (panelId, isOpen) => {
-    if (panelId === TUBE_LIST_PANEL_ID) {
-      isTubeListOpen = isOpen;
-      updatePageLayout();
-    }
+  initializeInfoPanels(infoPanelsElement, () => {
+    isInfoPanelOpen = infoPanelsElement.querySelector(".info-panels__panel:not([hidden])") !== null;
+    updatePageLayout();
   });
   showDataUpdated();
   initializeSearch();
