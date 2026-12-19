@@ -110,7 +110,7 @@ Decoder (v0.7.0):
   show "Super High Definition-3 (SHD-3)" and "Super Generation (Supergen)". It stays a sheet value.
   `Hypergen` and `XH72` show "Hypergen (XH72)" (v0.7.14). Legacy family `18` is "Hypergen (XH72)".
   `4G` does not change, because "4G (higher specification than 30)" is another family.
-- "All known tubes" shows decoded Family values with the same marks. A category list also shows Color and Format.
+- "All known tubes" shows decoded Family values with the same marks.
 - The category search uses certain decoded values only.
 - A code with the legacy or the modern format is a Photonis code: Brand = Photonis, code part = the
   letters and the 4 digits (owner rule, v0.7.1). For data records, the sheet manufacturer has priority.
@@ -159,8 +159,7 @@ Information panels and footer:
   The toggles and panels hide while the search field has text, and come back closed when it is empty.
 - "All known tubes (90)": the count is the number of different model codes (`countModelCodes`).
   Two specification versions of one code count as one tube.
-- The "All known tubes" panel has Brand, Model code, Family (v0.7.15). A category list has Brand, Model code,
-  Family, Color, Format.
+- The "All known tubes" panel and a category list have Brand, Model code, Family (v0.7.16).
 - "About this data" has three blocks: Source, Values from the model code, Disclaimer.
   The text does not name one brand for the decoder, because other brands follow.
 - Footer: Discord credit for `@drieb`, and the IDOSYS copyright with the version.

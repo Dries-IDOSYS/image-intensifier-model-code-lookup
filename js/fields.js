@@ -94,19 +94,10 @@ export const SHEETED_SPECIFICATION_FIELDS = Object.freeze([
 export const SPECIFICATION_TABLE_FIELDS = SHEETED_SPECIFICATION_FIELDS;
 
 /**
- * Columns in the tube list of a category.
- * Family, color and format come from data/tubes.csv. The decoder fills an empty value.
+ * Columns in the "All known tubes" list and in the tube list of a category (v0.7.16).
+ * Family comes from data/tubes.csv. The decoder fills an empty value.
  */
 export const TUBE_LIST_FIELDS = Object.freeze([
-  { key: "manufacturer", label: "Brand" },
-  { key: "modelCode", label: "Model code" },
-  { key: "family", label: "Family" },
-  { key: "color", label: "Color" },
-  { key: "format", label: "Format" },
-]);
-
-/** Columns in the "All known tubes" list (v0.7.15). */
-export const ALL_TUBES_LIST_FIELDS = Object.freeze([
   { key: "manufacturer", label: "Brand" },
   { key: "modelCode", label: "Model code" },
   { key: "family", label: "Family" },

@@ -11,7 +11,7 @@ It does not need a build step.
 
 ## Status
 
-Version 0.7.15. The page has the search, the result tables, the decoder for Photonis codes,
+Version 0.7.16. The page has the search, the result tables, the decoder for Photonis codes,
 the information panels and the favicon.
 
 ## Folders and files
