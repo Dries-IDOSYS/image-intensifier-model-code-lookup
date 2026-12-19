@@ -101,11 +101,14 @@ function announce(message) {
  * The "Copy link" button shows only for a result that has a page address.
  * @param {string} title
  * @param {string} detail
- * @param {boolean} isFound
+ * @param {"found" | "not-in-data" | "not-found"} resultState
+ *   "not-in-data" is a typed code that is not in the data. The box then has a dashed border.
  * @param {string} [breakdownCode] The model code to split into code parts. Empty for no breakdown.
  */
-function showResultStatus(title, detail, isFound, breakdownCode = "") {
+function showResultStatus(title, detail, resultState, breakdownCode = "") {
+  const isFound = resultState !== "not-found";
   resultBoxElement.classList.toggle("result-box--not-found", !isFound);
+  resultBoxElement.classList.toggle("result-box--not-in-data", resultState === "not-in-data");
   resultStatusElement.replaceChildren(document.createTextNode(title));
   if (detail) {
     const detailElement = document.createElement("small");
@@ -161,7 +164,7 @@ function clearResultTables() {
  */
 function showTypedCodeResult(typedCode, historyMode) {
   const modelCode = typedCode.replace(/\s/g, "").toUpperCase();
-  showResultStatus(modelCode, TYPED_CODE_DETAIL, true, modelCode);
+  showResultStatus(modelCode, TYPED_CODE_DETAIL, "not-in-data", modelCode);
   clearResultTables();
   renderTypedCodeTable(codeSectionElement, codeContentElement, modelCode);
   watchTableOverflow(resultElement);
@@ -194,7 +197,7 @@ function showSearchResult(tubeIndex, typedCode, suggestions, historyMode) {
     const manufacturers = [...new Set(matchingRecords.map((record) => record.manufacturer))];
     const modelCode = matchingRecords[0].modelCode;
     const breakdownCode = manufacturers.some(isDecodedManufacturer) ? modelCode : "";
-    showResultStatus(modelCode, manufacturers.join(", "), true, breakdownCode);
+    showResultStatus(modelCode, manufacturers.join(", "), "found", breakdownCode);
     categoryResultElement.hidden = true;
     renderCodeTable(codeSectionElement, codeContentElement, matchingRecords);
     renderSpecificationSections(specificationsElement, matchingRecords);
@@ -213,7 +216,7 @@ function showSearchResult(tubeIndex, typedCode, suggestions, historyMode) {
     showResultStatus(
       "Not found",
       "No code or category starts with this text. Examine the text.",
-      false,
+      "not-found",
     );
     clearResultTables();
     resultElement.hidden = false;
@@ -251,7 +254,7 @@ function showCategoryResult(
 
   if (tubeCount > 0) {
     const tubeWord = tubeCount === 1 ? "tube" : "tubes";
-    showResultStatus(value, `${field.label} · ${tubeCount} ${tubeWord}`, true);
+    showResultStatus(value, `${field.label} · ${tubeCount} ${tubeWord}`, "found");
     renderTubeList(
       document.querySelector('[data-role="category-result-head"]'),
       document.querySelector('[data-role="category-result-rows"]'),
@@ -266,7 +269,7 @@ function showCategoryResult(
     showResultStatus(
       "Not found",
       `No tube has a ${field.label.toLowerCase()} that starts with this text.`,
-      false,
+      "not-found",
     );
     announce("Not found.");
   }
@@ -392,7 +395,7 @@ async function initializeSearch() {
     }
   } catch (error) {
     console.error(error);
-    showResultStatus("The data did not load", "Load the page again.", false);
+    showResultStatus("The data did not load", "Load the page again.", "not-found");
     resultElement.hidden = false;
   }
 }

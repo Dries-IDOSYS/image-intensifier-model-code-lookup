@@ -152,6 +152,11 @@
   border-color: var(--color-text-muted);
 }
 
+/* A typed code that is not in the data: dashed border, accent colour kept. */
+.result-box--not-in-data {
+  border-style: dashed;
+}
+
 .result-box__header {
   display: flex;
   align-items: center;
