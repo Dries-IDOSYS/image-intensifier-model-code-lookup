@@ -144,4 +144,4 @@ Information panels and footer:
 
 ## Open work
 
-- Favicon.
+- None.
