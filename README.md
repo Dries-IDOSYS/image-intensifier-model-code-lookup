@@ -4,12 +4,14 @@ This static web page looks up image intensifier tube model codes.
 Type a model code.
 The page shows the values from the manufacturer test sheet.
 
+Open the page: https://dries-idosys.github.io/image-intensifier-model-code-lookup/
+
 The page runs on GitHub Pages. A GitHub Actions workflow publishes it after each push to `main`.
 It does not need a build step.
 
 ## Status
 
-Version 0.7.7. The page has the search, the result tables, the decoder for Photonis codes,
+Version 0.7.8. The page has the search, the result tables, the decoder for Photonis codes,
 the information panels and the favicon.
 
 ## Folders and files
@@ -112,16 +114,6 @@ The deploy workflow sets this date. You do not set it by hand.
 Write `color` as `Green` or `White`.
 Write `autoGating` as `Yes` or `No`.
 For other values, the browser console names the row.
-
-### Edit the data in Apple Numbers
-
-1. Open `data/tubes.csv` in Numbers.
-2. Edit the values. Use one table only.
-3. Export the table to CSV.
-4. If the export window shows a text encoding option, select Unicode (UTF-8).
-5. Save the file as `data/tubes.csv`. Replace the old file.
-
-The page accepts a comma or a semicolon as the delimiter.
 
 ## Decoder
 
