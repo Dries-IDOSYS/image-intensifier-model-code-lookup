@@ -57,7 +57,7 @@ const LEGACY_FAMILIES = Object.freeze({
   "00": "Fallout",
   14: "Standard Gen II",
   16: "Super Generation (Supergen)",
-  18: "Hypergen",
+  18: "Hypergen (XH72)",
   19: "Super High Definition-3 (SHD-3)",
   20: "XD-4",
   25: "XR5",
