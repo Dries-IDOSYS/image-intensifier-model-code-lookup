@@ -106,6 +106,9 @@ Decoder (v0.7.0):
 - Rows that a code format does not have show "Not in this code" in "Not decoded".
 - The console compares a family by its full name, its name before the parentheses, or its short name (SHD-3).
   For a modern code, a sheet family with "+" agrees with the decoded family without "+".
+- A sheet family with a known short name shows the full decoder name (v0.7.10): `SHD-3` and `Supergen`
+  show "Super High Definition-3 (SHD-3)" and "Super Generation (Supergen)". It stays a sheet value.
+  `4G` does not change, because "4G (higher specification than 30)" is another family.
 - "All known tubes" shows decoded Family, Color and Format values with the same marks.
 - The category search uses certain decoded values only.
 - A code with the legacy or the modern format is a Photonis code: Brand = Photonis, code part = the

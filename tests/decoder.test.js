@@ -8,6 +8,7 @@ import {
   getSearchText,
   isDecodedManufacturer,
   decodeTypedCode,
+  getFullFamilyName,
   resolveFieldValue,
   splitModelCode,
 } from "../js/decoder.js";
@@ -422,4 +423,18 @@ test("splits a code with dashes and gives no parts for an unknown format", () =>
     ["XX", "25", "4", "0", "BP"],
   );
   assert.deepEqual(splitModelCode("ABC123"), []);
+});
+
+test("shows the full family name for a known short name on the sheet", () => {
+  assert.equal(getFullFamilyName("SHD-3"), "Super High Definition-3 (SHD-3)");
+  assert.equal(getFullFamilyName("supergen"), "Super Generation (Supergen)");
+  assert.equal(getFullFamilyName("Super High Definition-3"), "Super High Definition-3 (SHD-3)");
+  assert.equal(getFullFamilyName("4G"), "4G");
+  assert.equal(getFullFamilyName("XD-4"), "XD-4");
+  assert.equal(getFullFamilyName("ECHO+"), "ECHO+");
+  const tubeRecord = { manufacturer: "Photonis", modelCode: "XX1450", family: "SHD-3" };
+  assert.deepEqual(resolveFieldValue(tubeRecord, decodeTubeRecord(tubeRecord), "family"), {
+    text: "Super High Definition-3 (SHD-3)",
+    source: "sheet",
+  });
 });
