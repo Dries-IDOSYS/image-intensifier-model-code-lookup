@@ -9,6 +9,7 @@ import {
   isDecodedManufacturer,
   decodeTypedCode,
   resolveFieldValue,
+  splitModelCode,
 } from "../js/decoder.js";
 
 // The examples come from the owner's document "Decoder rules", tab "Rules".
@@ -389,4 +390,36 @@ test("reads a typed code without a manufacturer and without the plus grade", () 
   assert.equal(values.family.value, "ECHO");
   assert.equal(values.manufacturer.value, "Photonis");
   assert.equal(decodeTypedCode("ABC").codeFormat, "unknown");
+});
+
+test("splits legacy and modern codes into code parts", () => {
+  assert.deepEqual(splitModelCode("XX1663Q"), [
+    { key: "prefix", text: "XX" },
+    { key: "family", text: "16" },
+    { key: "image", text: "6" },
+    { key: "flag", text: "3" },
+    { key: "suffix", text: "Q" },
+  ]);
+  assert.deepEqual(splitModelCode("rg1499b"), [
+    { key: "prefix", text: "RG" },
+    { key: "seriesNumber", text: "1499" },
+    { key: "suffix", text: "B" },
+  ]);
+  assert.deepEqual(splitModelCode("ZSW 1234"), [
+    { key: "prefix", text: "ZSW" },
+    { key: "seriesNumber", text: "1234" },
+  ]);
+});
+
+test("keeps the slash of an old coding in the suffix part", () => {
+  const parts = splitModelCode("XX1665/P");
+  assert.deepEqual(parts.at(-1), { key: "suffix", text: "/P" });
+});
+
+test("splits a code with dashes and gives no parts for an unknown format", () => {
+  assert.deepEqual(
+    splitModelCode("XX-2540-BP").map((part) => part.text),
+    ["XX", "25", "4", "0", "BP"],
+  );
+  assert.deepEqual(splitModelCode("ABC123"), []);
 });

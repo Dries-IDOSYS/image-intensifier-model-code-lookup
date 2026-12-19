@@ -9,13 +9,14 @@ It does not need a build step.
 
 ## Status
 
-Version 0.7.2 has the search, the result tables with metric units, the information panels, the footer and the decoder.
+Version 0.7.3 has the search, the result tables with metric units, the information panels, the footer and the decoder.
 The search finds exact model code matches.
 The search also finds categories: brand, family, color, format and phosphor type.
 While you type, a list shows the known codes and categories that start with the typed characters.
 Each code and each category has its own page address.
 The decoder reads the model code and fills the empty values in the "Code" table.
 The decoder also reads a typed Photonis code that is not in `data/tubes.csv`.
+The result box shows the parts of a Photonis code and a "Copy link" button.
 
 ## Folders and files
 
@@ -218,7 +219,8 @@ Thus the lists for `P22` and for `P43` both include the "P22/P43" tubes.
 
 ### Page addresses
 
-Each result has its own page address. Copy the address to share the result.
+Each result has its own page address.
+Click "Copy link" in the result box to copy the address.
 
 | Address           | Result                                        |
 | ----------------- | --------------------------------------------- |
