@@ -1,6 +1,6 @@
 # Publishes the site on GitHub Pages after each push to main.
 # The workflow sets "dataUpdated" in data/metadata.json to the date of the last change
-# to data/tubes.csv. Thus "About this data" always shows the correct date.
+# to a file in data/tubes/. Thus "About this data" always shows the correct date.
 # Settings > Pages > Source must be "GitHub Actions".
 
 name: Deploy to GitHub Pages
@@ -29,9 +29,9 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set the data date from the last change to tubes.csv
+      - name: Set the data date from the last change in data/tubes
         run: |
-          data_date="$(git log -1 --format=%cs -- data/tubes.csv)"
+          data_date="$(git log -1 --format=%cs -- data/tubes/)"
           printf '{\n  "dataUpdated": "%s"\n}\n' "$data_date" > data/metadata.json
           cat data/metadata.json
 

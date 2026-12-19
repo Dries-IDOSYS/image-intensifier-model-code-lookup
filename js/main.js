@@ -33,7 +33,7 @@ import { hasNoTestSheetValues } from "./specification-rows.js";
 import { watchTableOverflow } from "./table-overflow.js";
 import { renderTubeList } from "./tube-list.js";
 
-const TUBE_DATA_URL = "data/tubes.csv";
+const TUBE_DATA_URL = "data/tubes/photonis.csv";
 const TEST_TUBE_DATA_URL = "data/test-tubes.csv";
 
 // Add "?test" to the page address to load the test tubes in place of the real data.

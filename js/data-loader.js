@@ -1,5 +1,5 @@
 /*
- * Loads and checks data/tubes.csv.
+ * Loads and checks data/tubes/photonis.csv.
  */
 
 import { parseCsv } from "./csv-parser.js";

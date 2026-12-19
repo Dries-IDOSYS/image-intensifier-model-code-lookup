@@ -1,5 +1,5 @@
 /*
- * Numeric values in data/tubes.csv.
+ * Numeric values in data/tubes/photonis.csv.
  *
  * A numeric cell has one of these forms:
  *   30               exact value
