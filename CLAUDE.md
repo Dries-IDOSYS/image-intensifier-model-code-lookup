@@ -9,7 +9,7 @@ Read this file before you start work.
 A static web page to look up image intensifier tube model codes.
 The user types a model code. The page shows the specification values from the test sheet.
 The page supports more than one manufacturer, for example Photonis, L3 and Elbit.
-It runs on GitHub Pages from the `main` branch, root folder. There is no build step.
+It runs on GitHub Pages. The workflow `.github/workflows/deploy-pages.yml` publishes `main`. There is no build step.
 
 This is a rewrite of the old site `Dries-IDOSYS/Photonis-Tube-Code-Database`.
 
@@ -73,6 +73,7 @@ Data:
 - `data/test-tubes.csv` holds fictitious test tubes. The page loads it in place of
   `data/tubes.csv` when the address has `?test`. Keep these test tubes.
 - `data/metadata.json` field `dataUpdated` (`YYYY-MM-DD`) sets the date in "About this data".
+  The deploy workflow sets it to the date of the last commit that changed `data/tubes.csv`.
 
 - `family`, `color` (`Green`/`White`), `format`, `autoGating` (`Yes`/`No`) and `outputWindow` (value in mm)
   are CSV columns. "Color" is the US spelling everywhere: label, column, `?color=`.

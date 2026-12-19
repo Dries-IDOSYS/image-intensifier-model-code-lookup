@@ -1,0 +1,60 @@
+# Publishes the site on GitHub Pages after each push to main.
+# The workflow sets "dataUpdated" in data/metadata.json to the date of the last change
+# to data/tubes.csv. Thus "About this data" always shows the correct date.
+# Settings > Pages > Source must be "GitHub Actions".
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Do one deployment at a time. Do not stop a deployment that runs.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repository with its full history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set the data date from the last change to tubes.csv
+        run: |
+          data_date="$(git log -1 --format=%cs -- data/tubes.csv)"
+          printf '{\n  "dataUpdated": "%s"\n}\n' "$data_date" > data/metadata.json
+          cat data/metadata.json
+
+      - name: Copy the site files
+        run: |
+          mkdir _site
+          cp -r index.html css js data fonts _site/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the site
+        id: deployment
+        uses: actions/deploy-pages@v5
