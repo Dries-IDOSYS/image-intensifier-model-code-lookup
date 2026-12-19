@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildCodeRows } from "../js/code-rows.js";
+import { decodeTypedCode } from "../js/decoder.js";
 
 // The codes come from the owner's document "Decoder rules". The records hold no tube data.
 
@@ -119,4 +120,19 @@ test("does not decode the codes of other manufacturers", () => {
     ["Brand"],
   );
   assert.ok(emptyFields.every((emptyField) => !emptyField.isAbsent));
+});
+
+test("shows a typed code with only decoded values", () => {
+  const { filledRows } = buildCodeRows([{ modelCode: "XW2550ZZ" }], undefined, (typedRecord) =>
+    decodeTypedCode(typedRecord.modelCode),
+  );
+  assert.deepEqual(
+    filledRows.slice(0, 3).map((row) => [row.field.label, row.cells[0].text, row.cells[0].source]),
+    [
+      ["Brand", "Photonis", "decoder"],
+      ["Family", "XR5", "decoder"],
+      ["Color", "White", "decoder"],
+    ],
+  );
+  assert.equal(filledRows[0].codePart, "XW2550");
 });

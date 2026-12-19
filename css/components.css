@@ -303,13 +303,6 @@
   white-space: nowrap;
 }
 
-/* The text that explains the colors below the "Code" table. */
-.code-legend {
-  margin: var(--space-small) var(--space-small) 0;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-small);
-}
-
 /* ---------- Specification ---------- */
 
 .specification__manufacturer {

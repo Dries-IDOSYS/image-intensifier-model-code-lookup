@@ -12,9 +12,14 @@ import {
   findCategorySuggestions,
   findDataValue,
 } from "./category-search.js";
-import { clearCodeTable, renderCodeTable } from "./code-table.js";
+import { clearCodeTable, renderCodeTable, renderTypedCodeTable } from "./code-table.js";
 import { formatDataUpdated, loadMetadata, loadTubeData } from "./data-loader.js";
-import { createFieldValueReader, findDecoderConflicts, getSearchText } from "./decoder.js";
+import {
+  createFieldValueReader,
+  decodeTypedCode,
+  findDecoderConflicts,
+  getSearchText,
+} from "./decoder.js";
 import { SEARCHABLE_CATEGORY_FIELDS } from "./fields.js";
 import { closeInfoPanels, initializeInfoPanels } from "./info-panels.js";
 import { createTubeIndex, findExactMatches, findSuggestions } from "./lookup.js";
@@ -33,6 +38,7 @@ const isTestMode = new URLSearchParams(window.location.search).has("test");
 const activeTubeDataUrl = isTestMode ? TEST_TUBE_DATA_URL : TUBE_DATA_URL;
 const METADATA_URL = "data/metadata.json";
 const LIVE_MESSAGE_DELAY_MILLISECONDS = 600;
+const TYPED_CODE_DETAIL = "This code is not in the data. The values come from the model code only.";
 
 const pageElement = document.querySelector(".page");
 const resultElement = document.querySelector('[data-role="result"]');
@@ -139,6 +145,23 @@ function clearResultTables() {
 }
 
 /**
+ * Show the decoded values of a typed code that is not in the data.
+ * There is no test sheet, so the page shows only the "Code" table.
+ * @param {string} typedCode
+ * @param {"push" | "replace" | "none"} historyMode
+ */
+function showTypedCodeResult(typedCode, historyMode) {
+  const modelCode = typedCode.replace(/\s/g, "").toUpperCase();
+  showResultStatus(modelCode, TYPED_CODE_DETAIL, true);
+  clearResultTables();
+  renderTypedCodeTable(codeSectionElement, codeContentElement, modelCode);
+  watchTableOverflow(resultElement);
+  resultElement.hidden = false;
+  announce(`${modelCode} is not in the data. The values come from the model code.`);
+  updateAddress({ kind: "code", modelCode }, historyMode);
+}
+
+/**
  * Show the result for the text in the search field.
  * @param {Map<string, Record<string, string>[]>} tubeIndex
  * @param {string} typedCode
@@ -168,6 +191,8 @@ function showSearchResult(tubeIndex, typedCode, suggestions, historyMode) {
     resultElement.hidden = false;
     announce(`Code found: ${matchingRecords[0].modelCode}, ${manufacturers.join(", ")}.`);
     updateAddress({ kind: "code", modelCode: matchingRecords[0].modelCode }, historyMode);
+  } else if (decodeTypedCode(typedCode).codeFormat !== "unknown") {
+    showTypedCodeResult(typedCode, historyMode);
   } else if (suggestions.length > 0) {
     resultElement.hidden = true;
     const count = suggestions.length;
