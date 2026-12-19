@@ -1,6 +1,6 @@
 /*
  * Writes the "Code" table.
- * The values come from data/tubes.csv and from the decoder. A sheet value has priority.
+ * The values come from data/tubes/photonis.csv and from the decoder. A sheet value has priority.
  * A decoded row shows the part of the code that gives the value.
  * Fields without a value go to the closed list "Not decoded" below the table.
  */

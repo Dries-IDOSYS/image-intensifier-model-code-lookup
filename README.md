@@ -11,29 +11,29 @@ It does not need a build step.
 
 ## Status
 
-Version 0.7.16. The page has the search, the result tables, the decoder for Photonis codes,
+Version 0.7.17. The page has the search, the result tables, the decoder for Photonis codes,
 the information panels and the favicon.
 
 ## Folders and files
 
-| Path                  | Content                                                       |
-| --------------------- | ------------------------------------------------------------- |
-| `index.html`          | The page.                                                     |
-| `css/`                | Styles. Design values are in `css/tokens.css` only.           |
-| `js/`                 | Page logic. `js/main.js` is the entry point.                  |
-| `js/fields.js`        | Field names, labels and units for the CSV columns and tables. |
-| `js/decoder.js`       | Decoder rules for model codes.                                |
-| `data/tubes.csv`      | Tube data.                                                    |
-| `data/test-tubes.csv` | Test tubes. These are not real tubes.                         |
-| `data/metadata.json`  | Date of the last data update. The workflow sets it on deploy. |
-| `fonts/`              | JetBrains Mono font and its licence (SIL OFL 1.1).            |
-| `images/`             | Favicons (IDOSYS logo).                                       |
-| `tests/`              | Automatic tests.                                              |
-| `.github/workflows/`  | The workflow that publishes the page on GitHub Pages.         |
+| Path                      | Content                                                       |
+| ------------------------- | ------------------------------------------------------------- |
+| `index.html`              | The page.                                                     |
+| `css/`                    | Styles. Design values are in `css/tokens.css` only.           |
+| `js/`                     | Page logic. `js/main.js` is the entry point.                  |
+| `js/fields.js`            | Field names, labels and units for the CSV columns and tables. |
+| `js/decoder.js`           | Decoder rules for model codes.                                |
+| `data/tubes/photonis.csv` | Tube data.                                                    |
+| `data/test-tubes.csv`     | Test tubes. These are not real tubes.                         |
+| `data/metadata.json`      | Date of the last data update. The workflow sets it on deploy. |
+| `fonts/`                  | JetBrains Mono font and its licence (SIL OFL 1.1).            |
+| `images/`                 | Favicons (IDOSYS logo).                                       |
+| `tests/`                  | Automatic tests.                                              |
+| `.github/workflows/`      | The workflow that publishes the page on GitHub Pages.         |
 
 ## Tube data
 
-All tube data is in `data/tubes.csv`.
+All tube data is in `data/tubes/photonis.csv`.
 Each row is one tube specification.
 
 ### Columns
@@ -106,7 +106,7 @@ Add `?test` to the page address to load them, for example `http://localhost:8000
 
 ### Data update date
 
-"About this data" shows the date of the last commit that changed `data/tubes.csv`.
+"About this data" shows the date of the last commit that changed a file in `data/tubes/`.
 The deploy workflow sets this date. You do not set it by hand.
 
 ### Color and auto-gating

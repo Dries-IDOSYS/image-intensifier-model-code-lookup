@@ -1,6 +1,6 @@
 /*
  * Field definitions.
- * The key is the column name in data/tubes.csv.
+ * The key is the column name in data/tubes/photonis.csv.
  * The label is the text on the page.
  */
 
@@ -13,8 +13,8 @@ export const IDENTITY_FIELDS = Object.freeze([
 
 /**
  * Rows in the "Code" table, in page order.
- * Brand comes from data/tubes.csv. The decoder (js/decoder.js) supplies image, flag,
- * series number and suffix. Family, color, auto-gating and format come from data/tubes.csv,
+ * Brand comes from data/tubes/photonis.csv. The decoder (js/decoder.js) supplies image, flag,
+ * series number and suffix. Family, color, auto-gating and format come from data/tubes/photonis.csv,
  * and the decoder fills an empty value. A value from the sheet always has priority.
  * The output window row shows the decoded value only when the sheet has no output window.
  */
@@ -45,7 +45,7 @@ export const CODE_PART_FIELDS = Object.freeze([
 ]);
 
 /**
- * Columns after the identity columns in data/tubes.csv, in CSV column order.
+ * Columns after the identity columns in data/tubes/photonis.csv, in CSV column order.
  * The sheet value of outputWindow shows in "Specification", but its CSV column stays here.
  */
 const CODE_CSV_KEYS = Object.freeze(["family", "color", "format", "autoGating", "outputWindow"]);
@@ -60,7 +60,7 @@ export const PERMITTED_VALUES = Object.freeze({
 });
 
 /**
- * Values from the manufacturer test sheet. These come from data/tubes.csv.
+ * Values from the manufacturer test sheet. These come from data/tubes/photonis.csv.
  *
  * isNumeric: the CSV cell has a number value, see js/numeric-value.js.
  * unit: the metric unit that the page shows after the value.
@@ -95,7 +95,7 @@ export const SPECIFICATION_TABLE_FIELDS = SHEETED_SPECIFICATION_FIELDS;
 
 /**
  * Columns in the "All known tubes" list and in the tube list of a category (v0.7.16).
- * Family comes from data/tubes.csv. The decoder fills an empty value.
+ * Family comes from data/tubes/photonis.csv. The decoder fills an empty value.
  */
 export const TUBE_LIST_FIELDS = Object.freeze([
   { key: "manufacturer", label: "Brand" },
@@ -117,7 +117,7 @@ export const SEARCHABLE_CATEGORY_FIELDS = Object.freeze([
   { key: "phosphorType", label: "Phosphor type", urlParameter: "phosphor" },
 ]);
 
-/** All columns in data/tubes.csv, in order. */
+/** All columns in data/tubes/photonis.csv, in order. */
 export const CSV_COLUMNS = Object.freeze([
   ...IDENTITY_FIELDS.map((field) => field.key),
   ...CODE_CSV_KEYS,

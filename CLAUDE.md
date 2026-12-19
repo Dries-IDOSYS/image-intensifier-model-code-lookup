@@ -19,7 +19,7 @@ This is a rewrite of the old site `Dries-IDOSYS/Photonis-Tube-Code-Database`.
   Use the old site only as a design specification (layout, colours, behaviour). Do not copy its code.
   Exception (owner request, v0.6.3): `js/background-scintillation.js` uses the scintillation algorithm of the old site.
 - **Do not search for tube specifications.** The owner supplies all tube data.
-- **Do not add, change or delete real tube data** in `data/tubes.csv` unless the owner asks.
+- **Do not add, change or delete real tube data** in `data/tubes/photonis.csv` unless the owner asks.
 - All project output is in English: code, comments, identifiers, documentation, commit messages.
 - UI text, comments and documentation follow ASD-STE100 (Simplified Technical English):
   max 20 words per sentence, one instruction per sentence, active voice, one word for one meaning.
@@ -75,9 +75,9 @@ Data:
   digits.
 - SNR and FOM have no unit. EGAC range is text with its unit in the value (V or Ω).
 - `data/test-tubes.csv` holds fictitious test tubes. The page loads it in place of
-  `data/tubes.csv` when the address has `?test`. Keep these test tubes.
+  `data/tubes/photonis.csv` when the address has `?test`. Keep these test tubes.
 - `data/metadata.json` field `dataUpdated` (`YYYY-MM-DD`) sets the date in "About this data".
-  The deploy workflow sets it to the date of the last commit that changed `data/tubes.csv`.
+  The deploy workflow sets it to the date of the last commit that changed a file in `data/tubes/`.
 
 - `family`, `color` (`Green`/`White`), `format`, `autoGating` (`Yes`/`No`) and `outputWindow` (value in mm)
   are CSV columns. "Color" is the US spelling everywhere: label, column, `?color=`.
@@ -177,4 +177,4 @@ Publishing and favicon (v0.7.4–v0.7.6):
 ## Open work
 
 - Decoder rules for other brands, for example L3 and Elbit. The owner supplies the rules.
-- The owner adds more tubes to `data/tubes.csv`.
+- The owner adds more tubes to `data/tubes/photonis.csv`.
