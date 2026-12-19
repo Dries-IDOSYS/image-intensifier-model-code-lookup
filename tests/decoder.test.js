@@ -154,7 +154,7 @@ test("maps all legacy family digits", () => {
     "00": "Fallout",
     14: "Standard Gen II",
     16: "Super Generation (Supergen)",
-    18: "Hypergen",
+    18: "Hypergen (XH72)",
     19: "Super High Definition-3 (SHD-3)",
     20: "XD-4",
     25: "XR5",
@@ -205,7 +205,7 @@ test("shows a suffix meaning only for its own base code", () => {
 test("leaves image, flag and auto-gating empty for an old coding with a slash", () => {
   assert.deepEqual(decodedTexts("XX1865/Q02"), {
     color: "Green",
-    family: "Hypergen",
+    family: "Hypergen (XH72)",
     suffix: "/Q02",
   });
   assert.deepEqual(decodedTexts("XX2011/P01"), {
@@ -429,6 +429,8 @@ test("shows the full family name for a known short name on the sheet", () => {
   assert.equal(getFullFamilyName("SHD-3"), "Super High Definition-3 (SHD-3)");
   assert.equal(getFullFamilyName("supergen"), "Super Generation (Supergen)");
   assert.equal(getFullFamilyName("Super High Definition-3"), "Super High Definition-3 (SHD-3)");
+  assert.equal(getFullFamilyName("Hypergen"), "Hypergen (XH72)");
+  assert.equal(getFullFamilyName("XH72"), "Hypergen (XH72)");
   assert.equal(getFullFamilyName("4G"), "4G");
   assert.equal(getFullFamilyName("XD-4"), "XD-4");
   assert.equal(getFullFamilyName("ECHO+"), "ECHO+");

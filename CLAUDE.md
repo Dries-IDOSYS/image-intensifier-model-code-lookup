@@ -108,6 +108,7 @@ Decoder (v0.7.0):
   For a modern code, a sheet family with "+" agrees with the decoded family without "+".
 - A sheet family with a known short name shows the full decoder name (v0.7.10): `SHD-3` and `Supergen`
   show "Super High Definition-3 (SHD-3)" and "Super Generation (Supergen)". It stays a sheet value.
+  `Hypergen` and `XH72` show "Hypergen (XH72)" (v0.7.14). Legacy family `18` is "Hypergen (XH72)".
   `4G` does not change, because "4G (higher specification than 30)" is another family.
 - "All known tubes" shows decoded Family, Color and Format values with the same marks.
 - The category search uses certain decoded values only.
