@@ -1,4 +1,4 @@
-manufacturer;modelCode;specificationVersion;family;color;format;autoGating;outputWindow;phosphorType;signalToNoiseRatio;resolution;figureOfMerit;gain;equivalentBackgroundIllumination;halo;usefulCathodeDiameter;egacType;egacRange;introductionDate;source
+Manufacturer;modelCode;specificationVersion;family;color;format;autoGating;outputWindow;phosphorType;signalToNoiseRatio;resolution;figureOfMerit;gain;equivalentBackgroundIllumination;halo;usefulCathodeDiameter;egacType;egacRange;introductionDate;Source
 Photonis;RG1499B;;OPS.4;Green;MX-10160;Yes;18;P43;Over 26;Over 60;Over 1800;11000 to 16000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2025-05-09;Specification 184-9197A0 (2025-05-09)
 Photonis;RG1499E;;OPS.4+;Green;MX-10160;Yes;18;P43;Over 27;Over 64;Over 2100;11000 to 16000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2025-05-09;Specification 184-9213A0 (2025-05-09)
 Photonis;RW1499B;;OPS.4;White;MX-10160;Yes;18;P45;Over 26;Over 60;Over 1800;8000 to 14000;Less than 0.40;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2025-05-09;Specification 184-9205A0 (2025-05-09) & specsheet (2026-04-29)
@@ -37,27 +37,40 @@ Photonis;XX1665/P;;;;;;;;;;;;;;;;;;
 Photonis;XX1865/Q02;;;;;;;;;;;;;;;;;;
 Photonis;XX1866H/Q54;;;;;;;;;;;;;;;;;;
 Photonis;XX1940;;;;;;;;;;;;;;;;;;
+DEP;XX1940AM;;SHD-3;Green;MX-10160;No;18;P20;Over 18;Over 45;;5900 to 8900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+DEP;XX1950DK;;SHD-3;Green;MX-10130;No;18;P20;Over 18;Over 45;;9000 to 12000;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
 Photonis;XX1951E;;;;;;;;;;;;;;;;;;
 Photonis;XX2011/P01;;;;;;;;;;;;;;;;;;
 Photonis;XX2040AAF;;;;;;;;;;;;;;;;;;
 Photonis;XX2040ADB;;;;;;;;;;;;;;;;;;
+DEP;XX2040AN;;XD-4;Green;MX-868;No;18;P20;Over 20;Over 55;;9900 to 11900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+DEP;XX2040AR;;XD-4;Green;MX-10160;No;18;P43;Over 20;Over 60;;10200 to 14300;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+DEP;XX2040AU;;XD-4;Green;MX-10160;No;18;P20;Over 20;Over 60;;8900 to 12100;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
 Photonis;XX2040BM;;;;;;;;;;;;;;;;;;
-Photonis;XX2040CX;;;;;;;;;;;;;;;;;;
+DEP;XX2040C;;XD-4;Green;MX-10160;No;18;P20;Over 20;Over 55;;8000 to 10200;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+Photonis/DEP;XX2040CX;;XD-4;Green;MX-10160;No;18;P43;Over 20;Over 60;;8900 to 12100;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
 Photonis;XX2040MY;;;;;;;;;;;;;;;;;;
 Photonis;XX2040RD;;;;;;;;;;;;;;;;;;
 Photonis;XX2040WH;;;;;;;;;;;;;;;;;;
 DEP;XX2050;;XD-4;Green;MX-10130;;18;P22;Over 20;Over 55;;9000 to 12000;Less than 0.25;Less than 1.37;Over 17.5;;;2001-06-20;Specification 184-2291A0 (2001-06-20)
+DEP;XX2050AH;;XD-4;Green;MX-10130;No;18;P20;Over 17;Over 55;;Over 7000;Less than 0.25;;Over 17.5;3-wire voltage controlled (green wire EGAC);0 to 10 V;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+DEP;XX2050BL;;XD-4;Green;MX-10130;No;18;P20;Over 20;Over 60;;9500 to 12700;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+DEP;XX2050F;;XD-4;Green;MX-10130;Yes;18;P20;Over 20;Over 55;;9500 to 12700;Less than 0.25;;Over 17.5;6-wire voltage controlled (green wire EGAC);0 to 10 V;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
 Photonis;XX2050HX;;;;;;;;;;;;;;;;;;
+DEP;XX2050R;;XD-4;Green;MX-10130;No;18;P20;Over 20;Over 55;;9500 to 12700;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
 Photonis;XX2050RC;;;;;;;;;;;;;;;;;;
 Photonis;XX2540ACN;;;;;;;;;;;;;;;;;;
+DEP;XX2540B;;XR5;Green;MX-10160;Yes;18;P43;Over 23;Over 64;;9500 to 15900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
 Photonis;XX2540BP;;;;;;;;;;;;;;;;;;
 Photonis;XX2540BV;;XR5;Green;MX-10160;Yes;18;P43;Over 23;Over 64;;10000 to 16000;Less than 0.25;Less than 0.80;Over 17.5;;;;Specification 184-3934A2 (2014-06-12)
+DEP;XX2540D;;XR5;Green;MX-10160;Yes;18;P20;Over 25;Over 64;;9500 to 15900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
 Photonis;XX2540G;;;;;;;;;;;;;;;;;;
 Photonis;XX2540LY;;;;;;;;;;;;;;;;;;
 Photonis;XX2540MV;;XR5;Green;MX-10160;Yes;18;P43;Over 23;Over 64;;10000 to 16000;Less than 0.25;Less than 0.95;Over 17.5;;;2016-06-28;Specification 184-6713A0 (2016-06-28)
 Photonis;XX2540U;;;;;;;;;;;;;;;;;;
 Photonis;XX2545;;;;;;;;;;;;;;;;;;
 Photonis;XX2550;;XR5;Green;MX-10130;Yes;18;P22;Over 25;Over 64;;10000 to 16000;Less than 0.25;;Over 17.5;;;;Specification 184-3104A4 (2014-05-23)
+DEP;XX2550F;;XR5;Green;MX-10130;Yes;18;P20;Over 25;Over 64;;9500 to 15900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
 Photonis;XX3040GG;;;;;;;;;;;;;;;;;;
 Photonis;XX3040HE;;;;;;;;Over 30;Over 72;Over 2160;19100 to 25465;Less than 0.20;;Over 17.5;;;;Specsheet (2015-07-03)
 Photonis;XX3040KS;;;;;;;;;;;;;;;;;;
