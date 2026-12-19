@@ -357,6 +357,59 @@ export function decodeModelCode(modelCode, sheetRecord = {}) {
 }
 
 /**
+ * @typedef {{ key: string, text: string }} CodePart
+ */
+
+/**
+ * Split a code into its parts, with the same formats as decodeModelCode.
+ * The keys are in CODE_PART_FIELDS in js/fields.js.
+ * @param {string} code Uppercase, without spaces.
+ * @returns {CodePart[] | null} Null when the code does not have a known format.
+ */
+function splitWrittenCode(code) {
+  const legacyMatch = code.match(LEGACY_PATTERN);
+  if (legacyMatch) {
+    const [, letter, familyDigits, imageDigit, flagDigit, suffix] = legacyMatch;
+    return [
+      { key: "prefix", text: `X${letter}` },
+      { key: "family", text: familyDigits },
+      { key: "image", text: imageDigit },
+      { key: "flag", text: flagDigit },
+      { key: "suffix", text: suffix },
+    ];
+  }
+  const modernMatch = code.match(MODERN_PATTERN);
+  if (modernMatch) {
+    const [, familyLetter, middleLetter, colorLetter, seriesNumber, suffix] = modernMatch;
+    return [
+      { key: "prefix", text: familyLetter + middleLetter + colorLetter },
+      { key: "seriesNumber", text: seriesNumber },
+      { key: "suffix", text: suffix },
+    ];
+  }
+  return null;
+}
+
+/**
+ * Split a model code into its code parts for the code breakdown.
+ * An empty suffix is not a part. A code with an unknown format gives no parts.
+ * @param {string} modelCode
+ * @returns {CodePart[]}
+ */
+export function splitModelCode(modelCode) {
+  const writtenCode = String(modelCode ?? "")
+    .replace(WHITESPACE, "")
+    .toUpperCase();
+  for (const code of new Set([writtenCode, normalizeModelCode(writtenCode)])) {
+    const parts = splitWrittenCode(code);
+    if (parts) {
+      return parts.filter((part) => part.text !== "");
+    }
+  }
+  return [];
+}
+
+/**
  * Find out if the rules apply to the codes of a manufacturer.
  * @param {string | undefined} manufacturer
  * @returns {boolean}

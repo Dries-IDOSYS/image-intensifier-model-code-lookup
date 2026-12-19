@@ -151,7 +151,16 @@
       <p class="visually-hidden" aria-live="polite" data-role="live-message"></p>
 
       <div data-role="result" hidden>
-        <p class="result-status" data-role="result-status"></p>
+        <!-- The result box: code or category, code breakdown and "Copy link" button. -->
+        <div class="result-box" data-role="result-box">
+          <div class="result-box__header">
+            <p class="result-box__title" data-role="result-status"></p>
+            <button class="result-box__copy-button" type="button" data-role="copy-link-button">
+              Copy link
+            </button>
+          </div>
+          <ol class="code-breakdown" data-role="code-breakdown" aria-label="Code parts" hidden></ol>
+        </div>
 
         <!-- The "Code" table. Values from data/tubes.csv and from the decoder (js/decoder.js). -->
         <section aria-labelledby="code-title" data-role="code" hidden>
@@ -180,7 +189,7 @@
     <footer class="footer">
       <p class="footer__meta">
         <span class="footer__copyright"
-          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.7.2</span
+          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.7.3</span
         >
         <span class="footer__separator" aria-hidden="true">·</span>
         Data by

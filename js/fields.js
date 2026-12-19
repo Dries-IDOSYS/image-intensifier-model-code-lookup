@@ -32,6 +32,19 @@ export const CODE_FIELDS = Object.freeze([
 ]);
 
 /**
+ * Labels of the code parts in the code breakdown below the search field, in code order.
+ * The labels agree with the "Code" table. The prefix is the letters before the digits.
+ */
+export const CODE_PART_FIELDS = Object.freeze([
+  { key: "prefix", label: "Prefix" },
+  { key: "family", label: "Family" },
+  { key: "image", label: "Image" },
+  { key: "flag", label: "Flag" },
+  { key: "seriesNumber", label: "Series number" },
+  { key: "suffix", label: "Suffix" },
+]);
+
+/**
  * Columns after the identity columns in data/tubes.csv, in CSV column order.
  * The sheet value of outputWindow shows in "Specification", but its CSV column stays here.
  */

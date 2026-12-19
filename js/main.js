@@ -19,6 +19,7 @@ import {
   decodeTypedCode,
   findDecoderConflicts,
   getSearchText,
+  isDecodedManufacturer,
 } from "./decoder.js";
 import { SEARCHABLE_CATEGORY_FIELDS } from "./fields.js";
 import { closeInfoPanels, initializeInfoPanels } from "./info-panels.js";
@@ -26,6 +27,7 @@ import { createTubeIndex, findExactMatches, findSuggestions } from "./lookup.js"
 import { normalizeModelCode } from "./normalize-code.js";
 import { EMPTY_VIEW, createAddressSearch, readViewFromAddress } from "./page-address.js";
 import { initializeSearchCombobox } from "./search-combobox.js";
+import { initializeCopyLinkButton, renderCodeBreakdown } from "./result-box.js";
 import { renderSpecificationSections } from "./specification-table.js";
 import { watchTableOverflow } from "./table-overflow.js";
 import { renderTubeList } from "./tube-list.js";
@@ -42,7 +44,10 @@ const TYPED_CODE_DETAIL = "This code is not in the data. The values come from th
 
 const pageElement = document.querySelector(".page");
 const resultElement = document.querySelector('[data-role="result"]');
+const resultBoxElement = document.querySelector('[data-role="result-box"]');
 const resultStatusElement = document.querySelector('[data-role="result-status"]');
+const codeBreakdownElement = document.querySelector('[data-role="code-breakdown"]');
+const copyLinkButton = document.querySelector('[data-role="copy-link-button"]');
 const codeSectionElement = document.querySelector('[data-role="code"]');
 const codeContentElement = document.querySelector('[data-role="code-content"]');
 const specificationsElement = document.querySelector('[data-role="sheeted-specifications"]');
@@ -92,20 +97,24 @@ function announce(message) {
 }
 
 /**
- * Write the result status text.
+ * Write the result box: the title, the detail text and the code breakdown.
+ * The "Copy link" button shows only for a result that has a page address.
  * @param {string} title
  * @param {string} detail
  * @param {boolean} isFound
+ * @param {string} [breakdownCode] The model code to split into code parts. Empty for no breakdown.
  */
-function showResultStatus(title, detail, isFound) {
-  resultStatusElement.classList.toggle("result-status--not-found", !isFound);
+function showResultStatus(title, detail, isFound, breakdownCode = "") {
+  resultBoxElement.classList.toggle("result-box--not-found", !isFound);
   resultStatusElement.replaceChildren(document.createTextNode(title));
   if (detail) {
     const detailElement = document.createElement("small");
-    detailElement.className = "result-status__detail";
+    detailElement.className = "result-box__detail";
     detailElement.textContent = detail;
     resultStatusElement.append(detailElement);
   }
+  copyLinkButton.hidden = !isFound;
+  renderCodeBreakdown(codeBreakdownElement, breakdownCode);
 }
 
 /**
@@ -152,7 +161,7 @@ function clearResultTables() {
  */
 function showTypedCodeResult(typedCode, historyMode) {
   const modelCode = typedCode.replace(/\s/g, "").toUpperCase();
-  showResultStatus(modelCode, TYPED_CODE_DETAIL, true);
+  showResultStatus(modelCode, TYPED_CODE_DETAIL, true, modelCode);
   clearResultTables();
   renderTypedCodeTable(codeSectionElement, codeContentElement, modelCode);
   watchTableOverflow(resultElement);
@@ -183,14 +192,16 @@ function showSearchResult(tubeIndex, typedCode, suggestions, historyMode) {
 
   if (matchingRecords.length > 0) {
     const manufacturers = [...new Set(matchingRecords.map((record) => record.manufacturer))];
-    showResultStatus(matchingRecords[0].modelCode, manufacturers.join(", "), true);
+    const modelCode = matchingRecords[0].modelCode;
+    const breakdownCode = manufacturers.some(isDecodedManufacturer) ? modelCode : "";
+    showResultStatus(modelCode, manufacturers.join(", "), true, breakdownCode);
     categoryResultElement.hidden = true;
     renderCodeTable(codeSectionElement, codeContentElement, matchingRecords);
     renderSpecificationSections(specificationsElement, matchingRecords);
     watchTableOverflow(resultElement);
     resultElement.hidden = false;
-    announce(`Code found: ${matchingRecords[0].modelCode}, ${manufacturers.join(", ")}.`);
-    updateAddress({ kind: "code", modelCode: matchingRecords[0].modelCode }, historyMode);
+    announce(`Code found: ${modelCode}, ${manufacturers.join(", ")}.`);
+    updateAddress({ kind: "code", modelCode }, historyMode);
   } else if (decodeTypedCode(typedCode).codeFormat !== "unknown") {
     showTypedCodeResult(typedCode, historyMode);
   } else if (suggestions.length > 0) {
@@ -392,6 +403,7 @@ function initializePage() {
   if (backgroundCanvas) {
     startBackgroundScintillation(backgroundCanvas);
   }
+  initializeCopyLinkButton(copyLinkButton, announce);
   initializeInfoPanels(infoPanelsElement, () => {
     isInfoPanelOpen = infoPanelsElement.querySelector(".info-panels__panel:not([hidden])") !== null;
     updatePageLayout();
