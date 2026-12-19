@@ -201,7 +201,7 @@ function showSearchResult(tubeIndex, typedCode, suggestions, historyMode) {
   } else {
     showResultStatus(
       "Not found",
-      "No code or category starts with this text. Examine the text and type it again.",
+      "No code or category starts with this text. Examine the text.",
       false,
     );
     clearResultTables();
@@ -381,7 +381,7 @@ async function initializeSearch() {
     }
   } catch (error) {
     console.error(error);
-    showResultStatus("The data did not load", "Reload the page to try again.", false);
+    showResultStatus("The data did not load", "Load the page again.", false);
     resultElement.hidden = false;
   }
 }

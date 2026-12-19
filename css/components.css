@@ -361,6 +361,22 @@
   margin-top: 0;
 }
 
+.info-panels__subheading {
+  margin: var(--space-large) 0 var(--space-extra-small);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
+.info-panels__list {
+  margin: var(--space-extra-small) 0 var(--space-medium);
+  padding-left: var(--space-large);
+}
+
+.info-panels__list > li + li {
+  margin-top: var(--space-extra-small);
+}
+
 /* Two equal toggles that together have the width of the search field. Narrow screens stack them. */
 .info-panels__toggles {
   display: grid;
