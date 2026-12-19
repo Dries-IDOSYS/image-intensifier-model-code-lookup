@@ -21,7 +21,7 @@ import {
   getSearchText,
   isDecodedManufacturer,
 } from "./decoder.js";
-import { SEARCHABLE_CATEGORY_FIELDS } from "./fields.js";
+import { ALL_TUBES_LIST_FIELDS, SEARCHABLE_CATEGORY_FIELDS } from "./fields.js";
 import { closeInfoPanels, initializeInfoPanels } from "./info-panels.js";
 import { createTubeIndex, findExactMatches, findSuggestions } from "./lookup.js";
 import { normalizeModelCode } from "./normalize-code.js";
@@ -394,6 +394,7 @@ async function initializeSearch() {
       records,
       selectCode,
       readFieldValue,
+      ALL_TUBES_LIST_FIELDS,
     );
     showTubeCount(countModelCodes(records));
     watchTableOverflow(infoPanelsElement);

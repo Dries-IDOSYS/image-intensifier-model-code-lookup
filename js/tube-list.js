@@ -2,6 +2,7 @@
  * "All known tubes" list.
  * Sorted by manufacturer, then by model code.
  * An empty family, color or format shows the decoded value, if the decoder has one.
+ * The caller can give the columns. Default: the columns of a category list.
  */
 
 import { createElement, createEmptyValue, createFieldValueContent } from "./dom-helpers.js";
@@ -80,6 +81,7 @@ function readSheetValue(tubeRecord, key) {
  * @param {(modelCode: string) => void} onSelectCode Called when the user selects a code.
  * @param {(tubeRecord: Record<string, string>, key: string) => import("./decoder.js").FieldValue}
  *   [readFieldValue] Gets the value of a field. Default: the sheet value only.
+ * @param {readonly { key: string, label: string }[]} [columnFields] The columns. Default: TUBE_LIST_FIELDS.
  */
 export function renderTubeList(
   headElement,
@@ -87,9 +89,10 @@ export function renderTubeList(
   tubeRecords,
   onSelectCode,
   readFieldValue = readSheetValue,
+  columnFields = TUBE_LIST_FIELDS,
 ) {
   const headerRow = document.createElement("tr");
-  for (const field of TUBE_LIST_FIELDS) {
+  for (const field of columnFields) {
     const header = document.createElement("th");
     header.scope = "col";
     header.className = "tube-list__header";
@@ -100,7 +103,7 @@ export function renderTubeList(
 
   const rows = sortTubeRecords(tubeRecords).map((tubeRecord) => {
     const row = document.createElement("tr");
-    for (const field of TUBE_LIST_FIELDS) {
+    for (const field of columnFields) {
       if (field.key === "modelCode") {
         row.append(createCodeCell(tubeRecord, onSelectCode));
         continue;
