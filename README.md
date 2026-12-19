@@ -4,12 +4,12 @@ This static web page looks up image intensifier tube model codes.
 Type a model code.
 The page shows the values from the manufacturer test sheet.
 
-The page runs on GitHub Pages.
+The page runs on GitHub Pages. A GitHub Actions workflow publishes it after each push to `main`.
 It does not need a build step.
 
 ## Status
 
-Version 0.7.3 has the search, the result tables with metric units, the information panels, the footer and the decoder.
+Version 0.7.4 has the search, the result tables with metric units, the information panels, the footer and the decoder.
 The search finds exact model code matches.
 The search also finds categories: brand, family, color, format and phosphor type.
 While you type, a list shows the known codes and categories that start with the typed characters.
@@ -47,7 +47,7 @@ The result box shows the parts of a Photonis code and a "Copy link" button.
 | `js/background-scintillation.js` | Decorative background effect.                                   |
 | `data/tubes.csv`                 | Tube data.                                                      |
 | `data/test-tubes.csv`            | Test tubes. These are not real tubes.                           |
-| `data/metadata.json`             | Date of the last data update.                                   |
+| `data/metadata.json`             | Date of the last data update. The workflow sets it on deploy.   |
 | `fonts/`                         | JetBrains Mono font and its licence (SIL OFL 1.1).              |
 | `tests/`                         | Automatic tests for the JavaScript modules.                     |
 
@@ -129,7 +129,9 @@ Use the test tubes to examine the page layout, for example two specification ver
 ### Data update date
 
 The "About this data" panel shows the date of the last data update.
-Set this date in `data/metadata.json`.
+The workflow `.github/workflows/deploy-pages.yml` sets this date for each deployment.
+It uses the date of the last commit that changed `data/tubes.csv`.
+The value in `data/metadata.json` in the repository is only for local tests.
 Use the format `YYYY-MM-DD`, for example `"dataUpdated": "2026-12-17"`.
 The page does not show the date when the value is empty.
 
