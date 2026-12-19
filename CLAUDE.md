@@ -130,6 +130,15 @@ Search and results:
   closed disclosure "Not on the test sheet".
 - Wide tables show a fade at the edge that scrolls.
 
+Result box (v0.7.3):
+
+- The box below the search field shows the code or category, the brand or tube count, and a
+  "Copy link" button. The button copies the current address and hides on "Not found".
+- For a Photonis-format code, the box shows the code breakdown (layout from the old site, neutral color):
+  legacy Prefix · Family · Image · Flag · Suffix, modern Prefix · Series number · Suffix.
+  The suffix of an old coding keeps the "/". `splitModelCode` in `js/decoder.js` uses the decoder patterns.
+  Labels are in `CODE_PART_FIELDS` in `js/fields.js`.
+
 Information panels and footer:
 
 - Below the search field: "About this data" and "All known tubes" toggles. Their panels open downwards.
@@ -140,8 +149,21 @@ Information panels and footer:
 - "All known tubes (90)": the count is the number of different model codes (`countModelCodes`).
   Two specification versions of one code count as one tube.
 - The tube list panel has Brand, Model code, Family, Color, Format.
+- "About this data" has three blocks: Source, Values from the model code, Disclaimer.
+  The text does not name one brand for the decoder, because other brands follow.
 - Footer: Discord credit for `@drieb`, and the IDOSYS copyright with the version.
+
+Publishing and favicon (v0.7.4–v0.7.6):
+
+- Pages Source is "GitHub Actions". A commit made with `GITHUB_TOKEN` does not start a Pages build,
+  so the workflow publishes the site itself. It publishes only `index.html`, `css`, `js`, `data`,
+  `fonts` and `images`. Add a new top-level folder for the page to the copy step.
+- Favicon: owner's IDOSYS logo. `images/favicon.svg` shows black in light mode and white in dark mode.
+  `images/favicon-32.png` is the black fallback. `images/apple-touch-icon.png` is white on `#0d0d0e`.
+- Raise the version only in the root entries of `package-lock.json`. A global replace also changes
+  dependencies with the same version.
 
 ## Open work
 
-- None.
+- Decoder rules for other brands, for example L3 and Elbit. The owner supplies the rules.
+- The owner adds more tubes to `data/tubes.csv`.
