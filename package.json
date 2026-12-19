@@ -1,6 +1,6 @@
 {
   "name": "image-intensifier-model-code-lookup",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "private": true,
   "description": "Static web page to look up image intensifier tube model codes.",
   "type": "module",

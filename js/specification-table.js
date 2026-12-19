@@ -10,8 +10,7 @@ import {
   groupByManufacturer,
 } from "./specification-rows.js";
 
-const NOT_ON_SHEET_TEXT = "Not on the sheet";
-const NOT_ON_SHEET_SUMMARY_TEXT = "Not on the test sheet";
+const NOT_ON_SHEET_TEXT = "Not on the test sheet";
 const DIFFERENT_TEXT = "Versions are different";
 
 /**
@@ -87,7 +86,7 @@ export function createValueRow({ field, values, isDifferent }, emptyText = NOT_O
 export function createEmptyFieldsDisclosure(
   emptyFields,
   idPrefix,
-  summaryText = NOT_ON_SHEET_SUMMARY_TEXT,
+  summaryText = NOT_ON_SHEET_TEXT,
   emptyText = NOT_ON_SHEET_TEXT,
 ) {
   const disclosure = createElement("details", "disclosure");

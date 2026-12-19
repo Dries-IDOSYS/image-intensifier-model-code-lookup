@@ -27,7 +27,7 @@
       <h1>Image intensifier model code lookup</h1>
       <p class="page__intro">
         Type the model code from your tube or from its test sheet. You can also type a brand,
-        family, color, format or phosphor type. Spaces and dashes are not important.
+        family, color, format or phosphor type. The search ignores spaces and dashes.
       </p>
 
       <form class="search" role="search" autocomplete="off">
@@ -92,25 +92,39 @@
 
         <div class="info-panels__panel" id="about-panel" hidden>
           <h2>About this data</h2>
+
+          <h3 class="info-panels__subheading">Source</h3>
           <p>
-            The specifications come from manufacturer test sheets and specification documents. The
-            values are the minimum and maximum limits for the tube type. They are not the measured
-            values of one tube.
+            The values come from manufacturer test sheets and specification documents. The values
+            are the limits for a tube type. They are not the measured values of one tube.
           </p>
+
+          <h3 class="info-panels__subheading">Values from the model code</h3>
           <p>
-            IDOSYS is not a part of a manufacturer on this page. The manufacturers did not examine
-            this data. Use the data only as a guide. Always examine the test sheet of your tube.
+            The page reads Photonis model codes. A value from the code fills an empty value in the
+            "Code" table. A value from a test sheet always has priority.
           </p>
-          <p>
-            Some values come from the model code, not from a test sheet.
-            <span class="field-value field-value--decoded">Blue italic</span> values come from the
-            model code. <span class="field-value field-value--uncertain">Orange italic</span> values
-            with the word "uncertain" come from the model code and are not certain. A tag next to
-            the row name shows the part of the code that gives the value.
-          </p>
+          <ul class="info-panels__list">
+            <li>
+              <span class="field-value field-value--decoded">Blue italic</span>: the value comes
+              from the model code.
+            </li>
+            <li>
+              <span class="field-value field-value--uncertain">Orange italic</span> with the word
+              "uncertain": the value comes from the model code, but it is not certain.
+            </li>
+            <li>The tag next to the row name shows the part of the code that gives the value.</li>
+          </ul>
           <p>
             You can also type a Photonis code that is not in the data. The page then shows only the
-            values from the model code.
+            values from the code.
+          </p>
+
+          <h3 class="info-panels__subheading">Disclaimer</h3>
+          <p>
+            IDOSYS is not related to the manufacturers on this page. The manufacturers did not
+            examine this data. Use the data only as a guide. Always compare it with the test sheet
+            of your tube.
           </p>
           <p data-role="data-updated" hidden></p>
         </div>
@@ -166,7 +180,7 @@
     <footer class="footer">
       <p class="footer__meta">
         <span class="footer__copyright"
-          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.7.1</span
+          >© <a href="https://idosys.eu" rel="noopener">IDOSYS</a> 2026, v0.7.2</span
         >
         <span class="footer__separator" aria-hidden="true">·</span>
         Data by

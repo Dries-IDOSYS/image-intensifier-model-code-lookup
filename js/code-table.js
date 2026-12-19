@@ -23,7 +23,7 @@ import { getRecordLabels, orderByManufacturer } from "./specification-rows.js";
 const TITLE_ID = "code-title";
 const ID_PREFIX = "code";
 const UNKNOWN_SUMMARY_TEXT = "Not decoded";
-const UNKNOWN_TEXT = "Unknown";
+const UNKNOWN_TEXT = "Not known";
 const NOT_IN_CODE_TEXT = "Not in this code";
 const CODE_PART_TITLE = "From this part of the code";
 const CODE_PART_SCREEN_READER_TEXT = "code part ";
