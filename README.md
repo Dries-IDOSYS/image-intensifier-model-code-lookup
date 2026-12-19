@@ -9,13 +9,13 @@ It does not need a build step.
 
 ## Status
 
-Version 0.7.0 has the search, the result tables with metric units, the information panels, the footer and the decoder.
+Version 0.7.1 has the search, the result tables with metric units, the information panels, the footer and the decoder.
 The search finds exact model code matches.
 The search also finds categories: brand, family, color, format and phosphor type.
 While you type, a list shows the known codes and categories that start with the typed characters.
 Each code and each category has its own page address.
 The decoder reads the model code and fills the empty values in the "Code" table.
-The decoder reads only the codes in `data/tubes.csv`.
+The decoder also reads a typed Photonis code that is not in `data/tubes.csv`.
 
 ## Folders and files
 
@@ -171,7 +171,14 @@ A value from the sheet always has priority over a value from the decoder.
 The decoder fills only the empty values.
 When a decoded value is different from the sheet value, the browser console shows a warning.
 
-The page marks the decoded values in the "Code" table and in the "All known tubes" list:
+A code with the legacy or the modern format is a Photonis code. The decoder then gives the brand Photonis.
+
+When you type a code that is not in the data, the page shows only the "Code" table.
+All values then come from the decoder. The "+" grade does not show, because there is no sheet.
+The address `?code=…` also works for these codes.
+
+The page marks the decoded values in the "Code" table and in the "All known tubes" list.
+The "About this data" panel explains the marks:
 
 | Text on the page                    | Source                                    |
 | ----------------------------------- | ----------------------------------------- |

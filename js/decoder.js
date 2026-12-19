@@ -131,6 +131,9 @@ const MODERN_COLORS = Object.freeze({ G: "Green", W: "White" });
 /** All modern codes have auto-gating. */
 const MODERN_AUTO_GATING = "Yes";
 
+/** A code with the legacy or the modern format is a Photonis code. */
+const CODE_FORMAT_BRAND = "Photonis";
+
 /** "Code" table rows that also have a CSV column. The console reports a difference. */
 const COMPARED_KEYS = Object.freeze(["family", "color", "format", "autoGating", "outputWindow"]);
 
@@ -244,6 +247,10 @@ function decodeLegacyCode(modelCode) {
   if (suffix) {
     values.suffix = createSuffixValue(modelCode, suffix);
   }
+  values.manufacturer = createDecodedValue(
+    CODE_FORMAT_BRAND,
+    `X${letter}${familyDigits}${imageDigit}${flagDigit}`,
+  );
 
   return {
     codeFormat: isOldCoding ? "old-legacy" : "legacy",
@@ -316,6 +323,10 @@ function decodeModernCode(modelCode, sheetRecord) {
   if (suffix) {
     values.suffix = createDecodedValue(suffix, suffix);
   }
+  values.manufacturer = createDecodedValue(
+    CODE_FORMAT_BRAND,
+    familyLetter + middleLetter + colorLetter + seriesNumber,
+  );
 
   return {
     codeFormat: "modern",
@@ -369,6 +380,17 @@ export function decodeTubeRecord(tubeRecord) {
     return createUnknownResult();
   }
   return decodeModelCode(tubeRecord.modelCode, tubeRecord);
+}
+
+/**
+ * Read a typed code that is not in the data.
+ * The code format tells the brand, so the manufacturer is not necessary.
+ * There is no sheet, so a modern code never gets the "+" grade.
+ * @param {string} typedCode
+ * @returns {DecodeResult}
+ */
+export function decodeTypedCode(typedCode) {
+  return decodeModelCode(typedCode);
 }
 
 /**

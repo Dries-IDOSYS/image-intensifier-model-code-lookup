@@ -94,7 +94,8 @@ Decoder (v0.7.0):
 - The decoder reads the codes of Photonis, Photonis-DEP, DEP and DEDAL. DEDAL makes Photonis tubes under
   license. Legacy codes start with `X` (`12-34-5-6-7(8)`). Modern codes start with `R` or `Z`.
 - Marks: blue italic = value from the code. Orange italic with the word "uncertain" = uncertain value
-  from the code. Sheet values have the normal text color. A legend below the "Code" table explains the colors.
+  from the code. Sheet values have the normal text color. "About this data" explains the marks
+  (v0.7.1; there is no legend below the "Code" table).
 - A decoded row has a tag with its code part, next to the row name. There is no tag when the value is
   the code part, for example a series number.
 - Rows that a code format does not have show "Not in this code" in "Not decoded".
@@ -102,7 +103,10 @@ Decoder (v0.7.0):
   For a modern code, a sheet family with "+" agrees with the decoded family without "+".
 - "All known tubes" shows decoded Family, Color and Format values with the same marks.
 - The category search uses certain decoded values only.
-- The decoder reads only the codes in the data. A typed code that is not in the data gets no decoded values.
+- A code with the legacy or the modern format is a Photonis code: Brand = Photonis, code part = the
+  letters and the 4 digits (owner rule, v0.7.1). For data records, the sheet manufacturer has priority.
+- A typed code that is not in the data, but has a known format, shows only the "Code" table with
+  decoded values (v0.7.1). No "+" grade, because there is no sheet. `?code=…` works for these codes.
 
 Search and results:
 
@@ -139,5 +143,4 @@ Information panels and footer:
 
 ## Open work
 
-- Decode a typed code that is not in the data (later step, not planned yet).
 - Favicon.

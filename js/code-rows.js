@@ -49,10 +49,11 @@ function allHaveSheetValue(tubeRecords, key) {
  * The output window row shows only when a sheet has no output window value.
  * @param {Record<string, string>[]} tubeRecords Records of one code, in column order.
  * @param {readonly CodeField[]} [fields]
+ * @param {(tubeRecord: Record<string, string>) => import("./decoder.js").DecodeResult} [decodeRecord]
  * @returns {{ filledRows: CodeRow[], emptyFields: EmptyCodeField[] }}
  */
-export function buildCodeRows(tubeRecords, fields = CODE_FIELDS) {
-  const decodeResults = tubeRecords.map(decodeTubeRecord);
+export function buildCodeRows(tubeRecords, fields = CODE_FIELDS, decodeRecord = decodeTubeRecord) {
+  const decodeResults = tubeRecords.map((tubeRecord) => decodeRecord(tubeRecord));
   const filledRows = [];
   const emptyFields = [];
 

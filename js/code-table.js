@@ -6,6 +6,7 @@
  */
 
 import { buildCodeRows } from "./code-rows.js";
+import { decodeTypedCode } from "./decoder.js";
 import {
   createElement,
   createEmptyValue,
@@ -89,51 +90,17 @@ function createCodeTable(orderedRecords, filledRows) {
 }
 
 /**
- * Make the text that explains the colors of the decoded values.
- * Returns null when the table has no decoded value.
- * @param {import("./code-rows.js").CodeRow[]} filledRows
- * @returns {HTMLParagraphElement | null}
- */
-function createLegend(filledRows) {
-  const decodedCells = filledRows
-    .flatMap((codeRow) => codeRow.cells)
-    .filter((cell) => cell.source === "decoder");
-  if (decodedCells.length === 0) {
-    return null;
-  }
-  const legend = createElement("p", "code-legend");
-  if (decodedCells.some((cell) => cell.certainty !== "uncertain")) {
-    legend.append(
-      createElement("span", "field-value field-value--decoded", "Blue"),
-      " values come from the model code. ",
-    );
-  }
-  if (decodedCells.some((cell) => cell.certainty === "uncertain")) {
-    legend.append(
-      createElement("span", "field-value field-value--uncertain", "Orange"),
-      " values come from the model code and are uncertain.",
-    );
-  }
-  return legend;
-}
-
-/**
- * Write the table and the "Not decoded" list for the matching records.
+ * Write the table and the "Not decoded" list.
  * @param {HTMLElement} section The "Code" section.
  * @param {HTMLElement} container The element that gets the table and the list.
- * @param {Record<string, string>[]} matchingRecords
+ * @param {Record<string, string>[]} orderedRecords
+ * @param {{ filledRows: import("./code-rows.js").CodeRow[],
+ *   emptyFields: import("./code-rows.js").EmptyCodeField[] }} codeRows
  */
-export function renderCodeTable(section, container, matchingRecords) {
-  const orderedRecords = orderByManufacturer(matchingRecords);
-  const { filledRows, emptyFields } = buildCodeRows(orderedRecords);
-
+function writeCodeContent(section, container, orderedRecords, { filledRows, emptyFields }) {
   const content = [];
   if (filledRows.length > 0) {
     content.push(createScrollableTable(createCodeTable(orderedRecords, filledRows), TITLE_ID));
-    const legend = createLegend(filledRows);
-    if (legend) {
-      content.push(legend);
-    }
   }
   if (emptyFields.length > 0) {
     const listFields = emptyFields.map(({ field, isAbsent }) => ({
@@ -146,6 +113,32 @@ export function renderCodeTable(section, container, matchingRecords) {
   }
   container.replaceChildren(...content);
   section.hidden = content.length === 0;
+}
+
+/**
+ * Write the "Code" content for the matching records.
+ * @param {HTMLElement} section The "Code" section.
+ * @param {HTMLElement} container The element that gets the table and the list.
+ * @param {Record<string, string>[]} matchingRecords
+ */
+export function renderCodeTable(section, container, matchingRecords) {
+  const orderedRecords = orderByManufacturer(matchingRecords);
+  writeCodeContent(section, container, orderedRecords, buildCodeRows(orderedRecords));
+}
+
+/**
+ * Write the "Code" content for a typed code that is not in the data.
+ * All values come from the decoder.
+ * @param {HTMLElement} section The "Code" section.
+ * @param {HTMLElement} container The element that gets the table and the list.
+ * @param {string} modelCode
+ */
+export function renderTypedCodeTable(section, container, modelCode) {
+  const typedRecords = [{ modelCode }];
+  const codeRows = buildCodeRows(typedRecords, undefined, (typedRecord) =>
+    decodeTypedCode(typedRecord.modelCode),
+  );
+  writeCodeContent(section, container, typedRecords, codeRows);
 }
 
 /**

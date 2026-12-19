@@ -7,26 +7,30 @@ import {
   findDecoderConflicts,
   getSearchText,
   isDecodedManufacturer,
+  decodeTypedCode,
   resolveFieldValue,
 } from "../js/decoder.js";
 
 // The examples come from the owner's document "Decoder rules", tab "Rules".
 
 /**
- * Get the decoded values as texts. An uncertain value ends with " (uncertain)".
+ * Get the decoded values as texts, without the brand. An uncertain value ends with " (uncertain)".
  * @param {string} modelCode
  * @param {Record<string, string>} [sheetRecord]
  * @returns {Record<string, string>}
  */
 function decodedTexts(modelCode, sheetRecord = {}) {
   const { values } = decodeModelCode(modelCode, sheetRecord);
+  // All decoded codes give the brand Photonis. A separate test examines the brand.
   return Object.fromEntries(
-    Object.entries(values).map(([key, decodedValue]) => [
-      key,
-      decodedValue.certainty === "uncertain"
-        ? `${decodedValue.value} (uncertain)`
-        : decodedValue.value,
-    ]),
+    Object.entries(values)
+      .filter(([key]) => key !== "manufacturer")
+      .map(([key, decodedValue]) => [
+        key,
+        decodedValue.certainty === "uncertain"
+          ? `${decodedValue.value} (uncertain)`
+          : decodedValue.value,
+      ]),
   );
 }
 
@@ -363,4 +367,26 @@ test("reports a sheet value that is different from the decoded value", () => {
     'ZG1499H: the decoder gives family "ECHO", but the sheet has "ECHO14". The page shows the sheet value.',
     'XX2540BV: the decoder gives outputWindow "18", but the sheet has "16". The page shows the sheet value.',
   ]);
+});
+
+test("gives the brand Photonis from the code format, with the core of the code", () => {
+  const brands = ["XW2550ZZ", "XX1665/P", "ZG1499H", "ZBG1577C"].map((modelCode) => {
+    const { value, codePart } = decodeModelCode(modelCode).values.manufacturer;
+    return `${value} ${codePart}`;
+  });
+  assert.deepEqual(brands, [
+    "Photonis XW2550",
+    "Photonis XX1665",
+    "Photonis ZG1499",
+    "Photonis ZBG1577",
+  ]);
+  assert.equal(decodeModelCode("TST-100").values.manufacturer, undefined);
+});
+
+test("reads a typed code without a manufacturer and without the plus grade", () => {
+  const { codeFormat, values } = decodeTypedCode("zg 1499 h");
+  assert.equal(codeFormat, "modern");
+  assert.equal(values.family.value, "ECHO");
+  assert.equal(values.manufacturer.value, "Photonis");
+  assert.equal(decodeTypedCode("ABC").codeFormat, "unknown");
 });
