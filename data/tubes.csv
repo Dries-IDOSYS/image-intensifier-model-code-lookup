@@ -1,106 +1,107 @@
-manufacturer;modelCode;specificationVersion;family;color;format;autoGating;outputWindow;phosphorType;signalToNoiseRatio;resolution;figureOfMerit;gain;equivalentBackgroundIllumination;halo;usefulCathodeDiameter;egacType;egacRange;introductionDate;source
-Photonis;RG1499B;;OPS.4;Green;MX-10160;Yes;18;P43;Over 26;Over 60;Over 1800;11000 to 16000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2025-05-09;Specification 184-9197A0 (2025-05-09)
-Photonis;RG1499E;;OPS.4+;Green;MX-10160;Yes;18;P43;Over 27;Over 64;Over 2100;11000 to 16000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2025-05-09;Specification 184-9213A0 (2025-05-09)
-Photonis;RW1499B;;OPS.4;White;MX-10160;Yes;18;P45;Over 26;Over 60;Over 1800;8000 to 14000;Less than 0.40;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2025-05-09;Specification 184-9205A0 (2025-05-09) & specsheet (2026-04-29)
-Photonis;RW1499E;;OPS.4+;White;MX-10160;Yes;18;P45;Over 27;Over 64;Over 2100;8000 to 14000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2025-05-09;Specification 184-9221A0 (2025-05-09)
-Photonis;XL1940GL;;;;;;;;;;;;;;;;;;
-Photonis;XS2541B;;;;;;;;;;;;;;;;;;
-Photonis;XS2541C;;;;;;;;Over 20;Over 51;Over 1700;11000 to 17000;Less than 0.35;;Over 15.0;;;;Specsheet (2018-02-09)
-Photonis;XW0041C;Old spec;;;;;;;Over 5;Over 32;Less than 1600;3000 to 8000;Less than 0.90;;Over 14.0;;;;Specsheet (2019-06-17)
-Photonis;XW0041C;New spec;;;;;;;Over 5;Over 32;Less than 1600;8000 to 12000;Less than 0.90;;Over 14.0;;;;Specsheet (2023-10-24)
-Photonis;XW0051C;;;White;MX-10130;;14;P45;Over 12;Over 32;Less than 1600;3000 to 8000;;;Over 14.0;;;;Specification 184-7072A1 (2018-02-09)
-Photonis;XW2040;;;;;;;;;;;;;;;;;;
-DEDAL;XW2040JA;;;;;;;;;;;;;;;;;;
-Photonis;XW2540BF;;XR5;White;MX-10160;Yes;18;P45;Over 23;Over 64;;7000 to 10000;Less than 0.25;Less than 0.80;Over 17.5;;;;Specification 184-3788A1 (2009-02-04)
-Photonis;XW2540BP;;XR5;White;MX-10160;Yes;18;P45;Over 23;Over 64;;7000 to 10000;Less than 0.25;Less than 0.95;Over 17.5;;;;Specification 184-4011A2 (2016-06-17)
-Photonis;XW2540EF;;;;;;;;;;;;;;;;;;
-Photonis;XW2550;;XR5;White;MX-10130;Yes;18;P45;Over 23;Over 64;;7000 to 10000;Less than 0.25;Less than 0.80;Over 17.5;;;;Specification 184-3790A3 (2015-02-10)
-Photonis;XW3040B;;;;;;;;;;;;;;;;;;
-Photonis;XW3040Y;;;;;;;;Over 28;Over 64;Over 2000;8000 to 14000;Less than 0.25;Less than 0.90;Over 17.5;;;;Specsheet (2018-04-19)
-Photonis;XW3047-J-Q01;;;;;;;;Over 28;Over 64;Over 1800;24000 to 28000;Less than 0.25;;Over 17.5;;;;Specsheet (2025-04-08)
-Photonis;XW3140BG;;;;;;;;Over 30;Over 70;Over 2200;8000 to 14000;Less than 0.25;;Over 17.5;;;;Specsheet (2022-11-15)
-Photonis;XW3140D;;;;;;;;Over 28;Over 72;Over 2016;8000 to 15500;Less than 0.20;;Over 17.5;;;;Specsheet (2019-12-17)
-Photonis;XX0041A;;;;;;;;;;;;;;;;;;
-Photonis;XX0041C;;;;;;;;;;;;;;;;;;
-Photonis;XX0041G;;;Green;MX-10160;;14;P22/P43;Over 12;Over 32;Less than 1600;3000 to 8000;Less than 0.90;;Over 14.0;;;;Specification 184-6904A2 (2018-02-09)
-Photonis;XX0041H;;;;;;;;;;;;;;;;;;
-Photonis;XX0051A;;;;;;;;Over 12;Over 30;;4000 to 10000;Less than 0.90;;Over 17.0;;;;Specsheet (2019-11-30)
-Photonis;XX1416/Q52;;;;;;;;;;;;;;;;;;
-Photonis;XX1441;;;;;;;;;;;;;;;;;;
-Photonis;XX1441AB;;;;;;;;Over 5;Over 32;Less than 2000;3000 to 8000;Less than 0.90;;Over 14.0;;;;Specsheet (2023-12-30)
-Photonis;XX1441AH;;;;;;;;Over 12;Over 30;;5000 to 12000;Less than 0.40;;Over 17.0;;;;Specsheet (2022-10-01)
-Photonis;XX1441BK;;;;;;;;;;;;;;;;;;
-Photonis-DEP;XX1450;;;Green;MX-10130;;18;P22/P43;Over 15;Over 45;;8000 to 12000;Less than 0.25;Less than 1.37;Over 17.5;;;2005-12-16;Specification 184-3644A0 (2005-12-16)
-Photonis;XX1451AU;;;;;;;;;;;;;;;;;;
-Photonis;XX1451V;;;;;;;;;;;;;;;;;;
-Photonis;XX1665/P;;;;;;;;;;;;;;;;;;
-Photonis;XX1865/Q02;;;;;;;;;;;;;;;;;;
-Photonis;XX1866H/Q54;;;;;;;;;;;;;;;;;;
-Photonis;XX1940;;;;;;;;;;;;;;;;;;
-DEP;XX1940AM;;SHD-3;Green;MX-10160;No;18;P20;Over 18;Over 45;;5900 to 8900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-DEP;XX1950DK;;SHD-3;Green;MX-10130;No;18;P20;Over 18;Over 45;;9000 to 12000;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-Photonis;XX1951E;;;;;;;;;;;;;;;;;;
-Photonis;XX2011/P01;;;;;;;;;;;;;;;;;;
-Photonis;XX2040AAF;;;;;;;;;;;;;;;;;;
-Photonis;XX2040ADB;;;;;;;;;;;;;;;;;;
-DEP;XX2040AN;;XD-4;Green;MX-868;No;18;P20;Over 20;Over 55;;9900 to 11900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-DEP;XX2040AR;;XD-4;Green;MX-10160;No;18;P43;Over 20;Over 60;;10200 to 14300;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-DEP;XX2040AU;;XD-4;Green;MX-10160;No;18;P20;Over 20;Over 60;;8900 to 12100;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-Photonis;XX2040BM;;;;;;;;;;;;;;;;;;
-DEP;XX2040C;;XD-4;Green;MX-10160;No;18;P20;Over 20;Over 55;;8000 to 10200;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-Photonis/DEP;XX2040CX;;XD-4;Green;MX-10160;No;18;P43;Over 20;Over 60;;8900 to 12100;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-Photonis;XX2040MY;;;;;;;;;;;;;;;;;;
-Photonis;XX2040RD;;;;;;;;;;;;;;;;;;
-Photonis;XX2040WH;;;;;;;;;;;;;;;;;;
-DEP;XX2050;;XD-4;Green;MX-10130;;18;P22;Over 20;Over 55;;9000 to 12000;Less than 0.25;Less than 1.37;Over 17.5;;;2001-06-20;Specification 184-2291A0 (2001-06-20)
-DEP;XX2050AH;;XD-4;Green;MX-10130;No;18;P20;Over 17;Over 55;;Over 7000;Less than 0.25;;Over 17.5;3-wire voltage controlled (green wire EGAC);0 to 10 V;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-DEP;XX2050BL;;XD-4;Green;MX-10130;No;18;P20;Over 20;Over 60;;9500 to 12700;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-DEP;XX2050F;;XD-4;Green;MX-10130;Yes;18;P20;Over 20;Over 55;;9500 to 12700;Less than 0.25;;Over 17.5;6-wire voltage controlled (green wire EGAC);0 to 10 V;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-Photonis;XX2050HX;;;;;;;;;;;;;;;;;;
-DEP;XX2050R;;XD-4;Green;MX-10130;No;18;P20;Over 20;Over 55;;9500 to 12700;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-Photonis;XX2050RC;;;;;;;;;;;;;;;;;;
-Photonis;XX2540ACN;;;;;;;;;;;;;;;;;;
-DEP;XX2540B;;XR5;Green;MX-10160;Yes;18;P43;Over 23;Over 64;;9500 to 15900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-Photonis;XX2540BP;;;;;;;;;;;;;;;;;;
-Photonis;XX2540BV;;XR5;Green;MX-10160;Yes;18;P43;Over 23;Over 64;;10000 to 16000;Less than 0.25;Less than 0.80;Over 17.5;;;;Specification 184-3934A2 (2014-06-12)
-DEP;XX2540D;;XR5;Green;MX-10160;Yes;18;P20;Over 25;Over 64;;9500 to 15900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-Photonis;XX2540G;;;;;;;;;;;;;;;;;;
-Photonis;XX2540LY;;;;;;;;;;;;;;;;;;
-Photonis;XX2540MV;;XR5;Green;MX-10160;Yes;18;P43;Over 23;Over 64;;10000 to 16000;Less than 0.25;Less than 0.95;Over 17.5;;;2016-06-28;Specification 184-6713A0 (2016-06-28)
-Photonis;XX2540U;;;;;;;;;;;;;;;;;;
-Photonis;XX2545;;;;;;;;;;;;;;;;;;
-Photonis;XX2550;;XR5;Green;MX-10130;Yes;18;P22;Over 25;Over 64;;10000 to 16000;Less than 0.25;;Over 17.5;;;;Specification 184-3104A4 (2014-05-23)
-DEP;XX2550F;;XR5;Green;MX-10130;Yes;18;P20;Over 25;Over 64;;9500 to 15900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
-Photonis;XX3040GG;;;;;;;;;;;;;;;;;;
-Photonis;XX3040HE;;;;;;;;Over 30;Over 72;Over 2160;19100 to 25465;Less than 0.20;;Over 17.5;;;;Specsheet (2015-07-03)
-Photonis;XX3040KS;;;;;;;;;;;;;;;;;;
-Photonis;XX3040ML;;;;;;;;Over 26;Over 64;Over 1900;15000 to 18000;Less than 0.25;;Over 17.5;;;;Specsheet (2019-12-04)
-Photonis;XX3040MP;;;;;;;;;;;;;;;;;;
-Photonis;XX3040MT;;;;;;;;;;;;;;;;;;
-Photonis;XX3066/Q90;;;;;;;;;;;;;;;;;;
-Photonis;XX3140D;Old spec;;;;;;;Over 30;Over 72;Over 2160;19100 to 25464;Less than 0.20;;Over 17.5;;;;Specsheet (2019-02-01)
-Photonis;XX3140D;New spec;;;;;;;Over 30;Over 72;Over 2160;16000 to 22000;Less than 0.20;;Over 17.5;;;;Specsheet (2025-02-24)
-Photonis;XX3240Y;;;;;;;;;;;;;;;;;;
-Photonis;ZBG1577B;;ECHO14;Green;MX-10160;Yes;14;P43;Over 20;Over 57;1400 to 1800;9000 to 15000;Less than 0.50;;Over 14.0;3-pad resistance controlled;0 to 175 kΩ;2023-09-12;Specification 184-8861A0 (2023-09-12)
-Photonis;ZBG1577C;;ECHO14+;Green;MX-10160;Yes;14;P43;Over 23;Over 57;1800 to 2200;9000 to 15000;Less than 0.50;;Over 14.0;3-pad resistance controlled;0 to 175 kΩ;2023-10-02;Specification 184-8882A0 (2023-10-02) & specsheet (2025-06-18)
-Photonis;ZBW1577B;;ECHO14;White;MX-10160;Yes;14;P45;Over 20;Over 57;1400 to 1800;8000 to 12000;Less than 0.50;;Over 14.0;3-pad resistance controlled;0 to 175 kΩ;2023-09-12;Specification 184-8863A0 (2023-09-12)
-Photonis;ZBW1577C;;ECHO14+;White;MX-10160;Yes;14;P45;Over 23;Over 57;1800 to 2200;8000 to 12000;Less than 0.50;;Over 14.0;3-pad resistance controlled;0 to 175 kΩ;2023-10-02;Specification 184-8883A0 (2023-10-02)
-Photonis;ZG0124B;;ECHO;Green;MX-10160;Yes;18;P22/P43;Over 24;Over 57;1500 to 1800;9000 to 15000;Less than 0.40;Less than 0.95;Over 17.0;;;2018-03-20;Specification 184-7386A0 (2018-03-20) & specsheet (2023-09-11)
-Photonis;ZG0973A;;;;;;;;Over 26.50;Over 62;Over 1800;25000 to 28000;Less than 0.50;;Over 17.0;;;;Specsheet (2024-02-20)
-Photonis;ZG0973E;;;;;;;;Over 23;Over 57;1800 to 2200;9000 to 15000;Less than 0.40;;Over 17.0;;;;Specsheet (2024-11-15)
-Photonis;ZG0973F;;;;;;;;Over 23;Over 57;Over 2200;9000 to 15000;Less than 0.40;;Over 17.0;;;;Specsheet (2026-01-22)
-Photonis;ZG1499B;;;;;;;;Over 24;Over 57;1500 to 1900;9000 to 15000;Less than 0.40;;Over 17.0;;;;Specsheet (2020-05-20)
-Photonis;ZG1499E;;ECHO;Green;MX-10160;Yes;18;P43;Over 23;Over 57;1800 to 2200;9000 to 15000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2023-10-02;Specification 184-8879A0 (2023-10-02)
-Photonis;ZG1499H;;ECHO+;Green;MX-10160;Yes;18;P43;Over 25;Over 57;Over 2200;9000 to 15000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2023-11-10;Specification 184-8916A0 (2023-11-10)
-Photonis;ZSG1358A;;;;;;;;Over 23;Over 57;Over 1600;9000 to 16000;Less than 0.50;;Over 15.0;;;;Specsheet (2024-05-21)
-Photonis;ZSG1358D;;;;;;;;Over 23;Over 57;Over 1600;9000 to 15000;Less than 0.50;;Over 15.0;;;;Specsheet (2021-12-09)
-Photonis;ZSW1358D;;;;;;;;Over 23;Over 57;Over 1600;7000 to 10000;Less than 0.50;;Over 15.0;;;;Specsheet (2022-01-11)
-Photonis;ZW0124B;;;;;;;;Over 23;Over 57;1600 to 2000;8000 to 12000;Less than 0.40;;Over 17.0;;;;Specsheet (2019-09-24)
-Photonis;ZW0124C;;;;;;;;;;;;;;;;;;
-Photonis;ZW0124D;;;;;;;;Over 23;Over 57;1800 to 2200;8000 to 12000;Less than 0.40;;Over 17.0;;;;Specsheet (2024-12-03)
-Photonis;ZW0973A;;;;;;;;Over 26.50;Over 62;Over 1800;7000 to 10000;Less than 0.50;Less than 0.95;Over 17.0;;;;Specsheet (2020-06-23)
-Photonis;ZW0973E;;;;;;;;Over 23;Over 57;1800 to 2200;8000 to 12000;;;Over 17.0;;;;Specsheet (2026-05-07)
-Photonis;ZW1499C;;;;;;;;Over 23;Over 57;1600 to 2000;8000 to 12000;Less than 0.40;;Over 17.0;;;;Specsheet (2024-05-28)
-Photonis;ZW1499E;;;;;;;;Over 25;Over 57;Over 2000;8000 to 12000;Less than 0.50;;Over 17.0;;;;Specsheet (2024-04-15)
-Photonis;ZW1499F;;ECHO;White;MX-10160;Yes;18;P45;Over 23;Over 57;1800 to 2200;8000 to 12000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2023-10-02;Specification 184-8881A0 (2023-10-02)
-Photonis;ZW1499J;;ECHO+;White;MX-10160;Yes;18;P45;Over 25;Over 57;Over 2200;8000 to 12000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2023-11-10;Specification 184-8917A0 (2023-11-10)
+modelCode;manufacturer;specificationVersion;family;color;format;autoGating;outputWindow;phosphorType;signalToNoiseRatio;resolution;figureOfMerit;gain;equivalentBackgroundIllumination;halo;usefulCathodeDiameter;egacType;egacRange;introductionDate;source
+RG1499B;Photonis;;OPS.4;Green;MX-10160;Yes;18;P43;Over 26;Over 60;Over 1800;11000 to 16000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2025-05-09;Specification 184-9197A0 (2025-05-09)
+RG1499E;Photonis;;OPS.4+;Green;MX-10160;Yes;18;P43;Over 27;Over 64;Over 2100;11000 to 16000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2025-05-09;Specification 184-9213A0 (2025-05-09)
+RW1499B;Photonis;;OPS.4;White;MX-10160;Yes;18;P45;Over 26;Over 60;Over 1800;8000 to 14000;Less than 0.40;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2025-05-09;Specification 184-9205A0 (2025-05-09) & specsheet (2026-04-29)
+RW1499E;Photonis;;OPS.4+;White;MX-10160;Yes;18;P45;Over 27;Over 64;Over 2100;8000 to 14000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2025-05-09;Specification 184-9221A0 (2025-05-09)
+XL1940GL;Photonis;;;;;;;;;;;;;;;;;;
+XS2541B;Photonis;;;;;;;;;;;;;;;;;;
+XS2541C;Photonis;;;;;;;;Over 20;Over 51;Over 1700;11000 to 17000;Less than 0.35;;Over 15.0;;;;Specsheet (2018-02-09)
+XW0041C;Photonis;Old spec;;;;;;;Over 5;Over 32;Less than 1600;3000 to 8000;Less than 0.90;;Over 14.0;;;;Specsheet (2019-06-17)
+XW0041C;Photonis;New spec;;;;;;;Over 5;Over 32;Less than 1600;8000 to 12000;Less than 0.90;;Over 14.0;;;;Specsheet (2023-10-24)
+XW0051C;Photonis;;;White;MX-10130;;14;P45;Over 12;Over 32;Less than 1600;3000 to 8000;;;Over 14.0;;;;Specification 184-7072A1 (2018-02-09)
+XW2040;Photonis;;;;;;;;;;;;;;;;;;
+XW2040JA;DEDAL;;;;;;;;;;;;;;;;;;
+XW2540BF;Photonis;;XR5;White;MX-10160;Yes;18;P45;Over 23;Over 64;;7000 to 10000;Less than 0.25;Less than 0.80;Over 17.5;;;;Specification 184-3788A1 (2009-02-04)
+XW2540BP;Photonis;;XR5;White;MX-10160;Yes;18;P45;Over 23;Over 64;;7000 to 10000;Less than 0.25;Less than 0.95;Over 17.5;;;;Specification 184-4011A2 (2016-06-17)
+XW2540EF;Photonis;;;;;;;;;;;;;;;;;;
+XW2550;Photonis;;XR5;White;MX-10130;Yes;18;P45;Over 23;Over 64;;7000 to 10000;Less than 0.25;Less than 0.80;Over 17.5;;;;Specification 184-3790A3 (2015-02-10)
+XW3040B;Photonis;;;;;;;;;;;;;;;;;;
+XW3040Y;Photonis;;;;;;;;Over 28;Over 64;Over 2000;8000 to 14000;Less than 0.25;Less than 0.90;Over 17.5;;;;Specsheet (2018-04-19)
+XW3047-J-Q01;Photonis;;;;;;;;Over 28;Over 64;Over 1800;24000 to 28000;Less than 0.25;;Over 17.5;;;;Specsheet (2025-04-08)
+XW3140BG;Photonis;;;;;;;;Over 30;Over 70;Over 2200;8000 to 14000;Less than 0.25;;Over 17.5;;;;Specsheet (2022-11-15)
+XW3140D;Photonis;;;;;;;;Over 28;Over 72;Over 2016;8000 to 15500;Less than 0.20;;Over 17.5;;;;Specsheet (2019-12-17)
+XX0041A;Photonis;;;;;;;;;;;;;;;;;;
+XX0041C;Photonis;;;;;;;;;;;;;;;;;;
+XX0041G;Photonis;;;Green;MX-10160;;14;P22/P43;Over 12;Over 32;Less than 1600;3000 to 8000;Less than 0.90;;Over 14.0;;;;Specification 184-6904A2 (2018-02-09)
+XX0041H;Photonis;;;;;;;;;;;;;;;;;;
+XX0051A;Photonis;;;;;;;;Over 12;Over 30;;4000 to 10000;Less than 0.90;;Over 17.0;;;;Specsheet (2019-11-30)
+XX1416/Q52;Photonis;;;;;;;;;;;;;;;;;;
+XX1441;Photonis;;;;;;;;;;;;;;;;;;
+XX1441AB;Photonis;;;;;;;;Over 5;Over 32;Less than 2000;3000 to 8000;Less than 0.90;;Over 14.0;;;;Specsheet (2023-12-30)
+XX1441AH;Photonis;;;;;;;;Over 12;Over 30;;5000 to 12000;Less than 0.40;;Over 17.0;;;;Specsheet (2022-10-01)
+XX1441BK;Photonis;;;;;;;;;;;;;;;;;;
+XX1450;Photonis-DEP;;;Green;MX-10130;;18;P22/P43;Over 15;Over 45;;8000 to 12000;Less than 0.25;Less than 1.37;Over 17.5;;;2005-12-16;Specification 184-3644A0 (2005-12-16)
+XX1451AU;Photonis;;;;;;;;;;;;;;;;;;
+XX1451V;Photonis;;;;;;;;;;;;;;;;;;
+XX1663/Q;Photonis;;SHD-3;Green;MX-868;No;18;P22;Over 14;Over 45;;6400 to 11000;Less than 0.25;;Over 17.5;;;;Specification XX1663/Q (13/05/98 Rev.3)
+XX1665/P;Photonis;;;;;;;;;;;;;;;;;;
+XX1865/Q02;Photonis;;;;;;;;;;;;;;;;;;
+XX1866H/Q54;Photonis;;;;;;;;;;;;;;;;;;
+XX1940;Photonis;;;;;;;;;;;;;;;;;;
+XX1940AM;DEP;;SHD-3;Green;MX-10160;No;18;P20;Over 18;Over 45;;5900 to 8900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX1950DK;DEP;;SHD-3;Green;MX-10130;No;18;P20;Over 18;Over 45;;9000 to 12000;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX1951E;Photonis;;;;;;;;;;;;;;;;;;
+XX2011/P01;Photonis;;;;;;;;;;;;;;;;;;
+XX2040AAF;Photonis;;;;;;;;;;;;;;;;;;
+XX2040ADB;Photonis;;;;;;;;;;;;;;;;;;
+XX2040AN;DEP;;XD-4;Green;MX-868;No;18;P20;Over 20;Over 55;;9900 to 11900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX2040AR;DEP;;XD-4;Green;MX-10160;No;18;P43;Over 20;Over 60;;10200 to 14300;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX2040AU;DEP;;XD-4;Green;MX-10160;No;18;P20;Over 20;Over 60;;8900 to 12100;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX2040BM;Photonis;;;;;;;;;;;;;;;;;;
+XX2040C;DEP;;XD-4;Green;MX-10160;No;18;P20;Over 20;Over 55;;8000 to 10200;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX2040CX;Photonis/DEP;;XD-4;Green;MX-10160;No;18;P43;Over 20;Over 60;;8900 to 12100;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX2040MY;Photonis;;;;;;;;;;;;;;;;;;
+XX2040RD;Photonis;;;;;;;;;;;;;;;;;;
+XX2040WH;Photonis;;;;;;;;;;;;;;;;;;
+XX2050;DEP;;XD-4;Green;MX-10130;;18;P22;Over 20;Over 55;;9000 to 12000;Less than 0.25;Less than 1.37;Over 17.5;;;2001-06-20;Specification 184-2291A0 (2001-06-20)
+XX2050AH;DEP;;XD-4;Green;MX-10130;No;18;P20;Over 17;Over 55;;Over 7000;Less than 0.25;;Over 17.5;3-wire voltage controlled (green wire EGAC);0 to 10 V;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX2050BL;DEP;;XD-4;Green;MX-10130;No;18;P20;Over 20;Over 60;;9500 to 12700;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX2050F;DEP;;XD-4;Green;MX-10130;Yes;18;P20;Over 20;Over 55;;9500 to 12700;Less than 0.25;;Over 17.5;6-wire voltage controlled (green wire EGAC);0 to 10 V;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX2050HX;Photonis;;;;;;;;;;;;;;;;;;
+XX2050R;DEP;;XD-4;Green;MX-10130;No;18;P20;Over 20;Over 55;;9500 to 12700;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX2050RC;Photonis;;;;;;;;;;;;;;;;;;
+XX2540ACN;Photonis;;;;;;;;;;;;;;;;;;
+XX2540B;DEP;;XR5;Green;MX-10160;Yes;18;P43;Over 23;Over 64;;9500 to 15900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX2540BP;Photonis;;;;;;;;;;;;;;;;;;
+XX2540BV;Photonis;;XR5;Green;MX-10160;Yes;18;P43;Over 23;Over 64;;10000 to 16000;Less than 0.25;Less than 0.80;Over 17.5;;;;Specification 184-3934A2 (2014-06-12)
+XX2540D;DEP;;XR5;Green;MX-10160;Yes;18;P20;Over 25;Over 64;;9500 to 15900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX2540G;Photonis;;;;;;;;;;;;;;;;;;
+XX2540LY;Photonis;;;;;;;;;;;;;;;;;;
+XX2540MV;Photonis;;XR5;Green;MX-10160;Yes;18;P43;Over 23;Over 64;;10000 to 16000;Less than 0.25;Less than 0.95;Over 17.5;;;2016-06-28;Specification 184-6713A0 (2016-06-28)
+XX2540U;Photonis;;;;;;;;;;;;;;;;;;
+XX2545;Photonis;;;;;;;;;;;;;;;;;;
+XX2550;Photonis;;XR5;Green;MX-10130;Yes;18;P22;Over 25;Over 64;;10000 to 16000;Less than 0.25;;Over 17.5;;;;Specification 184-3104A4 (2014-05-23)
+XX2550F;DEP;;XR5;Green;MX-10130;Yes;18;P20;Over 25;Over 64;;9500 to 15900;Less than 0.25;;Over 17.5;;;;The Delft Electronic Products guide to Image Intensifiers (2004-09-21)
+XX3040GG;Photonis;;;;;;;;;;;;;;;;;;
+XX3040HE;Photonis;;;;;;;;Over 30;Over 72;Over 2160;19100 to 25465;Less than 0.20;;Over 17.5;;;;Specsheet (2015-07-03)
+XX3040KS;Photonis;;;;;;;;;;;;;;;;;;
+XX3040ML;Photonis;;;;;;;;Over 26;Over 64;Over 1900;15000 to 18000;Less than 0.25;;Over 17.5;;;;Specsheet (2019-12-04)
+XX3040MP;Photonis;;;;;;;;;;;;;;;;;;
+XX3040MT;Photonis;;;;;;;;;;;;;;;;;;
+XX3066/Q90;Photonis;;;;;;;;;;;;;;;;;;
+XX3140D;Photonis;Old spec;;;;;;;Over 30;Over 72;Over 2160;19100 to 25464;Less than 0.20;;Over 17.5;;;;Specsheet (2019-02-01)
+XX3140D;Photonis;New spec;;;;;;;Over 30;Over 72;Over 2160;16000 to 22000;Less than 0.20;;Over 17.5;;;;Specsheet (2025-02-24)
+XX3240Y;Photonis;;;;;;;;;;;;;;;;;;
+ZBG1577B;Photonis;;ECHO14;Green;MX-10160;Yes;14;P43;Over 20;Over 57;1400 to 1800;9000 to 15000;Less than 0.50;;Over 14.0;3-pad resistance controlled;0 to 175 kΩ;2023-09-12;Specification 184-8861A0 (2023-09-12)
+ZBG1577C;Photonis;;ECHO14+;Green;MX-10160;Yes;14;P43;Over 23;Over 57;1800 to 2200;9000 to 15000;Less than 0.50;;Over 14.0;3-pad resistance controlled;0 to 175 kΩ;2023-10-02;Specification 184-8882A0 (2023-10-02) & specsheet (2025-06-18)
+ZBW1577B;Photonis;;ECHO14;White;MX-10160;Yes;14;P45;Over 20;Over 57;1400 to 1800;8000 to 12000;Less than 0.50;;Over 14.0;3-pad resistance controlled;0 to 175 kΩ;2023-09-12;Specification 184-8863A0 (2023-09-12)
+ZBW1577C;Photonis;;ECHO14+;White;MX-10160;Yes;14;P45;Over 23;Over 57;1800 to 2200;8000 to 12000;Less than 0.50;;Over 14.0;3-pad resistance controlled;0 to 175 kΩ;2023-10-02;Specification 184-8883A0 (2023-10-02)
+ZG0124B;Photonis;;ECHO;Green;MX-10160;Yes;18;P22/P43;Over 24;Over 57;1500 to 1800;9000 to 15000;Less than 0.40;Less than 0.95;Over 17.0;;;2018-03-20;Specification 184-7386A0 (2018-03-20) & specsheet (2023-09-11)
+ZG0973A;Photonis;;;;;;;;Over 26.50;Over 62;Over 1800;25000 to 28000;Less than 0.50;;Over 17.0;;;;Specsheet (2024-02-20)
+ZG0973E;Photonis;;;;;;;;Over 23;Over 57;1800 to 2200;9000 to 15000;Less than 0.40;;Over 17.0;;;;Specsheet (2024-11-15)
+ZG0973F;Photonis;;;;;;;;Over 23;Over 57;Over 2200;9000 to 15000;Less than 0.40;;Over 17.0;;;;Specsheet (2026-01-22)
+ZG1499B;Photonis;;;;;;;;Over 24;Over 57;1500 to 1900;9000 to 15000;Less than 0.40;;Over 17.0;;;;Specsheet (2020-05-20)
+ZG1499E;Photonis;;ECHO;Green;MX-10160;Yes;18;P43;Over 23;Over 57;1800 to 2200;9000 to 15000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2023-10-02;Specification 184-8879A0 (2023-10-02)
+ZG1499H;Photonis;;ECHO+;Green;MX-10160;Yes;18;P43;Over 25;Over 57;Over 2200;9000 to 15000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2023-11-10;Specification 184-8916A0 (2023-11-10)
+ZSG1358A;Photonis;;;;;;;;Over 23;Over 57;Over 1600;9000 to 16000;Less than 0.50;;Over 15.0;;;;Specsheet (2024-05-21)
+ZSG1358D;Photonis;;;;;;;;Over 23;Over 57;Over 1600;9000 to 15000;Less than 0.50;;Over 15.0;;;;Specsheet (2021-12-09)
+ZSW1358D;Photonis;;;;;;;;Over 23;Over 57;Over 1600;7000 to 10000;Less than 0.50;;Over 15.0;;;;Specsheet (2022-01-11)
+ZW0124B;Photonis;;;;;;;;Over 23;Over 57;1600 to 2000;8000 to 12000;Less than 0.40;;Over 17.0;;;;Specsheet (2019-09-24)
+ZW0124C;Photonis;;;;;;;;;;;;;;;;;;
+ZW0124D;Photonis;;;;;;;;Over 23;Over 57;1800 to 2200;8000 to 12000;Less than 0.40;;Over 17.0;;;;Specsheet (2024-12-03)
+ZW0973A;Photonis;;;;;;;;Over 26.50;Over 62;Over 1800;7000 to 10000;Less than 0.50;Less than 0.95;Over 17.0;;;;Specsheet (2020-06-23)
+ZW0973E;Photonis;;;;;;;;Over 23;Over 57;1800 to 2200;8000 to 12000;;;Over 17.0;;;;Specsheet (2026-05-07)
+ZW1499C;Photonis;;;;;;;;Over 23;Over 57;1600 to 2000;8000 to 12000;Less than 0.40;;Over 17.0;;;;Specsheet (2024-05-28)
+ZW1499E;Photonis;;;;;;;;Over 25;Over 57;Over 2000;8000 to 12000;Less than 0.50;;Over 17.0;;;;Specsheet (2024-04-15)
+ZW1499F;Photonis;;ECHO;White;MX-10160;Yes;18;P45;Over 23;Over 57;1800 to 2200;8000 to 12000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2023-10-02;Specification 184-8881A0 (2023-10-02)
+ZW1499J;Photonis;;ECHO+;White;MX-10160;Yes;18;P45;Over 25;Over 57;Over 2200;8000 to 12000;;Less than 0.95;Over 17.0;3-pad resistance controlled;0 to 175 kΩ;2023-11-10;Specification 184-8917A0 (2023-11-10)
