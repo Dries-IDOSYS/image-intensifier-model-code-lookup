@@ -108,10 +108,11 @@ export const TUBE_LIST_FIELDS = Object.freeze([
 /**
  * Categories that the search field finds, in the order of the suggestions.
  * urlParameter is the name in the page address, for example "?family=ECHO".
+ * splitsValueList: each part of a value with a slash is a separate value, for example "Photonis/DEP".
  * To make a new category searchable, add one line here.
  */
 export const SEARCHABLE_CATEGORY_FIELDS = Object.freeze([
-  { key: "manufacturer", label: "Brand", urlParameter: "brand" },
+  { key: "manufacturer", label: "Brand", urlParameter: "brand", splitsValueList: true },
   { key: "family", label: "Family", urlParameter: "family" },
   { key: "color", label: "Color", urlParameter: "color" },
   { key: "format", label: "Format", urlParameter: "format" },

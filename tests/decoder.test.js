@@ -282,10 +282,10 @@ test("gives no values for a code in an unknown format", () => {
 });
 
 test("decodes only the codes of Photonis, Photonis-DEP, DEP and DEDAL", () => {
-  for (const manufacturer of ["Photonis", "photonis-dep", " DEP ", "DEDAL"]) {
+  for (const manufacturer of ["Photonis", "photonis-dep", " DEP ", "DEDAL", "Photonis / DEP"]) {
     assert.ok(isDecodedManufacturer(manufacturer), manufacturer);
   }
-  for (const manufacturer of ["Test Alpha", "", undefined]) {
+  for (const manufacturer of ["Test Alpha", "Test Alpha / Test Beta", "", undefined]) {
     assert.ok(!isDecodedManufacturer(manufacturer), String(manufacturer));
   }
   assert.equal(

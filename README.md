@@ -11,7 +11,7 @@ It does not need a build step.
 
 ## Status
 
-Version 0.7.8. The page has the search, the result tables, the decoder for Photonis codes,
+Version 0.7.9. The page has the search, the result tables, the decoder for Photonis codes,
 the information panels and the favicon.
 
 ## Folders and files
@@ -40,7 +40,7 @@ Each row is one tube specification.
 
 | Column                             | Required | Type   | Content                                                               |
 | ---------------------------------- | -------- | ------ | --------------------------------------------------------------------- |
-| `manufacturer`                     | Yes      | Text   | Manufacturer name, for example Photonis.                              |
+| `manufacturer`                     | Yes      | Text   | Manufacturer name, for example Photonis. Two makers: `Photonis/DEP`.  |
 | `modelCode`                        | Yes      | Text   | Model code as printed on the tube or the sheet.                       |
 | `specificationVersion`             | No       | Text   | Use this only when one model code has more than one sheet.            |
 | `family`                           | No       | Text   | Family name, as the sheet shows it, for example ECHO or XR5.          |

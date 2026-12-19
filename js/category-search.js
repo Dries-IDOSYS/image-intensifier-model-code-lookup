@@ -14,6 +14,8 @@
  * The tube list for a value uses only the start of the full value. Thus "DEP" does not list
  * the tubes of "Photonis-DEP".
  * A slash in a value means "both". Thus the tube lists for "P22" and "P43" both include "P22/P43".
+ * In a category with splitsValueList, each part of a value with a slash is a separate value.
+ * Thus the brand "Photonis/DEP" gives the suggestions "Photonis" and "DEP", but no "Photonis/DEP".
  */
 
 import { SEARCHABLE_CATEGORY_FIELDS } from "./fields.js";
@@ -32,7 +34,7 @@ const MINIMUM_WORD_LENGTH = 2;
 const DEFAULT_CATEGORY_SUGGESTION_LIMIT = 6;
 
 /**
- * @typedef {{ key: string, label: string, urlParameter: string }} CategoryField
+ * @typedef {{ key: string, label: string, urlParameter: string, splitsValueList?: boolean }} CategoryField
  * @typedef {{
  *   field: CategoryField,
  *   value: string,
@@ -137,6 +139,22 @@ function readRecordValue(tubeRecord, key) {
 }
 
 /**
+ * Get the values that one record gives to a category.
+ * @param {CategoryField} field
+ * @param {string} value
+ * @returns {string[]}
+ */
+function splitCategoryValue(field, value) {
+  if (!field.splitsValueList) {
+    return [value];
+  }
+  return value
+    .split(VALUE_LIST_SEPARATOR)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+/**
  * Make one entry for each different value in each searchable category.
  * Values that are different only in their form, for example "Green" and "green", become one entry.
  * The entry shows the first form in the data.
@@ -156,22 +174,24 @@ export function createCategoryIndex(
   for (const field of fields) {
     const entriesByValue = new Map();
     for (const tubeRecord of tubeRecords) {
-      const value = String(readValue(tubeRecord, field.key) ?? "").trim();
-      const normalizedValue = normalizeSearchText(value);
-      if (normalizedValue === "") {
-        continue;
+      const recordValue = String(readValue(tubeRecord, field.key) ?? "").trim();
+      for (const value of splitCategoryValue(field, recordValue)) {
+        const normalizedValue = normalizeSearchText(value);
+        if (normalizedValue === "") {
+          continue;
+        }
+        if (!entriesByValue.has(normalizedValue)) {
+          entriesByValue.set(normalizedValue, {
+            field,
+            value,
+            normalizedValue,
+            valueKeys: createValueKeys(value),
+            searchKeys: createSearchKeys(value),
+            tubeRecords: [],
+          });
+        }
+        entriesByValue.get(normalizedValue).tubeRecords.push(tubeRecord);
       }
-      if (!entriesByValue.has(normalizedValue)) {
-        entriesByValue.set(normalizedValue, {
-          field,
-          value,
-          normalizedValue,
-          valueKeys: createValueKeys(value),
-          searchKeys: createSearchKeys(value),
-          tubeRecords: [],
-        });
-      }
-      entriesByValue.get(normalizedValue).tubeRecords.push(tubeRecord);
     }
     categoryIndex.push(...entriesByValue.values());
   }
@@ -213,7 +233,8 @@ export function findCategoryMatches(categoryIndex, fieldKey, typedValue) {
     fullValueEntries.length > 0
       ? fullValueEntries
       : fieldEntries.filter((entry) => startsWithTypedText(entry.searchKeys, typedForms));
-  return matchingEntries.flatMap((entry) => entry.tubeRecords);
+  // A record with two values in one category, for example "Photonis/DEP", is in two entries.
+  return [...new Set(matchingEntries.flatMap((entry) => entry.tubeRecords))];
 }
 
 /**

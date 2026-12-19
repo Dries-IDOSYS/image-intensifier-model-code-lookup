@@ -61,6 +61,10 @@ Data:
 - One CSV row is one tube specification. The delimiter can be `,` or `;` (auto-detected).
   The owner edits the CSV in Apple Numbers and exports UTF-8.
 - `manufacturer` is shown as "Brand". There is no separate `brand` column.
+- A slash in `manufacturer` separates two makers of one tube, for example `Photonis/DEP` (v0.7.9).
+  The page shows "Photonis / DEP" (`js/manufacturer.js`). The brand search lists the tube under each maker.
+  There is no suggestion "Photonis/DEP". The decoder reads the code when one maker is a decoded maker.
+  `Photonis-DEP` (dash) is one company, not two makers.
 - `specificationVersion` is optional. Rows with the same code become columns in one table,
   in CSV order. Rows with different values have the sign ≠.
 - Value columns contain bare numbers in 4 forms: `30`, `Over 72`, `Less than 0.20`,

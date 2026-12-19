@@ -11,6 +11,7 @@
  *   Modern format prefix-series number-suffix, for example ZBG1577C = ZBG-1577-C.
  */
 
+import { splitManufacturers } from "./manufacturer.js";
 import { normalizeModelCode } from "./normalize-code.js";
 import { parseNumericValue } from "./numeric-value.js";
 
@@ -411,14 +412,13 @@ export function splitModelCode(modelCode) {
 
 /**
  * Find out if the rules apply to the codes of a manufacturer.
+ * For a tube of two manufacturers, for example "Photonis/DEP", one of them is sufficient.
  * @param {string | undefined} manufacturer
  * @returns {boolean}
  */
 export function isDecodedManufacturer(manufacturer) {
-  return DECODED_MANUFACTURERS.includes(
-    String(manufacturer ?? "")
-      .trim()
-      .toUpperCase(),
+  return splitManufacturers(manufacturer).some((part) =>
+    DECODED_MANUFACTURERS.includes(part.toUpperCase()),
   );
 }
 

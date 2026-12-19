@@ -9,6 +9,7 @@ import {
   REQUIRED_COLUMNS,
   SHEETED_SPECIFICATION_FIELDS,
 } from "./fields.js";
+import { formatManufacturers } from "./manufacturer.js";
 import { parseNumericValue } from "./numeric-value.js";
 
 const NUMERIC_FIELDS = SHEETED_SPECIFICATION_FIELDS.filter((field) => field.isNumeric);
@@ -104,6 +105,18 @@ export async function loadMetadata(url) {
 }
 
 /**
+ * Make the records for the page. A manufacturer value "Photonis/DEP" becomes "Photonis / DEP".
+ * @param {Record<string, string>[]} records
+ * @returns {Record<string, string>[]}
+ */
+export function prepareTubeRecords(records) {
+  return records.map((record) => ({
+    ...record,
+    manufacturer: formatManufacturers(record.manufacturer),
+  }));
+}
+
+/**
  * Load the tube data file.
  * @param {string} url
  * @returns {Promise<{ records: Record<string, string>[], problems: string[] }>}
@@ -116,5 +129,5 @@ export async function loadTubeData(url) {
   const text = await response.text();
   const { columns, records } = parseCsv(text);
   const problems = validateTubeData(columns, records);
-  return { records, problems };
+  return { records: prepareTubeRecords(records), problems };
 }

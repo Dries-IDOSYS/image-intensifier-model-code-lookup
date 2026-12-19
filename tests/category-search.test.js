@@ -132,3 +132,41 @@ test("reads the values with the given function", () => {
     ["TA6"],
   );
 });
+
+test("a brand with a slash is in the brand list and suggestions of each manufacturer", () => {
+  const sharedRecords = [
+    { manufacturer: "Alpha-Beta", modelCode: "TS1" },
+    { manufacturer: "Alpha / Beta", modelCode: "TS2" },
+    { manufacturer: "Beta", modelCode: "TS3" },
+    { manufacturer: "Beta / Gamma", modelCode: "TS4" },
+  ];
+  const sharedIndex = createCategoryIndex(sharedRecords);
+  const brandCodes = (typedValue) =>
+    findCategoryMatches(sharedIndex, "manufacturer", typedValue)
+      .map((record) => record.modelCode)
+      .sort();
+  assert.deepEqual(brandCodes("Alpha"), ["TS1", "TS2"]);
+  assert.deepEqual(brandCodes("Beta"), ["TS2", "TS3", "TS4"]);
+  assert.deepEqual(brandCodes("Gamma"), ["TS4"]);
+  assert.deepEqual(brandCodes("Alpha-Beta"), ["TS1"]);
+  assert.deepEqual(
+    findCategorySuggestions(sharedIndex, "Beta").map((suggestion) => [
+      suggestion.value,
+      suggestion.tubeCount,
+    ]),
+    // "Alpha-Beta" is a suggestion because a word inside it matches.
+    [
+      ["Beta", 3],
+      ["Alpha-Beta", 1],
+    ],
+  );
+  assert.deepEqual(
+    findCategorySuggestions(sharedIndex, "A").map((suggestion) => suggestion.value),
+    ["Alpha", "Alpha-Beta"],
+  );
+});
+
+test("lists a record once when two of its values match", () => {
+  const sharedIndex = createCategoryIndex([{ manufacturer: "Delta / Delphi", modelCode: "TS5" }]);
+  assert.equal(findCategoryMatches(sharedIndex, "manufacturer", "Del").length, 1);
+});
