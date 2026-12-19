@@ -143,11 +143,11 @@ Result box (v0.7.3):
   "Copy link" button. The button copies the current address and hides on "Not found".
 - For a Photonis-format code, the box shows the code breakdown (layout from the old site, neutral color):
   legacy Prefix · Family · Image · Flag · Suffix, modern Prefix · Series number · Suffix.
-  The suffix of an old coding keeps the "/".
+  The suffix of an old coding keeps the "/". `splitModelCode` in `js/decoder.js` uses the decoder patterns.
+  Labels are in `CODE_PART_FIELDS` in `js/fields.js`.
 - The box has a dashed accent border (`result-box--partial`, v0.7.12–v0.7.13) for a typed code that is not
   in the data, and for a tube with no "Specification" values in all its rows
-  (`hasNoTestSheetValues`). The second case adds "This tube exists. Its test sheet is not in the data yet." `splitModelCode` in `js/decoder.js` uses the decoder patterns.
-  Labels are in `CODE_PART_FIELDS` in `js/fields.js`.
+  (`hasNoTestSheetValues`). The second case adds "This tube exists. Its test sheet is not in the data yet."
 
 Information panels and footer:
 
