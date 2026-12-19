@@ -145,6 +145,25 @@ const DESCRIPTION_PATTERN = /^(.+?)\s*\(.+\)$/;
 const PLUS_GRADE_MARK = "+";
 
 /**
+ * Full family names, found by the short name or by the name before the parentheses.
+ * For example "SHD-3" and "Super High Definition-3" give "Super High Definition-3 (SHD-3)".
+ * Keys are in uppercase.
+ */
+const FULL_FAMILY_NAMES = new Map(
+  Object.values(LEGACY_FAMILIES).flatMap((fullName) => {
+    const shortNameMatch = fullName.match(SHORT_NAME_PATTERN);
+    if (!shortNameMatch) {
+      return [];
+    }
+    const [, nameBeforeParentheses, shortName] = shortNameMatch;
+    return [
+      [shortName.toUpperCase(), fullName],
+      [nameBeforeParentheses.toUpperCase(), fullName],
+    ];
+  }),
+);
+
+/**
  * Make one decoded value.
  * @param {string} value
  * @param {string} codePart The part of the code that gives the value.
@@ -447,7 +466,18 @@ export function decodeTypedCode(typedCode) {
 }
 
 /**
+ * Get the full name of a sheet family, for example "Super Generation (Supergen)" for "Supergen".
+ * A family without a known short name does not change.
+ * @param {string} sheetFamily
+ * @returns {string}
+ */
+export function getFullFamilyName(sheetFamily) {
+  return FULL_FAMILY_NAMES.get(sheetFamily.toUpperCase()) ?? sheetFamily;
+}
+
+/**
  * Get the value of one field: the sheet value first, then the decoded value.
+ * A sheet family with a known short name shows the full name.
  * @param {Record<string, string>} tubeRecord
  * @param {DecodeResult} decodeResult
  * @param {string} key
@@ -456,7 +486,8 @@ export function decodeTypedCode(typedCode) {
 export function resolveFieldValue(tubeRecord, decodeResult, key) {
   const sheetText = String(tubeRecord[key] ?? "").trim();
   if (sheetText !== "") {
-    return { text: sheetText, source: "sheet" };
+    const text = key === "family" ? getFullFamilyName(sheetText) : sheetText;
+    return { text, source: "sheet" };
   }
   const decodedValue = decodeResult.values[key];
   if (decodedValue) {
