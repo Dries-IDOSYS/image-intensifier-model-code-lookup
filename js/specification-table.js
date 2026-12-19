@@ -10,7 +10,7 @@ import {
   groupByManufacturer,
 } from "./specification-rows.js";
 
-const NOT_ON_SHEET_TEXT = "Not on the test sheet";
+const NOT_PROVIDED_TEXT = "Not provided";
 const DIFFERENT_TEXT = "Versions are different";
 
 /**
@@ -51,7 +51,7 @@ export function markDifferentRow(row, label) {
  * @param {string} [emptyText] Screen reader text for an empty value.
  * @returns {HTMLTableRowElement}
  */
-export function createValueRow({ field, values, isDifferent }, emptyText = NOT_ON_SHEET_TEXT) {
+export function createValueRow({ field, values, isDifferent }, emptyText = NOT_PROVIDED_TEXT) {
   const row = createElement("tr", "data-table__row");
   const label = createElement("th", "data-table__label", field.label);
   label.scope = "row";
@@ -86,8 +86,8 @@ export function createValueRow({ field, values, isDifferent }, emptyText = NOT_O
 export function createEmptyFieldsDisclosure(
   emptyFields,
   idPrefix,
-  summaryText = NOT_ON_SHEET_TEXT,
-  emptyText = NOT_ON_SHEET_TEXT,
+  summaryText = NOT_PROVIDED_TEXT,
+  emptyText = NOT_PROVIDED_TEXT,
 ) {
   const disclosure = createElement("details", "disclosure");
   const summaryId = `${idPrefix}-empty-summary`;
