@@ -29,6 +29,7 @@ import { EMPTY_VIEW, createAddressSearch, readViewFromAddress } from "./page-add
 import { initializeSearchCombobox } from "./search-combobox.js";
 import { initializeCopyLinkButton, renderCodeBreakdown } from "./result-box.js";
 import { renderSpecificationSections } from "./specification-table.js";
+import { hasNoTestSheetValues } from "./specification-rows.js";
 import { watchTableOverflow } from "./table-overflow.js";
 import { renderTubeList } from "./tube-list.js";
 
@@ -41,6 +42,7 @@ const activeTubeDataUrl = isTestMode ? TEST_TUBE_DATA_URL : TUBE_DATA_URL;
 const METADATA_URL = "data/metadata.json";
 const LIVE_MESSAGE_DELAY_MILLISECONDS = 600;
 const TYPED_CODE_DETAIL = "This code is not in the data. The values come from the model code only.";
+const NO_TEST_SHEET_DETAIL = "This tube exists. Its test sheet is not in the data yet.";
 
 const pageElement = document.querySelector(".page");
 const resultElement = document.querySelector('[data-role="result"]');
@@ -100,20 +102,24 @@ function announce(message) {
  * Write the result box: the title, the detail text and the code breakdown.
  * The "Copy link" button shows only for a result that has a page address.
  * @param {string} title
- * @param {string} detail
- * @param {"found" | "not-in-data" | "not-found"} resultState
- *   "not-in-data" is a typed code that is not in the data. The box then has a dashed border.
+ * @param {string | string[]} detail One line of detail text, or more lines.
+ * @param {"found" | "not-in-data" | "no-test-sheet" | "not-found"} resultState
+ *   "not-in-data" is a typed code that is not in the data.
+ *   "no-test-sheet" is a tube in the data that has no test sheet values.
+ *   The box has a dashed border for these two states.
  * @param {string} [breakdownCode] The model code to split into code parts. Empty for no breakdown.
  */
 function showResultStatus(title, detail, resultState, breakdownCode = "") {
   const isFound = resultState !== "not-found";
   resultBoxElement.classList.toggle("result-box--not-found", !isFound);
-  resultBoxElement.classList.toggle("result-box--not-in-data", resultState === "not-in-data");
+  const isPartial = resultState === "not-in-data" || resultState === "no-test-sheet";
+  resultBoxElement.classList.toggle("result-box--partial", isPartial);
   resultStatusElement.replaceChildren(document.createTextNode(title));
-  if (detail) {
+  const detailLines = [detail].flat().filter((line) => line !== "");
+  for (const detailLine of detailLines) {
     const detailElement = document.createElement("small");
     detailElement.className = "result-box__detail";
-    detailElement.textContent = detail;
+    detailElement.textContent = detailLine;
     resultStatusElement.append(detailElement);
   }
   copyLinkButton.hidden = !isFound;
@@ -197,13 +203,23 @@ function showSearchResult(tubeIndex, typedCode, suggestions, historyMode) {
     const manufacturers = [...new Set(matchingRecords.map((record) => record.manufacturer))];
     const modelCode = matchingRecords[0].modelCode;
     const breakdownCode = manufacturers.some(isDecodedManufacturer) ? modelCode : "";
-    showResultStatus(modelCode, manufacturers.join(", "), "found", breakdownCode);
+    const brandText = manufacturers.join(", ");
+    if (hasNoTestSheetValues(matchingRecords)) {
+      showResultStatus(
+        modelCode,
+        [brandText, NO_TEST_SHEET_DETAIL],
+        "no-test-sheet",
+        breakdownCode,
+      );
+    } else {
+      showResultStatus(modelCode, brandText, "found", breakdownCode);
+    }
     categoryResultElement.hidden = true;
     renderCodeTable(codeSectionElement, codeContentElement, matchingRecords);
     renderSpecificationSections(specificationsElement, matchingRecords);
     watchTableOverflow(resultElement);
     resultElement.hidden = false;
-    announce(`Code found: ${modelCode}, ${manufacturers.join(", ")}.`);
+    announce(`Code found: ${modelCode}, ${brandText}.`);
     updateAddress({ kind: "code", modelCode }, historyMode);
   } else if (decodeTypedCode(typedCode).codeFormat !== "unknown") {
     showTypedCodeResult(typedCode, historyMode);

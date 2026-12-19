@@ -152,8 +152,8 @@
   border-color: var(--color-text-muted);
 }
 
-/* A typed code that is not in the data: dashed border, accent colour kept. */
-.result-box--not-in-data {
+/* A code that is not in the data, or a tube without a test sheet: dashed border, accent colour kept. */
+.result-box--partial {
   border-style: dashed;
 }
 
