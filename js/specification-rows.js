@@ -7,6 +7,18 @@ import { SPECIFICATION_TABLE_FIELDS } from "./fields.js";
 import { formatConvertedValue, formatFieldValue } from "./numeric-value.js";
 
 /**
+ * Find out if no record has a test sheet value.
+ * This is a tube that is known to exist, but its test sheet is not in the data yet.
+ * @param {Record<string, string>[]} tubeRecords
+ * @returns {boolean}
+ */
+export function hasNoTestSheetValues(tubeRecords) {
+  return tubeRecords.every((tubeRecord) =>
+    SPECIFICATION_TABLE_FIELDS.every((field) => (tubeRecord[field.key] ?? "").trim() === ""),
+  );
+}
+
+/**
  * Put records into groups by manufacturer. The order of the first record of each group stays.
  * @param {Record<string, string>[]} tubeRecords
  * @returns {{ manufacturer: string, tubeRecords: Record<string, string>[] }[]}
